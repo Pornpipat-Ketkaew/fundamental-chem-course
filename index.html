@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เคมีพื้นฐาน · คอร์สเรียนบทที่ 10–14</title>
+<meta name="description" content="คอร์สเคมีพื้นฐานภาษาไทย บทที่ 10–14 พร้อมตัวอย่างโจทย์และวิธีทำ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('chem-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="เปิดเมนู">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>เคมีพื้นฐาน <small>Fundamental Chemistry</small></a>
+  <span class="spacer"></span>
+  <input class="search" id="search" type="search" placeholder="ค้นหาหัวข้อ เช่น pH, half-life, R/S" aria-label="ค้นหาหัวข้อ">
+  <button class="iconbtn" id="solBtn" title="เปิด/ปิดเฉลยทั้งหมดในหน้านี้">เฉลยทั้งหมด</button>
+  <button class="iconbtn" id="themeBtn" title="สลับโหมดสว่าง/มืด" aria-label="สลับธีม">☾ ธีม</button>
+</header>
+<div class="app">
+<nav class="side" id="side" aria-label="สารบัญ">
+<a class="home-link" href="index.html" aria-current="page">🏠 หน้าแรก / วิธีใช้</a>
+<h4>บทเรียน</h4>
+<a class="ch" href="ch10.html"><span class="num">10</span><span>จลนศาสตร์เคมี<span class="en-sub">Chemical Kinetics</span></span></a>
+<a class="ch" href="ch11.html"><span class="num">11</span><span>อุณหเคมี<span class="en-sub">Thermochemistry</span></span></a>
+<a class="ch" href="ch12.html"><span class="num">12</span><span>กรดและเบส<span class="en-sub">Acids and Bases</span></span></a>
+<a class="ch" href="ch13.html"><span class="num">13</span><span>เคมีนิวเคลียร์<span class="en-sub">Nuclear Chemistry</span></span></a>
+<a class="ch" href="ch14.html"><span class="num">14</span><span>เคมีอินทรีย์เบื้องต้น<span class="en-sub">Intro to Organic Chemistry</span></span></a>
+<h4>อื่น ๆ</h4>
+<a class="ch" href="formulas.html"><span class="num">Σ</span><span>สรุปสูตรทุกบท<span class="en-sub">Formula sheet</span></span></a>
+</nav>
+<main class="main" id="main">
+<div class="page">
+<header class="hero">
+<div class="kicker">Fundamental Chemistry · บทที่ 10–14</div>
+<h1>คอร์สเคมีพื้นฐาน ฉบับอ่านเข้าใจง่าย</h1>
+<p class="lede">สรุปเนื้อหาจากสไลด์ทุกหน้าเป็นภาษาไทย คงศัพท์ภาษาอังกฤษไว้เฉพาะคำที่ต้องใช้สอบ พร้อมโจทย์ตัวอย่างจากสไลด์และโจทย์ฝึกเพิ่ม ทุกข้อมีวิธีทำทีละขั้น</p>
+<div class="stats">
+<span class="stat"><b>5</b>บทเรียน</span>
+<span class="stat"><b>104</b>ตัวอย่างพร้อมวิธีทำ</span>
+<span class="stat"><b>1</b>หน้าสรุปสูตร</span>
+</div>
+</header>
+
+<h2 id="chapters" data-nonum>บทเรียน</h2>
+<div class="cards">
+<a class="card" href="ch10.html"><span class="card-num">10</span><span class="t">จลนศาสตร์เคมี</span><span class="en-sub">Chemical Kinetics</span><span class="d">อัตราการเกิดปฏิกิริยา กฎอัตรา อันดับปฏิกิริยา ครึ่งชีวิต และสมการอาร์เรเนียส</span><span class="meta">6 หัวข้อ · 15 ตัวอย่าง</span></a>
+<a class="card" href="ch11.html"><span class="card-num">11</span><span class="t">อุณหเคมี</span><span class="en-sub">Thermochemistry</span><span class="d">พลังงาน กฎข้อที่ 1 เอนทาลปี กฎของเฮสส์ เอนโทรปี และพลังงานอิสระกิบส์</span><span class="meta">8 หัวข้อ · 18 ตัวอย่าง</span></a>
+<a class="card" href="ch12.html"><span class="card-num">12</span><span class="t">กรดและเบส</span><span class="en-sub">Acids and Bases</span><span class="d">ทฤษฎีกรด–เบส pH กรด–เบสแก่และอ่อน Ka, Kb และคู่กรด–เบสคอนจูเกต</span><span class="meta">9 หัวข้อ · 22 ตัวอย่าง</span></a>
+<a class="card" href="ch13.html"><span class="card-num">13</span><span class="t">เคมีนิวเคลียร์</span><span class="en-sub">Nuclear Chemistry</span><span class="d">การสลายกัมมันตรังสี การดุลสมการนิวเคลียร์ เสถียรภาพนิวเคลียส พลังงานยึดเหนี่ยว ครึ่งชีวิต</span><span class="meta">10 หัวข้อ · 19 ตัวอย่าง</span></a>
+<a class="card" href="ch14.html"><span class="card-num">14</span><span class="t">เคมีอินทรีย์เบื้องต้น</span><span class="en-sub">Intro to Organic Chemistry</span><span class="d">โครงสร้างลิวอิส ไอโซเมอร์ R/S การเรียกชื่อ IUPAC ปฏิกิริยาสำคัญ และหมู่ฟังก์ชัน</span><span class="meta">10 หัวข้อ · 30 ตัวอย่าง</span></a>
+</div>
+
+<h2 id="how" data-nonum>วิธีใช้คอร์สนี้</h2>
+<div class="grid2">
+<div><b>1. อ่านเนื้อหาตามลำดับหัวข้อ</b><p>แถบด้านซ้ายแสดงหัวข้อของบทที่เปิดอยู่ และไฮไลต์หัวข้อที่กำลังอ่าน กล่องสีฟ้าคือ <b>นิยาม</b> กล่องสีเขียวคือ <b>สูตร/หลักสำคัญ</b> กล่องสีแดงคือ <b>จุดที่มักผิด</b></p></div>
+<div><b>2. ลองทำโจทย์ก่อนเปิดเฉลย</b><p>ทุกตัวอย่างซ่อนวิธีทำไว้ กด "ดูวิธีทำ" เมื่อทำเสร็จ หรือกดปุ่ม <b>เฉลยทั้งหมด</b> ด้านบนเพื่อเปิดทุกข้อในหน้า (เหมาะตอนทบทวนก่อนสอบ)</p></div>
+<div><b>3. ค้นหาได้ทันที</b><p>พิมพ์คำในช่องค้นหาด้านบน เช่น <span class="mono">pH</span>, <span class="mono">half-life</span>, <span class="mono">Hess</span>, <span class="mono">R/S</span> สารบัญจะกรองเหลือเฉพาะหัวข้อที่เกี่ยวข้อง</p></div>
+<div><b>4. ทบทวนด้วยหน้าสรุปสูตร</b><p>หน้า <a href="formulas.html">สรุปสูตรทุกบท</a> รวมสูตรและตารางที่ต้องจำไว้ในหน้าเดียว สั่งพิมพ์ได้ (ปุ่ม Print ของเบราว์เซอร์จะแสดงเฉลยทั้งหมด)</p></div>
+</div>
+
+<div class="callout note"><span class="ct">ที่มาของเนื้อหา</span><p>เรียบเรียงจากสไลด์วิชา Fundamental Chemistry บทที่ 10–14 (Navamindradhiraj University) โจทย์ที่ระบุว่า "Sample Exercise / Exercise / Practice Exercise" มาจากสไลด์ ส่วนโจทย์ "ฝึกเพิ่ม" แต่งเพิ่มเพื่อฝึกในแนวเดียวกัน ตัวเลขทุกข้อคำนวณตรวจซ้ำแล้ว จุดที่สไลด์พิมพ์ผิดมีหมายเหตุกำกับไว้</p></div>
+
+</div>
+</main>
+</div>
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="assets/vendor/smiles-drawer.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

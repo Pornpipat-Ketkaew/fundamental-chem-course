@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บทที่ 13 เคมีนิวเคลียร์ (Nuclear Chemistry) · เคมีพื้นฐาน</title>
+<meta name="description" content="การสลายกัมมันตรังสี การดุลสมการนิวเคลียร์ เสถียรภาพนิวเคลียส พลังงานยึดเหนี่ยว ครึ่งชีวิต">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('chem-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="เปิดเมนู">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>เคมีพื้นฐาน <small>Fundamental Chemistry</small></a>
+  <span class="spacer"></span>
+  <input class="search" id="search" type="search" placeholder="ค้นหาหัวข้อ เช่น pH, half-life, R/S" aria-label="ค้นหาหัวข้อ">
+  <button class="iconbtn" id="solBtn" title="เปิด/ปิดเฉลยทั้งหมดในหน้านี้">เฉลยทั้งหมด</button>
+  <button class="iconbtn" id="themeBtn" title="สลับโหมดสว่าง/มืด" aria-label="สลับธีม">☾ ธีม</button>
+</header>
+<div class="app">
+<nav class="side" id="side" aria-label="สารบัญ">
+<a class="home-link" href="index.html">🏠 หน้าแรก / วิธีใช้</a>
+<h4>บทเรียน</h4>
+<a class="ch" href="ch10.html"><span class="num">10</span><span>จลนศาสตร์เคมี<span class="en-sub">Chemical Kinetics</span></span></a>
+<a class="ch" href="ch11.html"><span class="num">11</span><span>อุณหเคมี<span class="en-sub">Thermochemistry</span></span></a>
+<a class="ch" href="ch12.html"><span class="num">12</span><span>กรดและเบส<span class="en-sub">Acids and Bases</span></span></a>
+<a class="ch" href="ch13.html" aria-current="page"><span class="num">13</span><span>เคมีนิวเคลียร์<span class="en-sub">Nuclear Chemistry</span></span></a>
+<div class="toc">
+<a href="#intro" data-sec="intro">ปฏิกิริยานิวเคลียร์และกัมมันตภาพรังสี</a>
+<a href="#notation" data-sec="notation">สัญลักษณ์นิวเคลียร์และชนิดการสลาย</a>
+<a href="#balancing" data-sec="balancing">การดุลสมการนิวเคลียร์</a>
+<a href="#stability" data-sec="stability">เสถียรภาพของนิวเคลียส (Nuclear Stability)</a>
+<a href="#binding" data-sec="binding">พลังงานยึดเหนี่ยวนิวเคลียส (Nuclear Binding Energy)</a>
+<a href="#series" data-sec="series">อนุกรมการสลายกัมมันตรังสี (Radioactive Decay Series)</a>
+<a href="#halflife" data-sec="halflife">ครึ่งชีวิตของไอโซโทปกัมมันตรังสี</a>
+<a href="#transmutation" data-sec="transmutation">การแปรธาตุนิวเคลียร์ (Nuclear Transmutation)</a>
+<a href="#practice13" data-sec="practice13">แบบฝึกหัดเพิ่มเติม</a>
+<a href="#summary13" data-sec="summary13">สรุปท้ายบท</a>
+</div>
+<a class="ch" href="ch14.html"><span class="num">14</span><span>เคมีอินทรีย์เบื้องต้น<span class="en-sub">Intro to Organic Chemistry</span></span></a>
+<h4>อื่น ๆ</h4>
+<a class="ch" href="formulas.html"><span class="num">Σ</span><span>สรุปสูตรทุกบท<span class="en-sub">Formula sheet</span></span></a>
+</nav>
+<main class="main" id="main">
+<div class="page">
+<header class="ch-hero"><div class="kicker">บทที่ 13 · Nuclear Chemistry</div><h1>เคมีนิวเคลียร์</h1><p class="lede">การสลายกัมมันตรังสี การดุลสมการนิวเคลียร์ เสถียรภาพนิวเคลียส พลังงานยึดเหนี่ยว ครึ่งชีวิต</p><div class="stats"><span class="stat"><b>10</b>หัวข้อ</span><span class="stat"><b>19</b>ตัวอย่างพร้อมวิธีทำ</span></div></header><div class="callout note"><span class="ct">ในบทนี้จะได้เรียน</span>
+<ol>
+<li>ปฏิกิริยานิวเคลียร์และกัมมันตภาพรังสี ต่างจากปฏิกิริยาเคมีอย่างไร</li>
+<li>สัญลักษณ์นิวเคลียร์ และการสลายแบบ α, β⁻, β⁺, การจับอิเล็กตรอน, γ</li>
+<li>การดุลสมการนิวเคลียร์</li>
+<li>เสถียรภาพของนิวเคลียส: อัตราส่วน N/Z, เลขมหัศจรรย์, คู่–คี่</li>
+<li>พลังงานยึดเหนี่ยวนิวเคลียส</li>
+<li>อนุกรมการสลาย ครึ่งชีวิต และการแปรธาตุ</li>
+</ol></div>
+
+<h2 id="intro">ปฏิกิริยานิวเคลียร์และกัมมันตภาพรังสี</h2>
+<div class="grid2">
+<div><b>ปฏิกิริยาเคมี</b><p>อะตอมจัดเรียงตัวใหม่เป็นสารใหม่ แต่ <b>ธาตุยังเป็นธาตุเดิม</b> เช่น \(\ce{C + O2 -> CO2}\)</p></div>
+<div><b>ปฏิกิริยานิวเคลียร์</b><p><b>นิวเคลียสเปลี่ยนแปลง</b> ได้ธาตุใหม่ เช่น การสลายแอลฟา \(\ce{^{210}_{84}Po -> ^{206}_{82}Pb + ^{4}_{2}He}\)</p></div>
+</div>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>สมบัติ</th><th>ปฏิกิริยาเคมี</th><th>ปฏิกิริยานิวเคลียร์</th></tr>
+<tr><td>สิ่งที่เปลี่ยน</td><td>การจัดเรียงอิเล็กตรอนและพันธะเคมี</td><td>องค์ประกอบของนิวเคลียส (โปรตอน/นิวตรอน) หรือสถานะพลังงานของนิวเคลียส</td></tr>
+<tr><td>ผลิตภัณฑ์</td><td>สารใหม่ แต่ธาตุไม่เปลี่ยน</td><td>อาจได้ธาตุใหม่หรือไอโซโทปใหม่</td></tr>
+<tr><td>พลังงาน</td><td>ค่อนข้างน้อย</td><td>มากกว่ามาก (หลายล้านเท่า)</td></tr>
+<tr><td>อัตรา</td><td>ขึ้นกับอุณหภูมิ ความเข้มข้น ความดัน ตัวเร่ง</td><td>อัตราการสลายแทบไม่ขึ้นกับสภาวะภายนอก</td></tr>
+<tr><td>ตัวอย่าง</td><td>การเผาไหม้ กรด–เบส ออกซิเดชัน</td><td>การสลาย α, β, ฟิชชัน, ฟิวชัน</td></tr>
+</table></div>
+<ul>
+<li>นิวเคลียสประกอบด้วยโปรตอนและนิวตรอน (ยกเว้น ¹H มีโปรตอนตัวเดียว)</li>
+<li>นิวเคลียสบางชนิด <b>ไม่เสถียร</b> จะปล่อยอนุภาคและ/หรือรังสีแม่เหล็กไฟฟ้าออกมาเอง เรียกว่า <b>การสลายกัมมันตรังสี</b> <span class="en">radioactive decay</span></li>
+<li>ธาตุที่มีเลขอะตอม <b>มากกว่า 82</b> ไม่มีไอโซโทปที่เสถียรเลย</li>
+</ul>
+
+<h2 id="notation">สัญลักษณ์นิวเคลียร์และชนิดการสลาย</h2>
+<div class="formula">\[{}^{A}_{Z}\mathrm{X}\qquad A = \text{เลขมวล (โปรตอน + นิวตรอน)},\quad Z = \text{เลขอะตอม (โปรตอน)},\quad N = A - Z\ (\text{นิวตรอน})\]</div>
+<p>ตัวอย่าง: \(\ce{^{235}_{92}U}\) มีโปรตอน 92, นิวตรอน 235 − 92 = 143</p>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>อนุภาค</th><th>สัญลักษณ์</th></tr>
+<tr><td>โปรตอน</td><td>\(\ce{^1_1p}\) หรือ \(\ce{^1_1H}\)</td></tr>
+<tr><td>นิวตรอน</td><td>\(\ce{^1_0n}\)</td></tr>
+<tr><td>อิเล็กตรอน / บีตาลบ</td><td>\(\ce{^0_{-1}e}\) หรือ \(\beta^-\)</td></tr>
+<tr><td>โพซิตรอน / บีตาบวก</td><td>\(\ce{^0_{+1}e}\) หรือ \(\beta^+\)</td></tr>
+<tr><td>แอลฟา</td><td>\(\ce{^4_2He}\) หรือ \(\alpha\)</td></tr>
+<tr><td>แกมมา</td><td>\(\ce{^0_0\gamma}\)</td></tr>
+</table></div>
+
+<h3>การสลายแอลฟา (Alpha Decay, α)</h3>
+<ul><li>อนุภาคแอลฟา = <b>โปรตอน 2 + นิวตรอน 2</b> (นิวเคลียสของฮีเลียม)</li><li>นิวเคลียสที่ไม่เสถียรปล่อยอนุภาคแอลฟาออกมา</li><li><b>เลขมวลลดลง 4, เลขอะตอมลดลง 2</b></li></ul>
+<div class="formula">\[{}^{A}_{Z}\mathrm{X} \rightarrow {}^{A-4}_{Z-2}\mathrm{Y} + {}^{4}_{2}\mathrm{He}\qquad\text{ตัวอย่าง: }\ce{^{226}_{88}Ra -> ^{222}_{86}Rn + ^4_2He}\]</div>
+
+<h3>การสลายบีตาลบ (Beta-Minus Decay, β⁻)</h3>
+<ul><li><b>นิวตรอนเปลี่ยนเป็นโปรตอน</b> ปล่อยอิเล็กตรอน (β⁻) และแอนตินิวทริโน</li><li><b>เลขอะตอมเพิ่ม 1, เลขมวลเท่าเดิม</b></li></ul>
+<div class="formula">\[n \rightarrow p + \beta^-\qquad\text{ตัวอย่าง: }\ce{^{63}_{28}Ni -> ^{63}_{29}Cu + ^0_{-1}\beta}\qquad(\Delta A = 0,\ \Delta Z = +1,\ \Delta N = -1)\]</div>
+
+<h3>การสลายบีตาบวก (Beta-Plus Decay, β⁺)</h3>
+<ul><li><b>โปรตอนเปลี่ยนเป็นนิวตรอน</b> ปล่อยโพซิตรอน (β⁺) และนิวทริโน</li><li><b>เลขอะตอมลดลง 1, เลขมวลเท่าเดิม</b></li></ul>
+<div class="formula">\[p \rightarrow n + \beta^+\qquad\text{ตัวอย่าง: }\ce{^{11}_{6}C -> ^{11}_{5}B + ^0_{+1}\beta}\qquad(\Delta A = 0,\ \Delta Z = -1,\ \Delta N = +1)\]</div>
+<div class="callout note"><span class="ct">การประยุกต์ทางคลินิก: PET (Positron Emission Tomography)</span><ul>
+<li>ใช้นิวไคลด์ที่ปล่อยโพซิตรอนในการถ่ายภาพ PET เช่น <b>ฟลูออรีน-18 (¹⁸F)</b> ใน FDG</li>
+<li>โพซิตรอนชนกับอิเล็กตรอนแล้ว <b>ประลัย</b> <span class="en">annihilation</span> ให้โฟตอน 511 keV สองตัวพุ่งออกในทิศเกือบตรงข้ามกัน เครื่องตรวจจับคู่โฟตอนนี้เพื่อสร้างภาพ</li></ul></div>
+
+<h3>การจับอิเล็กตรอน (Electron Capture, EC)</h3>
+<ul><li><b>โปรตอนในนิวเคลียสจับอิเล็กตรอนชั้นในสุด</b> แล้วเปลี่ยนเป็นนิวตรอน ปล่อยนิวทริโน (และรังสีเอกซ์เมื่ออิเล็กตรอนชั้นนอกตกมาแทนที่)</li><li><b>เลขอะตอมลดลง 1, เลขมวลเท่าเดิม</b> (ผลเหมือน β⁺)</li></ul>
+<div class="formula">\[p + e^- \rightarrow n + h\nu\ (\text{x-rays})\qquad\text{ตัวอย่าง: }\ce{^{55}_{26}Fe + ^0_{-1}e -> ^{55}_{25}Mn} + h\nu\]</div>
+
+<h3>การปล่อยรังสีแกมมา (Gamma Emission, γ)</h3>
+<ul><li>รังสีแกมมาคือ <b>คลื่นแม่เหล็กไฟฟ้าพลังงานสูง</b> ที่ปล่อยจากนิวเคลียสที่อยู่ในสถานะกระตุ้น (*)</li><li><b>ไม่เปลี่ยนเลขอะตอมและเลขมวล</b></li><li>ใช้มากในการถ่ายภาพทางเวชศาสตร์นิวเคลียร์</li></ul>
+<div class="formula">\[{}^{A}_{Z}\mathrm{X}^* \rightarrow {}^{A}_{Z}\mathrm{X} + \gamma\qquad\text{ตัวอย่าง: }\ce{^{99m}_{43}Tc -> ^{99}_{43}Tc} + \gamma\]</div>
+<div class="callout note"><span class="ct">การประยุกต์ทางคลินิก: SPECT</span><p>เทคนีเชียม-99m ใช้แพร่หลายในการวินิจฉัย ปล่อยโฟตอนแกมมาพลังงานประมาณ 140 keV และมีครึ่งชีวิตประมาณ 6 ชั่วโมง</p></div>
+
+<h3>อำนาจทะลุทะลวงของรังสี</h3>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>รังสี</th><th>ประจุ</th><th>อำนาจทะลุทะลวง</th><th>วัสดุกำบังทั่วไป</th></tr>
+<tr><td>แอลฟา (α)</td><td>+2</td><td>ต่ำ</td><td>กระดาษ หรือผิวหนังชั้นนอก</td></tr>
+<tr><td>บีตาลบ (β⁻)</td><td>−1</td><td>ปานกลาง</td><td>พลาสติก / อะลูมิเนียมฟอยล์</td></tr>
+<tr><td>บีตาบวก (β⁺)</td><td>+1</td><td>ปานกลาง*</td><td>พลาสติก*</td></tr>
+<tr><td>แกมมา (γ)</td><td>0</td><td>สูง</td><td>ตะกั่วหรือคอนกรีตหนา</td></tr>
+</table></div>
+<p class="en-note">*โพซิตรอนจะประลัยกับอิเล็กตรอนให้โฟตอน 511 keV ดังนั้นการกำบังต้องคิดถึงทั้งโพซิตรอนและโฟตอนที่เกิดขึ้นด้วย</p>
+
+<div class="callout key"><span class="ct">ตารางสรุปการสลาย (ต้องจำ)</span>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>กระบวนการ</th><th class="c">ΔA</th><th class="c">ΔZ</th><th class="c">ΔN</th><th>สิ่งที่เกิดในนิวเคลียส</th></tr>
+<tr><td>แอลฟา (α)</td><td class="c">−4</td><td class="c">−2</td><td class="c">−2</td><td>เสีย 2p + 2n</td></tr>
+<tr><td>บีตาลบ (β⁻)</td><td class="c">0</td><td class="c">+1</td><td class="c">−1</td><td>n → p</td></tr>
+<tr><td>บีตาบวก (β⁺)</td><td class="c">0</td><td class="c">−1</td><td class="c">+1</td><td>p → n</td></tr>
+<tr><td>จับอิเล็กตรอน (EC)</td><td class="c">0</td><td class="c">−1</td><td class="c">+1</td><td>p + e⁻ → n</td></tr>
+<tr><td>แกมมา (γ)</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td>ลดพลังงานเท่านั้น</td></tr>
+</table></div></div>
+
+<h2 id="balancing">การดุลสมการนิวเคลียร์</h2>
+<div class="callout key"><span class="ct">กฎ 2 ข้อ</span>
+<ol><li><b>อนุรักษ์เลขมวล (A)</b>: \(\sum A_{\text{reactants}} = \sum A_{\text{products}}\)</li>
+<li><b>อนุรักษ์เลขอะตอม (Z)</b>: \(\sum Z_{\text{reactants}} = \sum Z_{\text{products}}\)</li></ol>
+<p>นั่นคือ "ผลรวมเลขบน = ผลรวมเลขบน, ผลรวมเลขล่าง = ผลรวมเลขล่าง" ทั้งสองฝั่ง</p></div>
+<div class="callout tip"><span class="ct">ขั้นตอน</span><ol>
+<li>ระบุนิวเคลียสและอนุภาคที่ทราบ</li><li>ดุลเลขมวล (A) หาเลขบนของตัวที่ไม่ทราบ</li><li>ดุลเลขอะตอม (Z) หาเลขล่าง</li><li>ใช้ Z ระบุว่าเป็นธาตุอะไร/อนุภาคอะไร</li><li>ตรวจสอบว่าทั้งสองฝั่งดุลแล้ว</li></ol></div>
+
+<div class="example" id="ex-1"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 1</span><span class="ex-src">ตัวอย่างในสไลด์</span></div>
+<div class="ex-q"><p>การสลายแอลฟาของพอโลเนียม-212: \(\ce{^{212}_{84}Po -> ^{208}_{82}Pb} + X\) จงหา X</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>A: 212 = 208 + A → A = 4 · Z: 84 = 82 + Z → Z = 2 → X = \(\ce{^4_2He}\)</p><span class="ans">X = ⁴₂He (อนุภาคแอลฟา)</span></div></details></div>
+
+<div class="example" id="ex-2"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 2</span><span class="ex-src">Practice Exercise 1</span></div>
+<div class="ex-q"><p>จงหาอนุภาค X ที่หายไป (a) \(\ce{^{137}_{55}Cs -> ^{137}_{56}Ba} + X\) (b) \(\ce{^{20}_{11}Na -> ^{20}_{10}Ne} + X\)</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>(a) A: 137 − 137 = 0 · Z: 55 − 56 = −1 → X = \(\ce{^0_{-1}e}\) (β⁻)</p>
+<p>(b) A: 20 − 20 = 0 · Z: 11 − 10 = +1 → X = \(\ce{^0_{+1}e}\) (β⁺, โพซิตรอน)</p>
+<span class="ans">(a) β⁻ &nbsp; (b) β⁺</span></div></details></div>
+
+<div class="example" id="ex-3"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 3</span><span class="ex-src">Practice Exercise 2</span></div>
+<div class="ex-q"><p>จงหาธาตุ X พร้อมเลขมวล A และเลขอะตอม Z<br>(a) \(\ce{^{226}_{88}Ra} \rightarrow {}^{A}_{Z}X + \ce{^4_2He}\) &nbsp; (b) \(\ce{^{99}_{43}Tc} \rightarrow {}^{A}_{Z}X + \ce{^0_{-1}e}\)</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>(a) A = 226 − 4 = 222, Z = 88 − 2 = 86 → เรดอน \(\ce{^{222}_{86}Rn}\)</p>
+<p>(b) A = 99 − 0 = 99, Z = 43 − (−1) = 44 → รูทีเนียม \(\ce{^{99}_{44}Ru}\)</p>
+<span class="ans">(a) ²²²₈₆Rn &nbsp; (b) ⁹⁹₄₄Ru</span></div></details></div>
+
+<div class="example" id="ex-4"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 4</span><span class="ex-src">Practice Exercise 3</span></div>
+<div class="ex-q"><p>จงเขียนสมการนิวเคลียร์ที่ดุลแล้วของการสลายแอลฟาของทอเรียม-232</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>Th มี Z = 90 → ผลิตภัณฑ์ A = 228, Z = 88 = เรเดียม</p>\[\ce{^{232}_{90}Th -> ^{228}_{88}Ra + ^4_2He}\]</div></details></div>
+
+<div class="example" id="ex-5"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 5</span><span class="ex-src">Practice Exercise 4</span></div>
+<div class="ex-q"><p>จงหา X: \(\ce{^{13}_{6}C} + X \rightarrow \ce{^{14}_{6}C}\)</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>A: 14 − 13 = 1 · Z: 6 − 6 = 0 → X = \(\ce{^1_0n}\)</p><span class="ans">X = นิวตรอน ¹₀n</span></div></details></div>
+
+<div class="example" id="ex-6"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 6</span><span class="ex-src">Practice Exercise 5 — เวชศาสตร์นิวเคลียร์</span></div>
+<div class="ex-q"><p>ฟลูออรีน-18 เป็นนิวไคลด์ที่ปล่อยโพซิตรอนใช้ในการถ่ายภาพ PET จงเติมสมการและระบุนิวเคลียสลูก: \(\ce{^{18}_{9}F} \rightarrow X + \ce{^0_{+1}e}\)</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>A = 18, Z = 9 − 1 = 8 → ออกซิเจน</p>\[\ce{^{18}_{9}F -> ^{18}_{8}O + ^0_{+1}e}\]<span class="ans">นิวเคลียสลูกคือ ออกซิเจน-18</span></div></details></div>
+
+<h2 id="stability">เสถียรภาพของนิวเคลียส (Nuclear Stability)</h2>
+<ul>
+<li><b>แรงนิวเคลียร์อย่างเข้ม</b> <span class="en">strong nuclear force</span> ยึดโปรตอนและนิวตรอนไว้ด้วยกันในนิวเคลียส (แรงดึงดูด ระยะสั้นมาก)</li>
+<li><b>แรงผลักทางไฟฟ้า</b> ระหว่างโปรตอนที่มีประจุบวกพยายามดันนิวเคลียสให้แยก</li>
+<li>เสถียรภาพขึ้นกับสมดุลของแรงเหล่านี้ นิวเคลียสที่ไม่เสถียรจะสลายเพื่อไปสู่สถานะที่พลังงานต่ำกว่า</li>
+</ul>
+<p>ปัจจัยที่มีผลต่อเสถียรภาพ: (1) อัตราส่วนนิวตรอนต่อโปรตอน (N/Z) (2) เลขมหัศจรรย์ (3) จำนวนคู่–คี่ของโปรตอนและนิวตรอน</p>
+
+<h3>1. อัตราส่วนนิวตรอนต่อโปรตอน (N/Z)</h3>
+<div class="formula">\[\frac{N}{Z} = \frac{A - Z}{Z}\]</div>
+<ul>
+<li>นิวเคลียสเบาที่เสถียร มี N/Z <b>ใกล้ 1</b></li>
+<li>นิวเคลียสหนักที่เสถียร ต้องมีนิวตรอน <b>มากกว่า</b> โปรตอน (นิวตรอนช่วย "เจือจาง" แรงผลักของโปรตอน)</li>
+<li>ไม่มีนิวไคลด์ใดที่ Z &gt; 82 เสถียรสมบูรณ์</li>
+</ul>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>นิวไคลด์</th><th>Z</th><th>N</th><th>N/Z</th><th>เสถียรภาพ</th></tr>
+<tr><td>¹²C</td><td>6</td><td>6</td><td>1.00</td><td>เสถียร</td></tr>
+<tr><td>⁴⁰Ca</td><td>20</td><td>20</td><td>1.00</td><td>เสถียร</td></tr>
+<tr><td>¹¹⁹Sn</td><td>50</td><td>69</td><td>1.38</td><td>เสถียร</td></tr>
+<tr><td>²¹⁰Po</td><td>84</td><td>126</td><td>1.50</td><td>กัมมันตรังสี</td></tr>
+</table></div>
+
+<h3>แถบเสถียรภาพ (Belt of Stability)</h3>
+<p>เมื่อพล็อตจำนวนนิวตรอน (N) กับจำนวนโปรตอน (Z) นิวเคลียสที่เสถียรจะอยู่เป็นแถบแคบ ๆ เรียกว่า <b>แถบเสถียรภาพ</b> ช่วงต้นอยู่บนเส้น N = Z แล้วค่อย ๆ โค้งขึ้นเหนือเส้นเมื่อนิวเคลียสหนักขึ้น</p>
+<div class="grid2">
+<div><b>อยู่เหนือแถบ (นิวตรอนเกิน)</b><ul><li>มีนิวตรอนมากเกินไปเทียบกับโปรตอน</li><li>มักสลายแบบ <b>β⁻</b> (n → p) เพื่อลด N/Z</li></ul>\[\ce{^{14}_6C -> ^{14}_7N + e^-}\]</div>
+<div><b>อยู่ใต้แถบ (โปรตอนเกิน)</b><ul><li>มีโปรตอนมากเกินไปเทียบกับนิวตรอน</li><li>มักสลายแบบ <b>β⁺</b> หรือ <b>จับอิเล็กตรอน</b> (p → n) เพื่อเพิ่ม N/Z</li></ul>\[\ce{^{18}_9F -> ^{18}_8O + e^+}\]</div>
+</div>
+<div class="callout tip"><span class="ct">นิวเคลียสหนักมาก (Z &gt; 82)</span><p>มักสลายแบบ <b>แอลฟา</b> เพื่อลดทั้งขนาดและจำนวนโปรตอน</p></div>
+
+<h3>2. เลขมหัศจรรย์ (Magic Numbers)</h3>
+<ul>
+<li>จำนวนโปรตอนหรือนิวตรอนบางค่าทำให้นิวเคลียสเสถียรเป็นพิเศษ เรียกว่า <b>เลขมหัศจรรย์</b>: <b>2, 8, 20, 28, 50, 82, 126</b></li>
+<li>นิวเคลียสที่ทั้งโปรตอนและนิวตรอนเป็นเลขมหัศจรรย์ เรียกว่า <b>doubly magic</b> เช่น \(\ce{^4_2He}\), \(\ce{^{16}_8O}\), \(\ce{^{40}_{20}Ca}\), \(\ce{^{208}_{82}Pb}\)</li>
+</ul>
+
+<h3>3. ผลของจำนวนคู่–คี่ (Even–Odd Effects)</h3>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>จำนวนโปรตอน</th><th>จำนวนนิวตรอน</th><th>แนวโน้มเสถียรภาพ</th></tr>
+<tr><td>คู่</td><td>คู่</td><td>พบมากที่สุดในนิวไคลด์เสถียร</td></tr>
+<tr><td>คู่</td><td>คี่</td><td>พบน้อยกว่า</td></tr>
+<tr><td>คี่</td><td>คู่</td><td>พบน้อยกว่า</td></tr>
+<tr><td>คี่</td><td>คี่</td><td>หายากในนิวไคลด์เสถียร</td></tr>
+</table></div>
+<p>เหตุผล: นิวคลีออนชอบ "จับคู่" กัน การจับคู่ทำให้พลังงานต่ำลง</p>
+
+<div class="example" id="ex-7"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 7</span><span class="ex-src">Practice Exercise 6</span></div>
+<div class="ex-q"><p>ในแต่ละคู่ จงระบุนิวไคลด์ที่เสถียรและที่เป็นกัมมันตรังสี พร้อมอธิบาย (a) ²⁰⁸Pb กับ ²⁰⁹Po (b) ³⁹K กับ ⁴⁰K (c) ⁷¹Ga กับ ⁷⁶Ga</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<div class="tbl-wrap"><table class="tbl"><tr><th>นิวไคลด์</th><th>Z</th><th>N</th><th>ผล</th><th>เหตุผล</th></tr>
+<tr><td>²⁰⁸Pb</td><td>82</td><td>126</td><td><b>เสถียร</b></td><td>doubly magic (82 และ 126)</td></tr>
+<tr><td>²⁰⁹Po</td><td>84</td><td>125</td><td>กัมมันตรังสี</td><td>Z &gt; 82 ไม่มีไอโซโทปเสถียร</td></tr>
+<tr><td>³⁹K</td><td>19</td><td>20</td><td><b>เสถียร</b></td><td>N = 20 เป็นเลขมหัศจรรย์ (คี่–คู่)</td></tr>
+<tr><td>⁴⁰K</td><td>19</td><td>21</td><td>กัมมันตรังสี</td><td>คี่–คี่ ซึ่งไม่ค่อยเสถียร</td></tr>
+<tr><td>⁷¹Ga</td><td>31</td><td>40</td><td><b>เสถียร</b></td><td>N/Z = 1.29 อยู่ในแถบเสถียรภาพ</td></tr>
+<tr><td>⁷⁶Ga</td><td>31</td><td>45</td><td>กัมมันตรังสี</td><td>N/Z = 1.45 นิวตรอนเกิน (สลายแบบ β⁻)</td></tr>
+</table></div></div></details></div>
+
+<h2 id="binding">พลังงานยึดเหนี่ยวนิวเคลียส (Nuclear Binding Energy)</h2>
+<div class="callout def"><span class="ct">นิยาม</span><p><b>พลังงานยึดเหนี่ยวนิวเคลียส</b> คือพลังงานที่ต้องใช้ในการ <b>แยก</b> นิวเคลียสออกเป็นโปรตอนและนิวตรอนแต่ละตัว</p></div>
+<p>มวลของนิวเคลียสจริงจะ <b>น้อยกว่า</b> ผลรวมมวลของโปรตอนและนิวตรอนที่ประกอบกัน ส่วนต่างนี้เรียกว่า <b>มวลพร่อง</b> <span class="en">mass defect, Δm</span> ซึ่งเปลี่ยนเป็นพลังงานตามสมการไอน์สไตน์</p>
+<div class="formula">\[\Delta E = (\Delta m)c^2 \qquad \text{พลังงานยึดเหนี่ยวต่อนิวคลีออน} = \frac{\text{พลังงานยึดเหนี่ยว}}{\text{จำนวนนิวคลีออน (A)}}\]</div>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>ค่าคงที่/การแปลงหน่วย</th><th>ค่า</th></tr>
+<tr><td>c</td><td>3.0 × 10⁸ m/s</td></tr>
+<tr><td>1 kg</td><td>6.022 × 10²⁶ amu</td></tr>
+<tr><td>1 J</td><td>1 kg·m²/s²</td></tr>
+<tr><td>1 amu</td><td>931.5 MeV/c² (MeV = เมกะอิเล็กตรอนโวลต์)</td></tr>
+</table></div>
+<div class="callout key"><span class="ct">ขั้นตอนคำนวณ</span><ol>
+<li>มวลของนิวคลีออนแยกกัน = Z × (มวลอะตอม ¹H) + N × (มวลนิวตรอน) — ใช้มวลอะตอม ¹H เพื่อให้อิเล็กตรอนตัดกันพอดี</li>
+<li>Δm = มวลแยกกัน − มวลอะตอมจริง</li>
+<li>พลังงานยึดเหนี่ยว (MeV) = Δm (amu) × 931.5</li>
+<li>หารด้วย A ได้ต่อนิวคลีออน — <b>ค่ายิ่งมาก นิวเคลียสยิ่งเสถียร</b></li></ol></div>
+
+<div class="example" id="ex-8"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 8</span><span class="ex-src">Practice Exercise 7</span></div>
+<div class="ex-q"><p>เหล็ก-56 เป็นนิวไคลด์ที่เสถียรมาก จงหาพลังงานยึดเหนี่ยวต่อนิวคลีออนของ ⁵⁶Fe และเปรียบเทียบกับ ¹²C (มวลอะตอม ⁵⁶Fe = 55.934939 amu; ¹H = 1.007825 amu; นิวตรอน = 1.008665 amu)</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p><b>⁵⁶Fe</b>: Z = 26, N = 30</p>
+\[\text{มวลแยก} = 26(1.007825) + 30(1.008665) = 26.20345 + 30.25995 = 56.46340\ \text{amu}\]
+\[\Delta m = 56.46340 - 55.934939 = 0.528461\ \text{amu}\]
+\[\text{BE} = 0.528461\times931.5 = 492.3\ \text{MeV} \Rightarrow \frac{492.3}{56} = 8.79\ \text{MeV/นิวคลีออน}\]
+<p>(คิดเป็นจูล: \(0.528461\ \text{amu}\times\frac{1\ \text{kg}}{6.022\times10^{26}\ \text{amu}}\times(3.0\times10^8)^2 = 7.90\times10^{-11}\ \text{J}\) หรือ 1.41 × 10⁻¹² J/นิวคลีออน)</p>
+<p><b>¹²C</b>: Z = 6, N = 6 (มวลอะตอม = 12.000000 amu พอดี)</p>
+\[\Delta m = 6(1.007825) + 6(1.008665) - 12.000000 = 0.098940\ \text{amu}\]
+\[\text{BE} = 0.098940\times931.5 = 92.16\ \text{MeV}\Rightarrow\frac{92.16}{12} = 7.68\ \text{MeV/นิวคลีออน}\]
+<span class="ans">⁵⁶Fe: 8.79 MeV/นิวคลีออน &gt; ¹²C: 7.68 MeV/นิวคลีออน → ⁵⁶Fe เสถียรกว่า</span>
+<p>เหล็ก-56 อยู่ใกล้ยอดของกราฟพลังงานยึดเหนี่ยวต่อนิวคลีออน จึงเป็นหนึ่งในนิวเคลียสที่เสถียรที่สุด</p>
+</div></details></div>
+
+<div class="example" id="ex-9"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 9</span><span class="ex-src">Practice Exercise 8</span></div>
+<div class="ex-q"><p>ยูเรเนียม-235 เป็นเชื้อเพลิงในโรงไฟฟ้านิวเคลียร์ จงหาพลังงานยึดเหนี่ยวต่อนิวคลีออนของ ²³⁵U (มวลอะตอม 235.043924 amu) นิวไคลด์นี้เสถียรกว่าหรือน้อยกว่า ¹²C</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>Z = 92, N = 143</p>
+\[\Delta m = 92(1.007825) + 143(1.008665) - 235.043924 = 236.958995 - 235.043924 = 1.915071\ \text{amu}\]
+\[\text{BE} = 1.915071\times931.5 = 1784\ \text{MeV}\Rightarrow\frac{1784}{235} = 7.59\ \text{MeV/นิวคลีออน}\]
+<span class="ans">²³⁵U: 7.59 MeV/นิวคลีออน &lt; ¹²C: 7.68 → ²³⁵U เสถียรน้อยกว่าเล็กน้อย</span>
+<p>นิวเคลียสหนักมีพลังงานยึดเหนี่ยวต่อนิวคลีออนต่ำกว่าเหล็ก การแตกตัว (fission) เป็นนิวเคลียสขนาดกลางจึงปล่อยพลังงานออกมา</p>
+</div></details></div>
+
+<h2 id="series">อนุกรมการสลายกัมมันตรังสี (Radioactive Decay Series)</h2>
+<div class="callout def"><span class="ct">นิยาม</span><p><b>อนุกรมการสลาย</b> คือลำดับการสลายต่อเนื่อง จากนิวไคลด์แม่ที่ไม่เสถียร ผ่านนิวไคลด์ลูกหลายตัว จนได้นิวไคลด์ที่เสถียร</p>
+<ul><li><b>นิวไคลด์แม่</b> <span class="en">parent nuclide</span>: ตัวตั้งต้นที่สลาย</li><li><b>นิวไคลด์ลูก</b> <span class="en">daughter nuclide</span>: ตัวที่เกิดจากการสลาย</li><li><b>นิวไคลด์ตัวกลาง</b> <span class="en">intermediate</span>: นิวไคลด์ลูกที่ยังสลายต่อ</li><li><b>ผลิตภัณฑ์สุดท้าย</b> <span class="en">end product</span>: นิวไคลด์เสถียรตัวสุดท้าย</li></ul></div>
+<p>อนุกรมยูเรเนียม-238 (ครึ่งชีวิตในวงเล็บ):</p>
+<p class="mono" style="line-height:2">²³⁸U (4.5×10⁹ y) →α ²³⁴Th (24.5 d) →β ²³⁴Pa (1.14 min) →β ²³⁴U (2.33×10⁵ y) →α ²³⁰Th (8.3×10⁴ y) →α ²²⁶Ra (1,590 y) →α ²²²Rn (3.83 d) →α ²¹⁸Po (3.05 min) →α ²¹⁴Pb (26.8 min) →β ²¹⁴Bi (19.7 min) →β ²¹⁴Po (1.5×10⁻⁴ s) →α ²¹⁰Pb (22 y) →β ²¹⁰Bi (5 d) →β ²¹⁰Po (140 d) →α <b>²⁰⁶Pb (เสถียร)</b></p>
+
+<div class="example" id="ex-10"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 10</span><span class="ex-src">คำถามในสไลด์</span></div>
+<div class="ex-q"><p>ต้องเกิดการสลายแอลฟาและบีตาลบกี่ครั้ง จึงเปลี่ยน ²³⁸U (Z = 92) เป็น ²⁰⁶Pb (Z = 82)</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>เลขมวลเปลี่ยนได้จาก α เท่านั้น: ΔA = 238 − 206 = 32 → α = 32/4 = <b>8 ครั้ง</b></p>
+<p>α 8 ครั้ง ทำให้ Z ลดลง 16 → 92 − 16 = 76 แต่ Pb มี Z = 82 ต้องเพิ่ม Z อีก 6 → β⁻ = <b>6 ครั้ง</b></p>
+<span class="ans">8α และ 6β⁻ (ตรงกับแผนภาพอนุกรม)</span></div></details></div>
+
+<div class="example" id="ex-11"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 11</span><span class="ex-src">Practice Exercise 9</span></div>
+<div class="ex-q"><p>ตะกั่ว-214 สลายต่อเนื่องดังนี้: \(\ce{^{214}_{82}Pb} \rightarrow X + \beta^-\), \(X \rightarrow Y + \beta^-\), \(Y \rightarrow Z + \alpha\) จงหา X, Y, Z</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>β⁻: A เท่าเดิม, Z +1 · α: A −4, Z −2</p>
+<ul><li>X: A = 214, Z = 83 → \(\ce{^{214}_{83}Bi}\)</li><li>Y: A = 214, Z = 84 → \(\ce{^{214}_{84}Po}\)</li><li>Z: A = 210, Z = 82 → \(\ce{^{210}_{82}Pb}\)</li></ul>
+<span class="ans">X = ²¹⁴₈₃Bi, Y = ²¹⁴₈₄Po, Z = ²¹⁰₈₂Pb</span></div></details></div>
+
+<h2 id="halflife">ครึ่งชีวิตของไอโซโทปกัมมันตรังสี</h2>
+<div class="callout def"><span class="ct">นิยาม</span><p><b>ครึ่งชีวิต</b> <span class="en">half-life, t½</span> คือเวลาที่นิวเคลียสกัมมันตรังสีในตัวอย่าง <b>สลายไปครึ่งหนึ่ง</b></p>
+<ul><li>ไอโซโทปแต่ละชนิดมีครึ่งชีวิตเฉพาะตัว</li><li>ผ่านไป 1 ครึ่งชีวิต เหลือ 50%, 2 ครึ่งชีวิต เหลือ 25%, 3 ครึ่งชีวิต เหลือ 12.5%</li><li>การสลายเกิดขึ้นเองแบบสุ่ม และเป็น <b>ปฏิกิริยาอันดับหนึ่ง</b> (เชื่อมโยงกับบทที่ 10)</li></ul></div>
+<div class="formula">\[\text{มวลที่เหลือ} = m_0\left(\frac12\right)^{n}\qquad n = \frac{t}{t_{1/2}}\ (\text{จำนวนครึ่งชีวิต})\]</div>
+<p>ตัวอย่าง: ไอโอดีน-131 มีครึ่งชีวิตประมาณ 8 วัน — เริ่ม 10 g → วันที่ 8 เหลือ 5 g → วันที่ 16 เหลือ 2.5 g → วันที่ 24 เหลือ 1.25 g</p>
+
+<div class="example" id="ex-12"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 12</span><span class="ex-src">Practice Exercise 10</span></div>
+<div class="ex-q"><p>ไอโซโทปกัมมันตรังสีมวลเริ่มต้น 20 g ผ่านไป 2 ชั่วโมงเหลือ 1.25 g จงหาครึ่งชีวิต</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>20 → 10 → 5 → 2.5 → 1.25 = 4 ครึ่งชีวิต (หรือ 1.25/20 = 1/16 = (½)⁴)</p><p>t½ = 2 h / 4 = 0.5 h</p><span class="ans">t½ = 30 นาที</span></div></details></div>
+
+<div class="example" id="ex-13"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 13</span><span class="ex-src">Practice Exercise 11</span></div>
+<div class="ex-q"><p>หลัง 120 วัน ตัวอย่างซีเซียม-137 เหลือ 200 g ถ้าครึ่งชีวิตเป็น 30 วัน จงหามวลเริ่มต้น</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>n = 120/30 = 4 → m₀ = 200 × 2⁴ = 3200 g</p><span class="ans">มวลเริ่มต้น 3200 g (3.2 kg)</span>
+<div class="callout note"><span class="ct">หมายเหตุ</span><p>ค่าครึ่งชีวิตจริงของ Cs-137 ประมาณ 30 <b>ปี</b> โจทย์นี้ใช้หน่วยวันเพื่อฝึกคำนวณ</p></div></div></details></div>
+
+<h3>ค่าคงที่การสลายและครึ่งชีวิต</h3>
+<p><b>ค่าคงที่การสลาย</b> <span class="en">decay constant, k</span> คือความน่าจะเป็นที่นิวเคลียสหนึ่งจะสลายต่อหน่วยเวลา (หน่วย s⁻¹, min⁻¹, year⁻¹)</p>
+<div class="formula">\[t_{1/2} = \frac{\ln 2}{k} = \frac{0.693}{k}\qquad \ln\frac{N_t}{N_0} = -kt\]</div>
+
+<div class="example" id="ex-14"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 14</span><span class="ex-src">Practice Exercise 12</span></div>
+<div class="ex-q"><p>ไอโซโทปหนึ่งมีค่าคงที่การสลาย 1.0 × 10⁻¹³ s⁻¹ จงหาครึ่งชีวิตเป็นปี</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+\[t_{1/2} = \frac{0.693}{1.0\times10^{-13}} = 6.93\times10^{12}\ \text{s}\]
+\[\frac{6.93\times10^{12}\ \text{s}}{3.156\times10^{7}\ \text{s/ปี}} = 2.2\times10^{5}\ \text{ปี}\]
+<span class="ans">t½ ≈ 2.2 × 10⁵ ปี</span></div></details></div>
+
+<div class="example" id="ex-15"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 15</span><span class="ex-src">Practice Exercise 13</span></div>
+<div class="ex-q"><p>เทคนีเชียม-99 (\(\ce{^{99}_{43}Tc}\)) สลายแบบบีตา มี k = 1.0 × 10⁻¹³ s⁻¹ จงหาครึ่งชีวิตเป็นปี และเขียนสมการการสลาย</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>คำนวณเหมือนข้อ 12: t½ ≈ 2.2 × 10⁵ ปี</p>\[\ce{^{99}_{43}Tc -> ^{99}_{44}Ru + ^0_{-1}e}\]<span class="ans">t½ ≈ 2.2 × 10⁵ ปี</span></div></details></div>
+
+<h3>การประยุกต์ครึ่งชีวิตในทางการแพทย์</h3>
+<ul><li>บอกว่าสารติดตามรังสี <span class="en">radioactive tracer</span> ยังออกฤทธิ์อยู่นานเท่าใด</li><li>ใช้วางแผนการถ่ายภาพวินิจฉัย</li><li>ใช้ประเมินปริมาณรังสีที่ผู้ป่วยได้รับตามเวลา</li><li>ช่วยในการจัดการและกำจัดกากกัมมันตรังสีอย่างปลอดภัย</li></ul>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>ไอโซโทป</th><th>ครึ่งชีวิต (โดยประมาณ)</th><th>การใช้งาน</th></tr>
+<tr><td>เทคนีเชียม-99m</td><td>6 ชั่วโมง</td><td>ถ่ายภาพวินิจฉัย (SPECT)</td></tr>
+<tr><td>ไอโอดีน-131</td><td>8 วัน</td><td>รักษาโรคต่อมไทรอยด์</td></tr>
+<tr><td>ฟลูออรีน-18</td><td>110 นาที</td><td>ถ่ายภาพ PET</td></tr>
+</table></div>
+
+<h2 id="transmutation">การแปรธาตุนิวเคลียร์ (Nuclear Transmutation)</h2>
+<div class="callout def"><span class="ct">นิยาม</span><p><b>การแปรธาตุ</b> คือการเปลี่ยนธาตุหนึ่งเป็นอีกธาตุหนึ่งโดยการเปลี่ยนจำนวนโปรตอนในนิวเคลียส</p>
+<ul><li><b>แบบธรรมชาติ</b>: เกิดเองจากการสลายกัมมันตรังสี</li><li><b>แบบประดิษฐ์</b> <span class="en">artificial</span>: ยิงนิวเคลียสด้วยอนุภาค เช่น นิวตรอน โปรตอน หรือแอลฟา</li></ul></div>
+<p>ตัวอย่าง (การแปรธาตุประดิษฐ์ครั้งแรกโดยรัทเทอร์ฟอร์ด): ยิงไนโตรเจน-14 ด้วยอนุภาคแอลฟา ได้ออกซิเจน-17 และโปรตอน</p>
+<div class="formula">\[\ce{^{14}_7N + ^4_2He -> ^{17}_8O + ^1_1H}\]</div>
+<h3>สัญลักษณ์แบบย่อ</h3>
+<div class="formula">\[A(a,\,b)B \qquad\text{เช่น}\quad \ce{^{14}_7N}(\alpha,\,p)\ce{^{17}_8O}\]</div>
+<div class="tbl-wrap"><table class="tbl"><tr><th>สัญลักษณ์</th><th>ความหมาย</th></tr>
+<tr><td>A</td><td>นิวเคลียสเป้า <span class="en">target nucleus</span></td></tr><tr><td>a</td><td>อนุภาคที่ยิงเข้าไป <span class="en">projectile</span></td></tr><tr><td>b</td><td>อนุภาคที่ปล่อยออกมา</td></tr><tr><td>B</td><td>นิวเคลียสผลิตภัณฑ์</td></tr></table></div>
+<p>อนุภาคที่พบบ่อยในสัญลักษณ์ย่อ: p = \(\ce{^1_1H}\), n = \(\ce{^1_0n}\), d (ดิวเทอรอน) = \(\ce{^2_1H}\), α = \(\ce{^4_2He}\)</p>
+
+<div class="example" id="ex-16"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 16</span><span class="ex-src">Practice Exercise 14</span></div>
+<div class="ex-q"><p>จงเขียนสมการนิวเคลียร์เต็มของปฏิกิริยา (a) \(\ce{^{56}_{26}Fe}(d,\alpha)\ce{^{54}_{25}Mn}\) (b) \(\ce{^{18}_8O}(p,n)\ce{^{18}_9F}\)</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>(a) \(\ce{^{56}_{26}Fe + ^2_1H -> ^{54}_{25}Mn + ^4_2He}\) &nbsp; ตรวจ: A 58 = 58, Z 27 = 27 ✓</p>
+<p>(b) \(\ce{^{18}_8O + ^1_1H -> ^{18}_9F + ^1_0n}\) &nbsp; ตรวจ: A 19 = 19, Z 9 = 9 ✓ (นี่คือวิธีผลิต F-18 สำหรับ PET ในไซโคลตรอน)</p>
+</div></details></div>
+
+<h2 id="practice13">แบบฝึกหัดเพิ่มเติม</h2>
+<div class="example" id="ex-17"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 17</span><span class="ex-src">ฝึกเพิ่ม</span><span class="ex-level">★ ง่าย</span></div>
+<div class="ex-q"><p>จงเขียนสมการการสลายบีตาลบของคาร์บอน-14 และการสลายแอลฟาของยูเรเนียม-238</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">\[\ce{^{14}_6C -> ^{14}_7N + ^0_{-1}e}\qquad \ce{^{238}_{92}U -> ^{234}_{90}Th + ^4_2He}\]</div></details></div>
+
+<div class="example" id="ex-18"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 18</span><span class="ex-src">ฝึกเพิ่ม</span><span class="ex-level">★★ ปานกลาง</span></div>
+<div class="ex-q"><p>ผู้ป่วยได้รับ Tc-99m 80 mg (t½ = 6 ชั่วโมง) หลัง 24 ชั่วโมงจะเหลือในร่างกาย (สมมติไม่ถูกขับออก) กี่ mg</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>n = 24/6 = 4 → 80 × (½)⁴ = 5 mg</p><span class="ans">5 mg</span></div></details></div>
+
+<div class="example" id="ex-19"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 19</span><span class="ex-src">ฝึกเพิ่ม</span><span class="ex-level">★★★ ท้าทาย</span></div>
+<div class="ex-q"><p>ไอโซโทปหนึ่งมี t½ = 5.0 วัน ต้องใช้เวลากี่วันจึงเหลือ 10% ของเดิม</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>k = 0.693/5.0 = 0.1386 d⁻¹ · t = ln(100/10)/k = 2.303/0.1386 = 16.6 วัน</p><span class="ans">≈ 16.6 วัน</span></div></details></div>
+
+<h2 id="summary13">สรุปท้ายบท</h2>
+<ul class="chk">
+<li>ปฏิกิริยานิวเคลียร์เปลี่ยนนิวเคลียส ได้ธาตุใหม่ พลังงานสูงมาก อัตราไม่ขึ้นกับสภาวะภายนอก</li>
+<li>α: A−4, Z−2 · β⁻: Z+1 · β⁺/EC: Z−1 · γ: ไม่เปลี่ยน A, Z</li>
+<li>ดุลสมการ: ผลรวมเลขมวลและเลขอะตอมสองฝั่งเท่ากัน</li>
+<li>นิวตรอนเกิน → β⁻ · โปรตอนเกิน → β⁺/EC · Z &gt; 82 → α</li>
+<li>เลขมหัศจรรย์ 2, 8, 20, 28, 50, 82, 126 · คู่–คู่ เสถียรที่สุด</li>
+<li>BE = Δm × 931.5 MeV/amu; BE ต่อนิวคลีออนมาก = เสถียร (⁵⁶Fe สูงสุดโดยประมาณ)</li>
+<li>t½ = 0.693/k; เหลือ m₀(½)ⁿ</li>
+<li>การแปรธาตุ: A(a,b)B</li>
+</ul>
+<nav class="pager"><a class="pn prev" href="ch12.html"><small>← บทก่อนหน้า</small>บทที่ 12 กรดและเบส</a><a class="pn next" href="ch14.html"><small>บทถัดไป →</small>บทที่ 14 เคมีอินทรีย์เบื้องต้น</a></nav>
+</div>
+</main>
+</div>
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="assets/vendor/smiles-drawer.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

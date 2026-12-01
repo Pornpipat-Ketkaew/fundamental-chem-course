@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สรุปสูตรทุกบท · เคมีพื้นฐาน</title>
+<meta name="description" content="สรุปสูตรสำคัญบทที่ 10–14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('chem-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="เปิดเมนู">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>เคมีพื้นฐาน <small>Fundamental Chemistry</small></a>
+  <span class="spacer"></span>
+  <input class="search" id="search" type="search" placeholder="ค้นหาหัวข้อ เช่น pH, half-life, R/S" aria-label="ค้นหาหัวข้อ">
+  <button class="iconbtn" id="solBtn" title="เปิด/ปิดเฉลยทั้งหมดในหน้านี้">เฉลยทั้งหมด</button>
+  <button class="iconbtn" id="themeBtn" title="สลับโหมดสว่าง/มืด" aria-label="สลับธีม">☾ ธีม</button>
+</header>
+<div class="app">
+<nav class="side" id="side" aria-label="สารบัญ">
+<a class="home-link" href="index.html">🏠 หน้าแรก / วิธีใช้</a>
+<h4>บทเรียน</h4>
+<a class="ch" href="ch10.html"><span class="num">10</span><span>จลนศาสตร์เคมี<span class="en-sub">Chemical Kinetics</span></span></a>
+<a class="ch" href="ch11.html"><span class="num">11</span><span>อุณหเคมี<span class="en-sub">Thermochemistry</span></span></a>
+<a class="ch" href="ch12.html"><span class="num">12</span><span>กรดและเบส<span class="en-sub">Acids and Bases</span></span></a>
+<a class="ch" href="ch13.html"><span class="num">13</span><span>เคมีนิวเคลียร์<span class="en-sub">Nuclear Chemistry</span></span></a>
+<a class="ch" href="ch14.html"><span class="num">14</span><span>เคมีอินทรีย์เบื้องต้น<span class="en-sub">Intro to Organic Chemistry</span></span></a>
+<h4>อื่น ๆ</h4>
+<a class="ch" href="formulas.html" aria-current="page"><span class="num">Σ</span><span>สรุปสูตรทุกบท<span class="en-sub">Formula sheet</span></span></a>
+</nav>
+<main class="main" id="main">
+<div class="page">
+<header class="ch-hero"><div class="kicker">Formula sheet</div><h1>สรุปสูตรทุกบท</h1><p class="lede">สูตรและตารางที่ต้องจำจากบทที่ 10–14 ในหน้าเดียว ใช้ทบทวนก่อนสอบ</p></header>
+
+<h2 id="f10">บทที่ 10 จลนศาสตร์เคมี</h2>
+<div class="formula">\[\text{rate} = -\frac{1}{a}\frac{\Delta[\mathrm A]}{\Delta t} = \frac{1}{c}\frac{\Delta[\mathrm C]}{\Delta t}\qquad \text{Rate} = k[\mathrm A]^x[\mathrm B]^y\]</div>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>อันดับ</th><th>Integrated rate law</th><th>กราฟเส้นตรง</th><th>t½</th><th>หน่วย k</th></tr>
+<tr><td>0</td><td>\([\mathrm A]_t=[\mathrm A]_0-kt\)</td><td>[A] vs t</td><td>\([\mathrm A]_0/2k\)</td><td>M/s</td></tr>
+<tr><td>1</td><td>\(\ln[\mathrm A]_t=\ln[\mathrm A]_0-kt\)</td><td>ln[A] vs t</td><td>\(0.693/k\)</td><td>s⁻¹</td></tr>
+<tr><td>2</td><td>\(1/[\mathrm A]_t=1/[\mathrm A]_0+kt\)</td><td>1/[A] vs t</td><td>\(1/k[\mathrm A]_0\)</td><td>M⁻¹s⁻¹</td></tr>
+</table></div>
+<div class="formula">\[k = Ae^{-E_a/RT}\qquad \ln\frac{k_2}{k_1}=\frac{E_a}{R}\left(\frac1{T_1}-\frac1{T_2}\right)\qquad R = 8.314\ \text{J mol}^{-1}\text{K}^{-1}\]</div>
+
+<h2 id="f11">บทที่ 11 อุณหเคมี</h2>
+<div class="formula">\[\Delta E = q + w\qquad H = E + PV\qquad \Delta H = q_p\qquad \Delta E = \Delta H - RT\Delta n_{\text{gas}}\]</div>
+<div class="formula">\[\Delta X^\circ_{\text{rxn}} = \sum n X^\circ(\text{products}) - \sum m X^\circ(\text{reactants})\quad (X = \Delta H_f,\ S,\ \Delta G_f)\]</div>
+<div class="formula">\[\Delta S_{\text{univ}} = \Delta S_{\text{sys}} + \Delta S_{\text{surr}}\qquad \Delta G = \Delta H - T\Delta S\]</div>
+<ul><li>เข้าระบบ = +, ออกจากระบบ = − · คายความร้อน ΔH &lt; 0</li><li>กลับสมการ → ΔH กลับเครื่องหมาย · คูณสมการ → ΔH คูณตาม (กฎของเฮสส์)</li><li>ธาตุในสภาวะมาตรฐาน: ΔH°f = ΔG°f = 0 แต่ S° &gt; 0</li><li>ΔS<sub>univ</sub> &gt; 0 หรือ ΔG &lt; 0 → เกิดขึ้นเองได้</li></ul>
+
+<h2 id="f12">บทที่ 12 กรดและเบส</h2>
+<div class="formula">\[K_w = [\ce{H+}][\ce{OH-}] = 1.0\times10^{-14}\qquad \mathrm{pH} = -\log[\ce{H+}]\qquad \mathrm{pH}+\mathrm{pOH} = 14\]</div>
+<div class="formula">\[K_a = \frac{[\ce{H+}][\ce{A-}]}{[\ce{HA}]}\qquad K_b = \frac{[\ce{BH+}][\ce{OH-}]}{[\ce{B}]}\qquad x \approx \sqrt{K C_0}\ (\text{ถ้า } x/C_0 &lt; 5\%)\]</div>
+<div class="formula">\[K_a\times K_b = K_w\qquad \mathrm{p}K_a + \mathrm{p}K_b = 14\qquad \%\text{ionization} = \frac{x}{C_0}\times100\]</div>
+<ul><li>กรดแก่: HCl, HBr, HI, HNO₃, H₂SO₄, HClO₄ (ออกโซแอซิด O − H ≥ 2)</li><li>เบสแก่: LiOH, NaOH, KOH, RbOH, CsOH, Ca(OH)₂, Sr(OH)₂, Ba(OH)₂</li><li>ลิวอิส: กรดรับคู่ e⁻ · เบรินสเตด: กรดให้ H⁺</li></ul>
+
+<h2 id="f13">บทที่ 13 เคมีนิวเคลียร์</h2>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>การสลาย</th><th>อนุภาค</th><th class="c">ΔA</th><th class="c">ΔZ</th><th>ใช้เมื่อ</th></tr>
+<tr><td>α</td><td>⁴₂He</td><td class="c">−4</td><td class="c">−2</td><td>Z &gt; 82</td></tr>
+<tr><td>β⁻</td><td>⁰₋₁e</td><td class="c">0</td><td class="c">+1</td><td>นิวตรอนเกิน (เหนือแถบ)</td></tr>
+<tr><td>β⁺</td><td>⁰₊₁e</td><td class="c">0</td><td class="c">−1</td><td>โปรตอนเกิน (ใต้แถบ)</td></tr>
+<tr><td>EC</td><td>จับ ⁰₋₁e</td><td class="c">0</td><td class="c">−1</td><td>โปรตอนเกิน</td></tr>
+<tr><td>γ</td><td>⁰₀γ</td><td class="c">0</td><td class="c">0</td><td>นิวเคลียสกระตุ้น</td></tr>
+</table></div>
+<div class="formula">\[\text{BE} = \Delta m\times931.5\ \text{MeV/amu}\qquad \Delta m = Z(m_{^1\text{H}}) + N(m_n) - m_{\text{atom}}\qquad \Delta E = \Delta m\,c^2\]</div>
+<div class="formula">\[t_{1/2} = \frac{0.693}{k}\qquad m = m_0\left(\tfrac12\right)^{t/t_{1/2}}\qquad \ln\frac{N_t}{N_0} = -kt\qquad A(a,b)B\]</div>
+<p>เลขมหัศจรรย์: 2, 8, 20, 28, 50, 82, 126 · คู่–คู่ เสถียรที่สุด, คี่–คี่ หายาก</p>
+
+<h2 id="f14">บทที่ 14 เคมีอินทรีย์เบื้องต้น</h2>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>ประเภท</th><th>สูตรทั่วไป</th><th>คำลงท้าย</th><th>ไฮบริดของ C</th></tr>
+<tr><td>แอลเคน</td><td>CₙH₂ₙ₊₂</td><td>-ane</td><td>sp³ (109.5°)</td></tr>
+<tr><td>ไซโคลแอลเคน</td><td>CₙH₂ₙ</td><td>cyclo-…-ane</td><td>sp³</td></tr>
+<tr><td>แอลคีน</td><td>CₙH₂ₙ</td><td>-ene</td><td>sp² (120°)</td></tr>
+<tr><td>แอลไคน์</td><td>CₙH₂ₙ₋₂</td><td>-yne</td><td>sp (180°)</td></tr>
+</table></div>
+<ul>
+<li>รากชื่อ: meth, eth, prop, but, pent, hex, hept, oct, non, dec</li>
+<li>IUPAC: สายยาวสุด → เลขตำแหน่งน้อยสุด → หมู่เรียงตามตัวอักษร (ไม่นับ di/tri) → จุลภาคระหว่างตัวเลข ขีดระหว่างตัวเลขกับคำ</li>
+<li>CIP: I &gt; Br &gt; Cl &gt; S &gt; F &gt; O &gt; N &gt; C &gt; H · หมู่ลำดับ 4 อยู่หลัง: ตามเข็ม = R, ทวนเข็ม = S</li>
+<li>กลับทุกศูนย์ไครัล = เอแนนทิโอเมอร์ · กลับบางศูนย์ = ไดแอสเตอริโอเมอร์ · สเตอริโอไอโซเมอร์สูงสุด 2ⁿ</li>
+<li>ออกซิเดชัน: 1° alcohol → aldehyde → carboxylic acid · 2° → ketone · 3° ไม่เกิด</li>
+<li>หมู่ฟังก์ชัน: –OH, R–O–R′, –CHO, R–CO–R′, –COOH, –COO–, –NH₂, –CONH₂</li>
+</ul>
+
+</div>
+</main>
+</div>
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="assets/vendor/smiles-drawer.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

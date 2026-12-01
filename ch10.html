@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บทที่ 10 จลนศาสตร์เคมี (Chemical Kinetics) · เคมีพื้นฐาน</title>
+<meta name="description" content="อัตราการเกิดปฏิกิริยา กฎอัตรา อันดับปฏิกิริยา ครึ่งชีวิต และสมการอาร์เรเนียส">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('chem-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="เปิดเมนู">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>เคมีพื้นฐาน <small>Fundamental Chemistry</small></a>
+  <span class="spacer"></span>
+  <input class="search" id="search" type="search" placeholder="ค้นหาหัวข้อ เช่น pH, half-life, R/S" aria-label="ค้นหาหัวข้อ">
+  <button class="iconbtn" id="solBtn" title="เปิด/ปิดเฉลยทั้งหมดในหน้านี้">เฉลยทั้งหมด</button>
+  <button class="iconbtn" id="themeBtn" title="สลับโหมดสว่าง/มืด" aria-label="สลับธีม">☾ ธีม</button>
+</header>
+<div class="app">
+<nav class="side" id="side" aria-label="สารบัญ">
+<a class="home-link" href="index.html">🏠 หน้าแรก / วิธีใช้</a>
+<h4>บทเรียน</h4>
+<a class="ch" href="ch10.html" aria-current="page"><span class="num">10</span><span>จลนศาสตร์เคมี<span class="en-sub">Chemical Kinetics</span></span></a>
+<div class="toc">
+<a href="#rate" data-sec="rate">อัตราการเกิดปฏิกิริยา (The Rate of a Reaction)</a>
+<a href="#rate-law" data-sec="rate-law">กฎอัตรา (The Rate Law)</a>
+<a href="#integrated" data-sec="integrated">ความเข้มข้นกับเวลา (Integrated Rate Laws)</a>
+<a href="#arrhenius" data-sec="arrhenius">พลังงานก่อกัมมันต์และผลของอุณหภูมิ (Activation Energy &amp; Arrhenius)</a>
+<a href="#practice10" data-sec="practice10">แบบฝึกหัดเพิ่มเติม</a>
+<a href="#summary10" data-sec="summary10">สรุปท้ายบท</a>
+</div>
+<a class="ch" href="ch11.html"><span class="num">11</span><span>อุณหเคมี<span class="en-sub">Thermochemistry</span></span></a>
+<a class="ch" href="ch12.html"><span class="num">12</span><span>กรดและเบส<span class="en-sub">Acids and Bases</span></span></a>
+<a class="ch" href="ch13.html"><span class="num">13</span><span>เคมีนิวเคลียร์<span class="en-sub">Nuclear Chemistry</span></span></a>
+<a class="ch" href="ch14.html"><span class="num">14</span><span>เคมีอินทรีย์เบื้องต้น<span class="en-sub">Intro to Organic Chemistry</span></span></a>
+<h4>อื่น ๆ</h4>
+<a class="ch" href="formulas.html"><span class="num">Σ</span><span>สรุปสูตรทุกบท<span class="en-sub">Formula sheet</span></span></a>
+</nav>
+<main class="main" id="main">
+<div class="page">
+<header class="ch-hero"><div class="kicker">บทที่ 10 · Chemical Kinetics</div><h1>จลนศาสตร์เคมี</h1><p class="lede">อัตราการเกิดปฏิกิริยา กฎอัตรา อันดับปฏิกิริยา ครึ่งชีวิต และสมการอาร์เรเนียส</p><div class="stats"><span class="stat"><b>6</b>หัวข้อ</span><span class="stat"><b>15</b>ตัวอย่างพร้อมวิธีทำ</span></div></header><div class="callout note"><span class="ct">ในบทนี้จะได้เรียน</span>
+<ol>
+<li>อัตราการเกิดปฏิกิริยา <span class="en">reaction rate</span> และความสัมพันธ์กับสัมประสิทธิ์ในสมการ</li>
+<li>กฎอัตรา <span class="en">rate law</span> และอันดับของปฏิกิริยา <span class="en">reaction order</span> หาจากข้อมูลการทดลอง</li>
+<li>ความสัมพันธ์ระหว่างความเข้มข้นกับเวลา (integrated rate law) และครึ่งชีวิต <span class="en">half-life</span></li>
+<li>ทฤษฎีการชน พลังงานก่อกัมมันต์ <span class="en">activation energy</span> และสมการอาร์เรเนียส <span class="en">Arrhenius equation</span></li>
+</ol>
+</div>
+
+<h2 id="rate">อัตราการเกิดปฏิกิริยา (The Rate of a Reaction)</h2>
+
+<div class="callout def"><span class="ct">นิยาม</span>
+<p><b>จลนศาสตร์เคมี</b> <span class="en">chemical kinetics</span> คือสาขาของเคมีที่ศึกษา <b>ความเร็ว</b> หรือ <b>อัตรา</b> ที่ปฏิกิริยาเคมีเกิดขึ้น</p>
+<p><b>อัตราการเกิดปฏิกิริยา</b> <span class="en">reaction rate</span> คือ <span class="hl">การเปลี่ยนแปลงความเข้มข้นของสารตั้งต้นหรือผลิตภัณฑ์ต่อหนึ่งหน่วยเวลา</span> หน่วยที่ใช้บ่อยคือ mol/L·s หรือ M/s</p>
+</div>
+
+<p>พิจารณาปฏิกิริยาอย่างง่าย \(\ce{A -> B}\) เมื่อเวลาผ่านไป</p>
+<ul>
+<li>ความเข้มข้นของ <b>สารตั้งต้น A ลดลง</b> → \(\Delta[\mathrm{A}]\) เป็นลบ</li>
+<li>ความเข้มข้นของ <b>ผลิตภัณฑ์ B เพิ่มขึ้น</b> → \(\Delta[\mathrm{B}]\) เป็นบวก</li>
+</ul>
+<p>เนื่องจากอัตราต้องเป็นค่าบวกเสมอ จึงใส่เครื่องหมายลบหน้าอัตราของสารตั้งต้น</p>
+
+<div class="formula">\[\text{อัตราเฉลี่ย (average rate)} = -\frac{\Delta[\mathrm{A}]}{\Delta t} = -\frac{[\mathrm{A}]_2-[\mathrm{A}]_1}{t_2-t_1} = \frac{\Delta[\mathrm{B}]}{\Delta t}=\frac{[\mathrm{B}]_2-[\mathrm{B}]_1}{t_2-t_1}\]</div>
+
+<h3>ตัวอย่างข้อมูลจริง: ปฏิกิริยาของโบรมีนกับกรดฟอร์มิก</h3>
+<div class="formula">\[\ce{Br2(aq) + HCOOH(aq) -> 2Br^-(aq) + 2H^+(aq) + CO2(g)}\]</div>
+<p>สีน้ำตาลของ \(\ce{Br2}\) จางลงเรื่อย ๆ เมื่อวัดอัตราที่เวลาต่าง ๆ พบว่า <b>อัตราแปรผันตรงกับ \([\ce{Br2}]\)</b> คือ rate \(\propto [\ce{Br2}]\) หรือ rate \(= k[\ce{Br2}]\) โดยอัตราส่วน \(k = \text{rate}/[\ce{Br2}]\) มีค่าคงที่ประมาณ \(3.50\times10^{-3}\ \text{s}^{-1}\)</p>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>เวลา (s)</th><th>[Br₂] (M)</th><th>อัตรา (M/s)</th><th>k = rate/[Br₂] (s⁻¹)</th></tr>
+<tr><td>0.0</td><td>0.0120</td><td>4.20 × 10⁻⁵</td><td>3.50 × 10⁻³</td></tr>
+<tr><td>50.0</td><td>0.0101</td><td>3.52 × 10⁻⁵</td><td>3.49 × 10⁻³</td></tr>
+<tr><td>100.0</td><td>0.00846</td><td>2.96 × 10⁻⁵</td><td>3.50 × 10⁻³</td></tr>
+<tr><td>150.0</td><td>0.00710</td><td>2.49 × 10⁻⁵</td><td>3.51 × 10⁻³</td></tr>
+<tr><td>200.0</td><td>0.00596</td><td>2.09 × 10⁻⁵</td><td>3.51 × 10⁻³</td></tr>
+<tr><td>250.0</td><td>0.00500</td><td>1.75 × 10⁻⁵</td><td>3.50 × 10⁻³</td></tr>
+<tr><td>300.0</td><td>0.00420</td><td>1.48 × 10⁻⁵</td><td>3.52 × 10⁻³</td></tr>
+<tr><td>350.0</td><td>0.00353</td><td>1.23 × 10⁻⁵</td><td>3.48 × 10⁻³</td></tr>
+<tr><td>400.0</td><td>0.00296</td><td>1.04 × 10⁻⁵</td><td>3.51 × 10⁻³</td></tr>
+</table></div>
+<div class="callout tip"><span class="ct">สังเกต</span><p>อัตราลดลงตามเวลา เพราะ \([\ce{Br2}]\) ลดลง แต่ค่า \(k\) แทบไม่เปลี่ยน นี่คือหลักฐานว่าปฏิกิริยานี้เป็น <b>อันดับหนึ่ง</b> เทียบกับ \(\ce{Br2}\) (จะเรียนต่อในหัวข้อกฎอัตรา)</p></div>
+
+<h3>อัตราการเกิดปฏิกิริยากับสัมประสิทธิ์ในสมการ (Reaction Rates and Stoichiometry)</h3>
+<p>ถ้าสัมประสิทธิ์ไม่เท่ากัน สารแต่ละตัวจะหายไปหรือเกิดขึ้นด้วยความเร็วต่างกัน เช่น \(\ce{2A -> B}\) สาร A หายไปเร็วเป็น 2 เท่าของที่ B เกิดขึ้น เราจึง <b>หารด้วยสัมประสิทธิ์</b> เพื่อให้ได้ "อัตราของปฏิกิริยา" ค่าเดียว</p>
+<div class="grid2">
+<div><b>ปฏิกิริยาอย่างง่าย \(\ce{A -> B}\)</b>\[\text{rate}=-\frac{\Delta[\mathrm A]}{\Delta t}=\frac{\Delta[\mathrm B]}{\Delta t}\]</div>
+<div><b>ปฏิกิริยา \(\ce{2A -> B}\)</b>\[\text{rate}=-\frac{1}{2}\frac{\Delta[\mathrm A]}{\Delta t}=\frac{\Delta[\mathrm B]}{\Delta t}\]</div>
+</div>
+<div class="callout key"><span class="ct">สูตรทั่วไป สำหรับ \(a\mathrm{A} + b\mathrm{B} \rightarrow c\mathrm{C} + d\mathrm{D}\)</span>
+\[\text{rate} = -\frac{1}{a}\frac{\Delta[\mathrm A]}{\Delta t} = -\frac{1}{b}\frac{\Delta[\mathrm B]}{\Delta t} = \frac{1}{c}\frac{\Delta[\mathrm C]}{\Delta t} = \frac{1}{d}\frac{\Delta[\mathrm D]}{\Delta t}\]
+<p>จำง่าย ๆ: <b>สารตั้งต้นใส่ลบ</b>, <b>ทุกตัวหารด้วยสัมประสิทธิ์ของตัวเอง</b></p>
+</div>
+
+<div class="example" id="ex-1"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 1</span><span class="ex-src">Sample Exercise 1</span></div>
+<div class="ex-q"><p>จงเขียนนิพจน์อัตรา <span class="en">rate expression</span> ของปฏิกิริยาต่อไปนี้ ในรูปการหายไปของสารตั้งต้นและการเกิดขึ้นของผลิตภัณฑ์</p>
+<p>(a) \(\ce{I^-(aq) + OCl^-(aq) -> Cl^-(aq) + OI^-(aq)}\)<br>(b) \(\ce{4NH3(g) + 5O2(g) -> 4NO(g) + 6H2O(g)}\)</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>(a) สัมประสิทธิ์ทุกตัวเป็น 1 จึงไม่ต้องหาร</p>
+\[\text{rate} = -\frac{\Delta[\ce{I-}]}{\Delta t} = -\frac{\Delta[\ce{OCl-}]}{\Delta t} = \frac{\Delta[\ce{Cl-}]}{\Delta t} = \frac{\Delta[\ce{OI-}]}{\Delta t}\]
+<p>(b) หารด้วยสัมประสิทธิ์ 4, 5, 4, 6 ตามลำดับ</p>
+\[\text{rate} = -\frac{1}{4}\frac{\Delta[\ce{NH3}]}{\Delta t} = -\frac{1}{5}\frac{\Delta[\ce{O2}]}{\Delta t} = \frac{1}{4}\frac{\Delta[\ce{NO}]}{\Delta t} = \frac{1}{6}\frac{\Delta[\ce{H2O}]}{\Delta t}\]
+</div></details></div>
+
+<div class="example" id="ex-2"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 2</span><span class="ex-src">Sample Exercise 2</span></div>
+<div class="ex-q"><p>จงคำนวณอัตราเฉลี่ยของการสลายตัวของ \(\ce{N2O5}\) ในปฏิกิริยา \(\ce{2N2O5(g) -> 4NO2(g) + O2(g)}\) ในช่วงเวลา t = 600 s ถึง t = 1200 s</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>เวลา</th><th>[N₂O₅]</th></tr><tr><td>600 s</td><td>1.24 × 10⁻² M</td></tr><tr><td>1200 s</td><td>0.93 × 10⁻² M</td></tr></table></div></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<span class="step">ขั้นที่ 1 หาอัตราการหายไปของ N₂O₅</span>
+\[-\frac{\Delta[\ce{N2O5}]}{\Delta t} = -\frac{(0.93-1.24)\times10^{-2}\ \text{M}}{1200-600\ \text{s}} = \frac{0.31\times10^{-2}}{600} = 5.2\times10^{-6}\ \text{M/s}\]
+<span class="step">ขั้นที่ 2 หารด้วยสัมประสิทธิ์ 2 เพื่อได้อัตราของปฏิกิริยา</span>
+\[\text{rate} = -\frac{1}{2}\frac{\Delta[\ce{N2O5}]}{\Delta t} = \frac{5.2\times10^{-6}}{2} = 2.6\times10^{-6}\ \text{M/s}\]
+<span class="ans">อัตราเฉลี่ยของปฏิกิริยา ≈ 2.6 × 10⁻⁶ M/s (N₂O₅ หายไปด้วยอัตรา 5.2 × 10⁻⁶ M/s)</span>
+</div></details></div>
+
+<div class="example" id="ex-3"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 3</span><span class="ex-src">Sample Exercise 3</span></div>
+<div class="ex-q"><p>พิจารณาปฏิกิริยา \(\ce{4NO2(g) + O2(g) -> 2N2O5(g)}\) ณ ขณะหนึ่ง \(\ce{O2}\) กำลังทำปฏิกิริยาด้วยอัตรา 0.024 M/s</p>
+<p>(a) \(\ce{N2O5}\) เกิดขึ้นด้วยอัตราเท่าใด &nbsp; (b) \(\ce{NO2}\) ทำปฏิกิริยาด้วยอัตราเท่าใด</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+\[\text{rate} = -\frac{1}{4}\frac{\Delta[\ce{NO2}]}{\Delta t} = -\frac{\Delta[\ce{O2}]}{\Delta t} = \frac{1}{2}\frac{\Delta[\ce{N2O5}]}{\Delta t} = 0.024\ \text{M/s}\]
+<p>(a) \(\dfrac{\Delta[\ce{N2O5}]}{\Delta t} = 2\times0.024 = 0.048\ \text{M/s}\)</p>
+<p>(b) \(-\dfrac{\Delta[\ce{NO2}]}{\Delta t} = 4\times0.024 = 0.096\ \text{M/s}\)</p>
+<span class="ans">(a) 0.048 M/s &nbsp; (b) 0.096 M/s</span>
+</div></details></div>
+
+<h3>ปัจจัยที่มีผลต่ออัตราการเกิดปฏิกิริยา</h3>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>ปัจจัย</th><th>ผล</th><th>เหตุผล (ตามทฤษฎีการชน)</th></tr>
+<tr><td>ความเข้มข้นของสารตั้งต้น</td><td>เข้มข้นมาก → เร็วขึ้น (โดยทั่วไป)</td><td>อนุภาคมากขึ้น ชนกันบ่อยขึ้น</td></tr>
+<tr><td>ตัวเร่งปฏิกิริยา <span class="en">catalyst</span></td><td>เร็วขึ้น</td><td>ให้เส้นทางใหม่ที่มี \(E_a\) ต่ำกว่า</td></tr>
+<tr><td>อุณหภูมิ</td><td>สูงขึ้น → เร็วขึ้น</td><td>อนุภาคมีพลังงานจลน์มากขึ้น สัดส่วนที่ผ่าน \(E_a\) ได้มากขึ้น</td></tr>
+<tr><td>พื้นที่ผิวของของแข็ง</td><td>พื้นที่ผิวมาก → เร็วขึ้น</td><td>มีบริเวณให้ชนกันมากขึ้น</td></tr>
+</table></div>
+
+<h2 id="rate-law">กฎอัตรา (The Rate Law)</h2>
+<div class="callout def"><span class="ct">นิยาม</span>
+<p><b>กฎอัตรา</b> <span class="en">rate law</span> คือสมการที่บอกความสัมพันธ์ระหว่างอัตราการเกิดปฏิกิริยากับ <b>ค่าคงที่อัตรา</b> <span class="en">rate constant, k</span> และความเข้มข้นของสารตั้งต้นที่ยกกำลังด้วยเลขชี้กำลังซึ่ง <b>หาได้จากการทดลองเท่านั้น</b></p>
+</div>
+<p>สำหรับปฏิกิริยาทั่วไป \(a\mathrm{A} + b\mathrm{B} \rightarrow c\mathrm{C} + d\mathrm{D}\)</p>
+<div class="formula">\[\text{Rate} = k[\mathrm A]^x[\mathrm B]^y \qquad \text{อันดับรวม (overall order)} = x + y\]</div>
+<ul>
+<li>\(k\) = ค่าคงที่อัตรา (ขึ้นกับอุณหภูมิ ไม่ขึ้นกับความเข้มข้น)</li>
+<li>\(x\), \(y\) = อันดับของปฏิกิริยาเทียบกับ A และ B ตามลำดับ</li>
+<li>\(x\), \(y\) <b>ต้องหาจากการทดลอง</b> และ <b>ไม่จำเป็นต้องเท่ากับสัมประสิทธิ์ \(a\), \(b\)</b></li>
+</ul>
+<div class="callout warn"><span class="ct">จุดที่มักผิด</span><p>ห้ามเอาสัมประสิทธิ์ในสมการเคมีมาเป็นเลขชี้กำลังในกฎอัตราโดยอัตโนมัติ เช่น \(\ce{2NO + 2H2 -> N2 + 2H2O}\) มีกฎอัตราจริงเป็น \(k[\ce{NO}]^2[\ce{H2}]\) (อันดับของ H₂ = 1 ไม่ใช่ 2)</p></div>
+
+<h3>อันดับของปฏิกิริยา (Reaction Order)</h3>
+<p><b>อันดับของปฏิกิริยา</b> คือเลขชี้กำลังของความเข้มข้นในกฎอัตรา บอกว่าอัตรา "ไวต่อ" ความเข้มข้นของสารนั้นแค่ไหน</p>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>อันดับ</th><th>กฎอัตรา</th><th>ถ้าเพิ่ม [A] เป็น 2 เท่า</th><th>หน่วยของ k</th></tr>
+<tr><td>ศูนย์ <span class="en">zero order</span></td><td>\(\text{Rate}=k[\mathrm A]^0=k\)</td><td>อัตราไม่เปลี่ยน</td><td>M/s</td></tr>
+<tr><td>หนึ่ง <span class="en">first order</span></td><td>\(\text{Rate}=k[\mathrm A]\)</td><td>อัตราเพิ่ม 2 เท่า</td><td>s⁻¹</td></tr>
+<tr><td>สอง <span class="en">second order</span></td><td>\(\text{Rate}=k[\mathrm A]^2\)</td><td>อัตราเพิ่ม 4 เท่า</td><td>M⁻¹ s⁻¹</td></tr>
+</table></div>
+<div class="callout tip"><span class="ct">เทคนิคหาหน่วยของ k</span><p>หน่วยของ k = \(\mathrm{M^{1-n}\,s^{-1}}\) เมื่อ \(n\) คืออันดับรวม เช่น อันดับรวม 3 → \(\mathrm{M^{-2}s^{-1}}\), อันดับรวม 4 → \(\mathrm{M^{-3}s^{-1}}\)</p></div>
+
+<div class="example" id="ex-4"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 4</span><span class="ex-src">Sample Exercise 4</span></div>
+<div class="ex-q"><p>จากกฎอัตรา \(\text{Rate} = k[\mathrm A]^2[\mathrm B]\) จงหา (1) อันดับเทียบกับ A (2) อันดับเทียบกับ B (3) อันดับรวม</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>อ่านเลขชี้กำลังได้ทันที: A ยกกำลัง 2, B ยกกำลัง 1 (ไม่เขียนเลขกำลัง = 1)</p>
+<span class="ans">(1) อันดับ 2 &nbsp; (2) อันดับ 1 &nbsp; (3) อันดับรวม = 2 + 1 = 3</span>
+</div></details></div>
+
+<h3>การหาอันดับปฏิกิริยาด้วยวิธีอัตราเริ่มต้น (Method of Initial Rates)</h3>
+<p>ทำการทดลองหลายครั้ง โดย <b>เปลี่ยนความเข้มข้นของสารทีละตัว</b> แล้วดูว่าอัตราเริ่มต้นเปลี่ยนไปกี่เท่า</p>
+<div class="callout key"><span class="ct">ขั้นตอน</span>
+<ol>
+<li>เลือกการทดลอง 2 ครั้งที่ความเข้มข้นของสารอื่นคงที่ เปลี่ยนเฉพาะสารที่สนใจ</li>
+<li>หาอัตราส่วน: \(\dfrac{\text{rate}_2}{\text{rate}_1} = \left(\dfrac{[\mathrm A]_2}{[\mathrm A]_1}\right)^x\)</li>
+<li>แก้หา \(x\) (เช่น ความเข้มข้น ×2 แล้วอัตรา ×4 → \(2^x = 4\) → \(x = 2\))</li>
+<li>ทำซ้ำกับสารทุกตัว แล้วแทนค่าการทดลองใดก็ได้เพื่อหา \(k\)</li>
+</ol></div>
+
+<div class="example" id="ex-5"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 5</span><span class="ex-src">ตัวอย่างในสไลด์: F₂ กับ ClO₂</span></div>
+<div class="ex-q"><p>\(\ce{F2(g) + 2ClO2(g) -> 2FClO2(g)}\) จงหาอันดับของปฏิกิริยาเทียบกับสารตั้งต้นแต่ละตัว</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>การทดลอง</th><th>[F₂] (M)</th><th>[ClO₂] (M)</th><th>อัตราเริ่มต้น (M/s)</th></tr>
+<tr><td>1</td><td>0.10</td><td>0.010</td><td>1.2 × 10⁻³</td></tr>
+<tr><td>2</td><td>0.10</td><td>0.040</td><td>4.8 × 10⁻³</td></tr>
+<tr><td>3</td><td>0.20</td><td>0.010</td><td>2.4 × 10⁻³</td></tr></table></div></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>ให้ \(\text{Rate}=k[\ce{F2}]^x[\ce{ClO2}]^y\)</p>
+<p><b>หา x</b> ใช้การทดลอง 1 และ 3 ([ClO₂] คงที่): \(\dfrac{2.4\times10^{-3}}{1.2\times10^{-3}} = \left(\dfrac{0.20}{0.10}\right)^x \Rightarrow 2 = 2^x \Rightarrow x = 1\)</p>
+<p><b>หา y</b> ใช้การทดลอง 1 และ 2 ([F₂] คงที่): \(\dfrac{4.8\times10^{-3}}{1.2\times10^{-3}} = \left(\dfrac{0.040}{0.010}\right)^y \Rightarrow 4 = 4^y \Rightarrow y = 1\)</p>
+<p>ดังนั้น \(\text{Rate}=k[\ce{F2}][\ce{ClO2}]\) อันดับรวม = 2</p>
+<p>หา k จากการทดลอง 1: \(k = \dfrac{1.2\times10^{-3}}{(0.10)(0.010)} = 1.2\ \mathrm{M^{-1}s^{-1}}\)</p>
+<span class="ans">อันดับ 1 เทียบกับ F₂, อันดับ 1 เทียบกับ ClO₂ (ไม่ใช่ 2 ตามสัมประสิทธิ์), k = 1.2 M⁻¹s⁻¹</span>
+</div></details></div>
+
+<div class="example" id="ex-6"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 6</span><span class="ex-src">Sample Exercise 5</span></div>
+<div class="ex-q"><p>ปฏิกิริยาของ NO กับ H₂ ที่ 1280 °C: \(\ce{2NO(g) + 2H2(g) -> N2(g) + 2H2O(g)}\) จากข้อมูล จงหา (a) กฎอัตรา (b) ค่าคงที่อัตรา (c) อัตราเมื่อ [NO] = 12.0 × 10⁻³ M และ [H₂] = 6.0 × 10⁻³ M</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>การทดลอง</th><th>[NO] (M)</th><th>[H₂] (M)</th><th>อัตราเริ่มต้น (M/s)</th></tr>
+<tr><td>1</td><td>5.0 × 10⁻³</td><td>2.0 × 10⁻³</td><td>1.3 × 10⁻⁵</td></tr>
+<tr><td>2</td><td>10.0 × 10⁻³</td><td>2.0 × 10⁻³</td><td>5.0 × 10⁻⁵</td></tr>
+<tr><td>3</td><td>10.0 × 10⁻³</td><td>4.0 × 10⁻³</td><td>10.0 × 10⁻⁵</td></tr></table></div></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p><b>(a)</b> ให้ \(\text{Rate}=k[\ce{NO}]^x[\ce{H2}]^y\)</p>
+<p>การทดลอง 1→2 ([H₂] คงที่): [NO] ×2, อัตรา \(5.0/1.3 \approx 3.8 \approx 4\) เท่า → \(2^x = 4\) → \(x = 2\)</p>
+<p>การทดลอง 2→3 ([NO] คงที่): [H₂] ×2, อัตรา ×2 → \(2^y = 2\) → \(y = 1\)</p>
+<p>\(\text{Rate}=k[\ce{NO}]^2[\ce{H2}]\) (อันดับรวม 3)</p>
+<p><b>(b)</b> ใช้การทดลอง 2: \(k = \dfrac{5.0\times10^{-5}}{(10.0\times10^{-3})^2(2.0\times10^{-3})} = \dfrac{5.0\times10^{-5}}{2.0\times10^{-7}} = 2.5\times10^{2}\ \mathrm{M^{-2}s^{-1}}\)</p>
+<p><b>(c)</b> \(\text{Rate} = (2.5\times10^2)(12.0\times10^{-3})^2(6.0\times10^{-3}) = 2.2\times10^{-4}\ \text{M/s}\)</p>
+<span class="ans">(a) Rate = k[NO]²[H₂] &nbsp; (b) k ≈ 2.5 × 10² M⁻²s⁻¹ &nbsp; (c) 2.2 × 10⁻⁴ M/s</span>
+</div></details></div>
+
+<div class="example" id="ex-7"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 7</span><span class="ex-src">Sample Exercise 6</span></div>
+<div class="ex-q"><p>\(\ce{BrO3^-(aq) + 5Br^-(aq) + 6H^+(aq) -> 3Br2(l) + 3H2O(l)}\) จงหาอันดับของสารตั้งต้นทั้งสาม อันดับรวม และค่าคงที่อัตรา</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>การทดลอง</th><th>[BrO₃⁻] (M)</th><th>[Br⁻] (M)</th><th>[H⁺] (M)</th><th>อัตราเริ่มต้น (M/s)</th></tr>
+<tr><td>1</td><td>0.10</td><td>0.10</td><td>0.10</td><td>8.0 × 10⁻⁴</td></tr>
+<tr><td>2</td><td>0.20</td><td>0.10</td><td>0.10</td><td>1.6 × 10⁻³</td></tr>
+<tr><td>3</td><td>0.20</td><td>0.20</td><td>0.10</td><td>3.2 × 10⁻³</td></tr>
+<tr><td>4</td><td>0.10</td><td>0.10</td><td>0.20</td><td>3.2 × 10⁻³</td></tr></table></div></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<ul>
+<li>1→2: [BrO₃⁻] ×2, อัตรา ×2 → อันดับ 1 เทียบกับ BrO₃⁻</li>
+<li>2→3: [Br⁻] ×2, อัตรา ×2 → อันดับ 1 เทียบกับ Br⁻</li>
+<li>1→4: [H⁺] ×2, อัตรา ×4 → อันดับ 2 เทียบกับ H⁺</li>
+</ul>
+<p>\(\text{Rate}=k[\ce{BrO3-}][\ce{Br-}][\ce{H+}]^2\) อันดับรวม = 1 + 1 + 2 = 4</p>
+<p>จากการทดลอง 1: \(k = \dfrac{8.0\times10^{-4}}{(0.10)(0.10)(0.10)^2} = \dfrac{8.0\times10^{-4}}{1.0\times10^{-4}} = 8.0\ \mathrm{M^{-3}s^{-1}}\)</p>
+<span class="ans">อันดับ 1, 1, 2 · อันดับรวม 4 · k = 8.0 M⁻³s⁻¹</span>
+</div></details></div>
+
+<h2 id="integrated">ความเข้มข้นกับเวลา (Integrated Rate Laws)</h2>
+<p>กฎอัตราบอกว่า "อัตรา" ขึ้นกับความเข้มข้นอย่างไร แต่ถ้าอยากรู้ว่า <b>เวลาผ่านไป t วินาที ความเข้มข้นเหลือเท่าใด</b> ต้องใช้ <b>กฎอัตราแบบอินทิเกรต</b> <span class="en">integrated rate law</span> ซึ่งได้จากการอินทิเกรตกฎอัตรา</p>
+
+<h3>ปฏิกิริยาอันดับหนึ่ง (First-Order Reaction)</h3>
+<p>อัตราการหายไปของสารแปรผันตรงกับความเข้มข้นของสารนั้น ตัวอย่าง: การสลายตัวของไดไนโตรเจนเพนทอกไซด์ \(\ce{2N2O5(g) -> 4NO2(g) + O2(g)}\)</p>
+<div class="formula">\[-\frac{d[\ce{N2O5}]}{dt} = k[\ce{N2O5}] \quad\xrightarrow{\text{อินทิเกรต}}\quad \ln\frac{[\mathrm A]_t}{[\mathrm A]_0} = -kt \quad\text{หรือ}\quad \ln[\mathrm A]_t = -kt + \ln[\mathrm A]_0\]</div>
+<ul>
+<li>สมการอยู่ในรูป \(y = mx + c\) → <b>กราฟ \(\ln[\mathrm A]\) กับ t เป็นเส้นตรง</b> ความชัน = \(-k\), จุดตัดแกน y = \(\ln[\mathrm A]_0\)</li>
+<li>หน่วยของ \(k\) คือ s⁻¹ (เมื่อเวลาเป็นวินาที)</li>
+</ul>
+<div class="callout def"><span class="ct">ครึ่งชีวิต (Half-life, t½)</span>
+<p>เวลาที่ความเข้มข้นของสารตั้งต้นลดลงเหลือ <b>ครึ่งหนึ่ง</b> ของค่าเริ่มต้น แทน \([\mathrm A]_t = \tfrac12[\mathrm A]_0\) ลงในสมการ</p>
+\[t_{1/2} = \frac{\ln 2}{k} = \frac{0.693}{k}\]
+<p>ครึ่งชีวิตของปฏิกิริยาอันดับหนึ่ง <b>ไม่ขึ้นกับความเข้มข้นเริ่มต้น</b> (ทุก ๆ t½ จะลดลงครึ่งหนึ่งเสมอ: 100% → 50% → 25% → 12.5% …)</p>
+</div>
+
+<h3>ปฏิกิริยาอันดับศูนย์และอันดับสอง</h3>
+<div class="grid2">
+<div><b>อันดับศูนย์ (Zero-Order)</b>
+\[-\frac{d[\mathrm A]}{dt} = k\]
+\[[\mathrm A]_t = [\mathrm A]_0 - kt\]
+\[t_{1/2} = \frac{[\mathrm A]_0}{2k}\]
+<p>กราฟ [A] กับ t เป็นเส้นตรง ความชัน = −k</p></div>
+<div><b>อันดับสอง (Second-Order)</b>
+\[-\frac{d[\mathrm A]}{dt} = k[\mathrm A]^2\]
+\[\frac{1}{[\mathrm A]_t} = \frac{1}{[\mathrm A]_0} + kt\]
+\[t_{1/2} = \frac{1}{k[\mathrm A]_0}\]
+<p>กราฟ 1/[A] กับ t เป็นเส้นตรง ความชัน = +k</p></div>
+</div>
+
+<div class="callout key"><span class="ct">ตารางสรุป Integrated Rate Laws (ต้องจำ)</span>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>สมบัติ</th><th>อันดับศูนย์</th><th>อันดับหนึ่ง</th><th>อันดับสอง</th></tr>
+<tr><td>กฎอัตรา</td><td>\(k\)</td><td>\(k[\mathrm A]\)</td><td>\(k[\mathrm A]^2\)</td></tr>
+<tr><td>Integrated rate law</td><td>\([\mathrm A]_t=[\mathrm A]_0-kt\)</td><td>\(\ln[\mathrm A]_t=\ln[\mathrm A]_0-kt\)</td><td>\(\frac{1}{[\mathrm A]_t}=\frac{1}{[\mathrm A]_0}+kt\)</td></tr>
+<tr><td>กราฟเส้นตรง</td><td>[A] vs t</td><td>ln[A] vs t</td><td>1/[A] vs t</td></tr>
+<tr><td>ความชัน</td><td>−k</td><td>−k</td><td>+k</td></tr>
+<tr><td>ครึ่งชีวิต</td><td>\(\frac{[\mathrm A]_0}{2k}\)</td><td>\(\frac{0.693}{k}\)</td><td>\(\frac{1}{k[\mathrm A]_0}\)</td></tr>
+<tr><td>หน่วยของ k</td><td>M/s</td><td>s⁻¹</td><td>M⁻¹s⁻¹</td></tr>
+</table></div>
+<p>ข้อสังเกต: t½ ของอันดับศูนย์ <b>แปรผันตรง</b> กับ [A]₀, อันดับหนึ่ง <b>ไม่ขึ้น</b> กับ [A]₀, อันดับสอง <b>แปรผกผัน</b> กับ [A]₀</p>
+</div>
+
+<div class="example" id="ex-8"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 8</span><span class="ex-src">Sample Exercise 7</span></div>
+<div class="ex-q"><p>การสลายตัวของ N₂O₅ เป็น NO₂ และ O₂ เป็นปฏิกิริยาอันดับหนึ่ง มี k = 4.80 × 10⁻⁴ s⁻¹ ที่ 45 °C</p>
+<p>(a) ถ้าความเข้มข้นเริ่มต้นคือ 1.65 × 10⁻² mol/L ความเข้มข้นหลัง 825 s เป็นเท่าใด<br>(b) ต้องใช้เวลานานเท่าใด ความเข้มข้นจึงลดลงเหลือ 1.00 × 10⁻² mol/L</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p><b>(a)</b> \(\ln[\mathrm A]_t = \ln[\mathrm A]_0 - kt\) → \([\mathrm A]_t = [\mathrm A]_0\,e^{-kt}\)</p>
+\[kt = (4.80\times10^{-4})(825) = 0.396\]
+\[[\ce{N2O5}]_t = (1.65\times10^{-2})\,e^{-0.396} = (1.65\times10^{-2})(0.673) = 1.11\times10^{-2}\ \text{mol/L}\]
+<p><b>(b)</b> \(t = \dfrac{1}{k}\ln\dfrac{[\mathrm A]_0}{[\mathrm A]_t} = \dfrac{1}{4.80\times10^{-4}}\ln\dfrac{1.65\times10^{-2}}{1.00\times10^{-2}} = \dfrac{0.501}{4.80\times10^{-4}} = 1.04\times10^{3}\ \text{s}\)</p>
+<span class="ans">(a) 1.11 × 10⁻² mol/L &nbsp; (b) ≈ 1.04 × 10³ s (ประมาณ 17.4 นาที)</span>
+</div></details></div>
+
+<div class="example" id="ex-9"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 9</span><span class="ex-src">Sample Exercise 8</span></div>
+<div class="ex-q"><p>ไอของซัลฟิวริลคลอไรด์ \(\ce{SO2Cl2}\) สลายตัวแบบอันดับหนึ่ง: \(\ce{SO2Cl2(g) -> SO2(g) + Cl2(g)}\) ที่ 320 °C มี k = 2.20 × 10⁻⁵ s⁻¹</p>
+<p>(a) ครึ่งชีวิตเป็นเท่าใด (b) ต้องใช้เวลากี่ชั่วโมงจึงสลายไป 50.0% และ 75.0%</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p><b>(a)</b> \(t_{1/2} = \dfrac{0.693}{2.20\times10^{-5}} = 3.15\times10^{4}\ \text{s} = \dfrac{3.15\times10^4}{3600} = 8.75\ \text{h}\)</p>
+<p><b>(b)</b> สลายไป 50% = เหลือ 50% = 1 ครึ่งชีวิต → <b>8.75 h</b></p>
+<p>สลายไป 75% = เหลือ 25% = 100 → 50 → 25 คือ 2 ครึ่งชีวิต → 2 × 8.75 = <b>17.5 h</b></p>
+<span class="ans">(a) 3.15 × 10⁴ s (8.75 h) &nbsp; (b) 50% ใช้ 8.75 h, 75% ใช้ 17.5 h</span>
+</div></details></div>
+
+<div class="example" id="ex-10"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 10</span><span class="ex-src">Sample Exercise 9</span></div>
+<div class="ex-q"><p>อะตอมไอโอดีนรวมกันเป็นโมเลกุลในสถานะแก๊ส \(\ce{I(g) + I(g) -> I2(g)}\) เป็นปฏิกิริยาอันดับสอง มี k = 7.0 × 10⁹ M⁻¹s⁻¹ ที่ 23 °C</p>
+<p>(a) ถ้า [I]₀ = 0.086 M จงหาความเข้มข้นหลัง 2.0 นาที<br>(b) จงหาครึ่งชีวิตเมื่อ [I]₀ = 0.60 M และเมื่อ [I]₀ = 0.42 M</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p><b>(a)</b> เปลี่ยนเวลาเป็นวินาที t = 2.0 min = 120 s</p>
+\[\frac{1}{[\mathrm I]_t} = \frac{1}{0.086} + (7.0\times10^{9})(120) = 11.6 + 8.4\times10^{11} \approx 8.4\times10^{11}\ \mathrm{M^{-1}}\]
+\[[\mathrm I]_t = \frac{1}{8.4\times10^{11}} = 1.2\times10^{-12}\ \text{M}\]
+<p><b>(b)</b> \(t_{1/2} = \dfrac{1}{k[\mathrm A]_0}\)</p>
+<p>[I]₀ = 0.60 M: \(t_{1/2} = \dfrac{1}{(7.0\times10^9)(0.60)} = 2.4\times10^{-10}\ \text{s}\)</p>
+<p>[I]₀ = 0.42 M: \(t_{1/2} = \dfrac{1}{(7.0\times10^9)(0.42)} = 3.4\times10^{-10}\ \text{s}\)</p>
+<span class="ans">(a) 1.2 × 10⁻¹² M &nbsp; (b) 2.4 × 10⁻¹⁰ s และ 3.4 × 10⁻¹⁰ s</span>
+<p>สังเกตว่าอันดับสอง: ความเข้มข้นเริ่มต้นน้อยลง → ครึ่งชีวิต <b>ยาวขึ้น</b></p>
+</div></details></div>
+
+<h2 id="arrhenius">พลังงานก่อกัมมันต์และผลของอุณหภูมิ (Activation Energy &amp; Arrhenius)</h2>
+<h3>ทฤษฎีการชน (Collision Theory)</h3>
+<div class="callout def"><span class="ct">หลักการ</span>
+<p>ปฏิกิริยาเคมีจะเกิดได้เมื่ออนุภาคของสารตั้งต้น <b>ชนกัน</b> และการชนนั้นต้องเป็น <b>การชนที่มีประสิทธิภาพ</b> <span class="en">effective collision</span> ซึ่งต้องครบ 2 เงื่อนไข</p>
+<ol>
+<li><b>พลังงานเพียงพอ</b> — พลังงานของการชนต้องมากกว่าหรือเท่ากับ <b>พลังงานก่อกัมมันต์</b> \(E_a\)</li>
+<li><b>ทิศทางเหมาะสม</b> <span class="en">proper orientation</span> — อนุภาคต้องชนกันในทิศที่ทำให้พันธะใหม่เกิดได้</li>
+</ol></div>
+
+<h3>พลังงานก่อกัมมันต์และสภาวะแทรนซิชัน</h3>
+<ul>
+<li><b>พลังงานก่อกัมมันต์</b> <span class="en">activation energy, Ea</span> คือพลังงานขั้นต่ำที่ต้องใช้เพื่อให้ปฏิกิริยาเกิดขึ้น เปรียบเหมือน "กำแพงพลังงาน" ที่ต้องข้ามให้ได้</li>
+<li><b>สภาวะแทรนซิชัน</b> <span class="en">transition state</span> หรือสารเชิงซ้อนกัมมันต์ คือจุดสูงสุดของกำแพงพลังงาน ที่พันธะเก่ากำลังสลายและพันธะใหม่กำลังเกิด</li>
+<li><b>ปฏิกิริยาคายความร้อน</b> <span class="en">exothermic</span>: ผลิตภัณฑ์มีพลังงานต่ำกว่าสารตั้งต้น (ΔH &lt; 0)</li>
+<li><b>ปฏิกิริยาดูดความร้อน</b> <span class="en">endothermic</span>: ผลิตภัณฑ์มีพลังงานสูงกว่าสารตั้งต้น (ΔH &gt; 0)</li>
+</ul>
+<div class="callout tip"><span class="ct">นึกภาพ</span><p>แผนภาพพลังงาน: สารตั้งต้น → ขึ้นเนิน (สูงขึ้นเท่ากับ \(E_a\)) → ยอดเนิน = transition state → ลงเนินไปที่ผลิตภัณฑ์ ยิ่ง \(E_a\) สูง ยิ่งมีอนุภาคน้อยที่ข้ามเนินได้ → ปฏิกิริยาช้า ตัวเร่งปฏิกิริยาช่วยโดย "ลดความสูงของเนิน"</p></div>
+
+<h3>สมการอาร์เรเนียส (The Arrhenius Equation)</h3>
+<p>บอกว่าค่าคงที่อัตรา \(k\) ขึ้นกับอุณหภูมิอย่างไร</p>
+<div class="formula">\[k = A\,e^{-E_a/RT}\]</div>
+<div class="formula">\[\text{แบบสองจุด (two-point form):}\quad \ln\frac{k_2}{k_1} = \frac{E_a}{R}\left(\frac{1}{T_1}-\frac{1}{T_2}\right)\]</div>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>สัญลักษณ์</th><th>ความหมาย</th></tr>
+<tr><td>\(k\)</td><td>ค่าคงที่อัตรา</td></tr>
+<tr><td>\(A\)</td><td>แฟกเตอร์ความถี่ <span class="en">pre-exponential factor</span> (เกี่ยวกับความถี่ในการชนและทิศทาง)</td></tr>
+<tr><td>\(E_a\)</td><td>พลังงานก่อกัมมันต์ (J/mol)</td></tr>
+<tr><td>\(R\)</td><td>8.314 J mol⁻¹ K⁻¹</td></tr>
+<tr><td>\(T\)</td><td>อุณหภูมิสัมบูรณ์ (K) = °C + 273</td></tr>
+</table></div>
+<div class="callout warn"><span class="ct">จุดที่มักผิด</span><ul><li>\(E_a\) มักให้มาเป็น kJ/mol ต้องแปลงเป็น J/mol (×1000) เพราะ R มีหน่วย J</li><li>อุณหภูมิต้องเป็น <b>เคลวิน</b> เสมอ</li></ul></div>
+
+<div class="example" id="ex-11"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 11</span><span class="ex-src">Sample Exercise 10</span></div>
+<div class="ex-q"><p>ค่าคงที่อัตราของปฏิกิริยาอันดับหนึ่งเป็น 3.46 × 10⁻² s⁻¹ ที่ 298 K จงหาค่าคงที่อัตราที่ 350 K ถ้าพลังงานก่อกัมมันต์เป็น 50.2 kJ/mol</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>กำหนด \(k_1 = 3.46\times10^{-2}\ \text{s}^{-1}\), \(T_1 = 298\ \text{K}\), \(T_2 = 350\ \text{K}\), \(E_a = 50.2\ \text{kJ/mol} = 50{,}200\ \text{J/mol}\)</p>
+\[\ln\frac{k_2}{k_1} = \frac{50{,}200}{8.314}\left(\frac{1}{298}-\frac{1}{350}\right) = 6038\times(4.99\times10^{-4}) = 3.01\]
+\[\frac{k_2}{k_1} = e^{3.01} = 20.3 \quad\Rightarrow\quad k_2 = 20.3\times3.46\times10^{-2} = 0.702\ \text{s}^{-1}\]
+<span class="ans">k ที่ 350 K ≈ 0.702 s⁻¹ (เร็วขึ้นประมาณ 20 เท่า)</span>
+</div></details></div>
+
+<h2 id="practice10">แบบฝึกหัดเพิ่มเติม</h2>
+<p>โจทย์ฝึกเพิ่ม (แต่งขึ้นตามแนวของสไลด์) เพื่อทบทวนก่อนสอบ</p>
+
+<div class="example" id="ex-12"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 12</span><span class="ex-src">ฝึกเพิ่ม</span><span class="ex-level">★ ง่าย</span></div>
+<div class="ex-q"><p>ปฏิกิริยา \(\ce{2H2O2 -> 2H2O + O2}\) ณ ขณะหนึ่ง \(\ce{O2}\) เกิดขึ้นด้วยอัตรา 1.5 × 10⁻³ M/s จงหาอัตราการหายไปของ \(\ce{H2O2}\)</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>\(-\tfrac12\Delta[\ce{H2O2}]/\Delta t = \Delta[\ce{O2}]/\Delta t\) → \(-\Delta[\ce{H2O2}]/\Delta t = 2(1.5\times10^{-3}) = 3.0\times10^{-3}\) M/s</p>
+<span class="ans">3.0 × 10⁻³ M/s</span></div></details></div>
+
+<div class="example" id="ex-13"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 13</span><span class="ex-src">ฝึกเพิ่ม</span><span class="ex-level">★★ ปานกลาง</span></div>
+<div class="ex-q"><p>สารกัมมันตรังสีชนิดหนึ่งสลายแบบอันดับหนึ่ง มีครึ่งชีวิต 12 นาที ถ้าเริ่มต้น 0.80 M หลัง 36 นาทีจะเหลือเท่าใด และ k เป็นเท่าใด</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>36/12 = 3 ครึ่งชีวิต → 0.80 → 0.40 → 0.20 → 0.10 M</p>
+<p>\(k = 0.693/12 = 0.0578\ \text{min}^{-1}\)</p>
+<span class="ans">เหลือ 0.10 M, k = 0.0578 min⁻¹</span></div></details></div>
+
+<div class="example" id="ex-14"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 14</span><span class="ex-src">ฝึกเพิ่ม</span><span class="ex-level">★★ ปานกลาง</span></div>
+<div class="ex-q"><p>นักเรียนพล็อตกราฟจากข้อมูลการทดลอง พบว่ากราฟ 1/[A] กับเวลาเป็นเส้นตรงที่มีความชัน 0.25 M⁻¹s⁻¹ ปฏิกิริยานี้เป็นอันดับเท่าใด และ k เท่าไร ถ้า [A]₀ = 0.50 M ครึ่งชีวิตเป็นเท่าใด</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>กราฟ 1/[A] vs t เป็นเส้นตรง → อันดับสอง, ความชัน = k = 0.25 M⁻¹s⁻¹</p>
+<p>\(t_{1/2} = 1/(k[\mathrm A]_0) = 1/(0.25\times0.50) = 8.0\ \text{s}\)</p>
+<span class="ans">อันดับสอง, k = 0.25 M⁻¹s⁻¹, t½ = 8.0 s</span></div></details></div>
+
+<div class="example" id="ex-15"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 15</span><span class="ex-src">ฝึกเพิ่ม</span><span class="ex-level">★★★ ท้าทาย</span></div>
+<div class="ex-q"><p>ค่าคงที่อัตราของปฏิกิริยาหนึ่งเพิ่มขึ้นเป็น 2 เท่าเมื่ออุณหภูมิเพิ่มจาก 25 °C เป็น 35 °C จงหาพลังงานก่อกัมมันต์</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>T₁ = 298 K, T₂ = 308 K, k₂/k₁ = 2</p>
+\[E_a = \frac{R\ln(k_2/k_1)}{\frac1{T_1}-\frac1{T_2}} = \frac{8.314\times0.693}{\frac{1}{298}-\frac{1}{308}} = \frac{5.76}{1.09\times10^{-4}} = 5.29\times10^{4}\ \text{J/mol}\]
+<span class="ans">Ea ≈ 52.9 kJ/mol</span></div></details></div>
+
+<h2 id="summary10">สรุปท้ายบท</h2>
+<ul class="chk">
+<li>อัตรา = การเปลี่ยนความเข้มข้นต่อเวลา สารตั้งต้นใส่เครื่องหมายลบ และหารด้วยสัมประสิทธิ์</li>
+<li>กฎอัตรา Rate = k[A]ˣ[B]ʸ — เลขชี้กำลังหาจากการทดลองเท่านั้น ใช้วิธีอัตราเริ่มต้น</li>
+<li>อันดับ 0 / 1 / 2: กราฟเส้นตรงคือ [A] / ln[A] / 1/[A] กับเวลา</li>
+<li>t½ ของอันดับหนึ่ง = 0.693/k ไม่ขึ้นกับความเข้มข้นเริ่มต้น</li>
+<li>การชนที่มีประสิทธิภาพต้องมีพลังงาน ≥ Ea และทิศทางเหมาะสม</li>
+<li>Arrhenius: ln(k₂/k₁) = (Ea/R)(1/T₁ − 1/T₂) ใช้ T เป็น K และ Ea เป็น J/mol</li>
+</ul>
+<nav class="pager"><a class="pn next" href="ch11.html"><small>บทถัดไป →</small>บทที่ 11 อุณหเคมี</a></nav>
+</div>
+</main>
+</div>
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="assets/vendor/smiles-drawer.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

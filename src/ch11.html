@@ -1,0 +1,324 @@
+<div class="callout note"><span class="ct">ในบทนี้จะได้เรียน</span>
+<ol>
+<li>ธรรมชาติและชนิดของพลังงาน ระบบ–สิ่งแวดล้อม ปฏิกิริยาคายและดูดความร้อน ฟังก์ชันสภาวะ</li>
+<li>กฎข้อที่หนึ่งของอุณหพลศาสตร์ \(\Delta E = q + w\)</li>
+<li>เอนทาลปี \(H\), สมการเทอร์โมเคมี, \(\Delta H^\circ_f\), กฎของเฮสส์</li>
+<li>เอนโทรปี \(S\) และกฎข้อที่สองของอุณหพลศาสตร์</li>
+<li>พลังงานอิสระกิบส์ \(G\) และการทำนายความเป็นไปได้ของปฏิกิริยา</li>
+</ol></div>
+
+<h2 id="energy">ธรรมชาติและชนิดของพลังงาน</h2>
+<p><b>พลังงาน</b> <span class="en">energy</span> คือความสามารถในการทำงาน <span class="en">work</span> หรือถ่ายโอนความร้อน <span class="en">heat</span> ชนิดของพลังงานที่ควรรู้:</p>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>ชนิด</th><th>ความหมาย</th></tr>
+<tr><td>พลังงานจลน์ <span class="en">kinetic energy, energy of motion</span></td><td>พลังงานจากการเคลื่อนที่</td></tr>
+<tr><td>พลังงานศักย์ <span class="en">potential energy, energy of position</span></td><td>พลังงานจากตำแหน่ง/การจัดเรียง</td></tr>
+<tr><td>พลังงานความร้อน <span class="en">thermal energy</span></td><td>พลังงานจลน์จากการเคลื่อนที่แบบสุ่มของอนุภาค</td></tr>
+<tr><td>พลังงานเคมี <span class="en">chemical energy</span></td><td>พลังงานที่สะสมในพันธะเคมี (เป็นพลังงานศักย์ชนิดหนึ่ง)</td></tr>
+<tr><td>พลังงานภายใน <span class="en">internal energy, U หรือ E</span></td><td>ผลรวมพลังงานจลน์และศักย์ของทุกอนุภาคในระบบ</td></tr>
+</table></div>
+<div class="callout def"><span class="ct">ความร้อน (heat, q)</span><p>การถ่ายโอนพลังงานความร้อนระหว่างวัตถุสองชิ้นที่มีอุณหภูมิต่างกัน (จากร้อนไปเย็น)</p></div>
+
+<h3>ระบบ สิ่งแวดล้อม และเอกภพ</h3>
+<p><b>ระบบ</b> <span class="en">system</span> คือส่วนที่เราสนใจ (เช่น สารในบีกเกอร์) <b>สิ่งแวดล้อม</b> <span class="en">surroundings</span> คือทุกอย่างรอบ ๆ และ</p>
+<div class="formula">\[\text{System} + \text{Surroundings} = \text{Universe (เอกภพ)}\]</div>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>ชนิดของระบบ</th><th>แลกเปลี่ยนพลังงาน</th><th>แลกเปลี่ยนมวล</th><th>ตัวอย่าง</th></tr>
+<tr><td>ระบบเปิด <span class="en">open</span></td><td class="c">✓</td><td class="c">✓</td><td>บีกเกอร์ใส่น้ำร้อนไม่มีฝา</td></tr>
+<tr><td>ระบบปิด <span class="en">closed</span></td><td class="c">✓</td><td class="c">✗</td><td>ขวดปิดฝา</td></tr>
+<tr><td>ระบบโดดเดี่ยว <span class="en">isolated</span></td><td class="c">✗</td><td class="c">✗</td><td>กระติกน้ำร้อนสุญญากาศ (ในอุดมคติ)</td></tr>
+</table></div>
+
+<h3>ความร้อนของปฏิกิริยา (Heat of Reactions)</h3>
+<div class="grid2">
+<div><b>ปฏิกิริยาคายความร้อน (Exothermic)</b>
+<p>\(\ce{2H2(g) + O2(g) -> 2H2O(l)} + \text{พลังงาน}\)</p>
+<ul><li>ระบบปล่อยความร้อนออก ภาชนะ <b>อุ่นขึ้น</b></li><li>\(q &lt; 0\), \(\Delta H &lt; 0\)</li></ul></div>
+<div><b>ปฏิกิริยาดูดความร้อน (Endothermic)</b>
+<p>\(\ce{2HgO(s)} + \text{พลังงาน} \ce{-> 2Hg(l) + O2(g)}\)</p>
+<ul><li>ระบบดูดความร้อนเข้า ภาชนะ <b>เย็นลง</b></li><li>\(q &gt; 0\), \(\Delta H &gt; 0\)</li></ul></div>
+</div>
+<p>ตัวอย่างปฏิกิริยาดูดความร้อนที่รู้สึกได้ชัด: \(\ce{Ba(OH)2(aq) + 2NH4NO3(aq) -> 2NH4OH(l) + Ba(NO3)2(aq)}\) ภาชนะเย็นจัดจนน้ำรอบ ๆ แข็งตัวได้</p>
+
+<div class="example"><div class="ex-head"><span class="ex-src">Exercise 1</span></div>
+<div class="ex-q"><p>มีเทนเผาไหม้ในออกซิเจนและปล่อยความร้อน 890 kJ: \(\ce{CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)}\) ปฏิกิริยานี้ดูดหรือคายความร้อน และ q มีค่าเท่าใด</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>"ปล่อยความร้อน" = ความร้อนออกจากระบบ → คายความร้อน → q เป็นลบ</p>
+<span class="ans">คายความร้อน (exothermic), q = −890 kJ</span></div></details></div>
+
+<h3>ฟังก์ชันสภาวะ (State Function)</h3>
+<div class="callout def"><span class="ct">นิยาม</span><p><b>ฟังก์ชันสภาวะ</b> คือสมบัติของระบบที่ขึ้นกับ <b>สภาวะปัจจุบันเท่านั้น</b> (กำหนดด้วยอุณหภูมิ ความดัน ฯลฯ) <b>ไม่ขึ้นกับเส้นทาง</b> ที่ระบบผ่านมา เช่น พลังงานภายใน E, เอนทาลปี H, เอนโทรปี S, พลังงานอิสระ G, อุณหภูมิ, ความดัน, ปริมาตร</p></div>
+<div class="formula">\[\Delta E = E_{\text{final}} - E_{\text{initial}}\]</div>
+<p>เช่น \(\ce{C8H18(l) + 25/2 O2(g) -> 8CO2(g) + 9H2O(g)}\) — ไม่ว่าจะเผาเร็วหรือช้า ΔE มีค่าเท่าเดิม เพราะสภาวะเริ่มต้นและสุดท้ายเหมือนกัน (เปรียบได้กับความสูงของยอดเขา ไม่ว่าจะเดินขึ้นทางไหน ผลต่างความสูงเท่าเดิม) ส่วน <b>q และ w ไม่ใช่ฟังก์ชันสภาวะ</b> เพราะขึ้นกับเส้นทาง</p>
+
+<h2 id="first-law">กฎข้อที่หนึ่งของอุณหพลศาสตร์ (First Law)</h2>
+<div class="callout def"><span class="ct">กฎข้อที่หนึ่ง</span><p>"พลังงานสามารถเปลี่ยนรูปได้ แต่ <b>ไม่สามารถสร้างขึ้นใหม่หรือทำลายได้</b>" (กฎการอนุรักษ์พลังงาน)</p></div>
+<p>พลังงานภายในของระบบเปลี่ยนได้ 2 ทาง คือ ความร้อน (q) และงาน (w)</p>
+<div class="formula">\[\Delta E = q + w\]</div>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>กระบวนการ</th><th class="c">เครื่องหมาย</th></tr>
+<tr><td>ระบบทำงานให้สิ่งแวดล้อม (แก๊สขยายตัว)</td><td class="c">w = −</td></tr>
+<tr><td>สิ่งแวดล้อมทำงานให้ระบบ (แก๊สถูกอัด)</td><td class="c">w = +</td></tr>
+<tr><td>ระบบดูดความร้อนจากสิ่งแวดล้อม (ดูดความร้อน)</td><td class="c">q = +</td></tr>
+<tr><td>ระบบปล่อยความร้อนให้สิ่งแวดล้อม (คายความร้อน)</td><td class="c">q = −</td></tr>
+</table></div>
+<div class="callout tip"><span class="ct">จำง่าย</span><p>มองจากมุมของ <b>ระบบ</b>: อะไรก็ตามที่ "เข้า" ระบบเป็น <b>บวก</b> อะไรที่ "ออก" จากระบบเป็น <b>ลบ</b></p></div>
+<p>ตัวอย่าง \(\ce{S(s) + O2(g) -> SO2(g)}\): \(\Delta E = E_{\text{products}} - E_{\text{reactants}} &lt; 0\) (คายพลังงาน) พลังงานที่ระบบเสียไปจะไปอยู่ที่สิ่งแวดล้อมทั้งหมด</p>
+<div class="formula">\[\Delta E_{\text{sys}} + \Delta E_{\text{surr}} = \Delta E_{\text{univ}} = 0 \quad\Rightarrow\quad \Delta E_{\text{sys}} = -\Delta E_{\text{surr}}\]</div>
+
+<div class="example"><div class="ex-head"><span class="ex-src">Exercise 2</span></div>
+<div class="ex-q"><p>งานที่ใช้อัดแก๊สในกระบอกสูบเท่ากับ 462 J ระหว่างกระบวนการนี้มีความร้อน 128 J ถ่ายเทจากแก๊สไปยังสิ่งแวดล้อม จงหาการเปลี่ยนแปลงพลังงาน</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<ul><li>แก๊สถูกอัด = สิ่งแวดล้อมทำงานให้ระบบ → w = +462 J</li><li>ความร้อนออกจากแก๊ส → q = −128 J</li></ul>
+<p>\(\Delta E = q + w = -128 + 462 = +334\ \text{J}\)</p>
+<span class="ans">ΔE = +334 J</span></div></details></div>
+
+<div class="example"><div class="ex-head"><span class="ex-src">Exercise 3</span></div>
+<div class="ex-q"><p>จงคำนวณ ΔE ของระบบที่เกิดกระบวนการดูดความร้อน 15.6 kJ และมีงาน 1.4 kJ ทำให้กับระบบ</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>ดูดความร้อน → q = +15.6 kJ; งานทำให้ระบบ → w = +1.4 kJ</p>
+<p>\(\Delta E = 15.6 + 1.4 = +17.0\ \text{kJ}\)</p>
+<span class="ans">ΔE = +17.0 kJ</span></div></details></div>
+
+<h2 id="enthalpy">เอนทาลปี (Enthalpy, H)</h2>
+<div class="callout def"><span class="ct">นิยาม</span>
+\[H = E + PV\]
+<p>เมื่อ E = พลังงานภายใน, P = ความดัน, V = ปริมาตร เนื่องจาก E, P, V เป็นฟังก์ชันสภาวะ <b>H จึงเป็นฟังก์ชันสภาวะ</b> ด้วย</p></div>
+<p>ที่ความดันคงที่ (สภาพในห้องปฏิบัติการทั่วไป) งานจากการขยายตัวคือ \(w = -P\Delta V\) จะได้</p>
+<div class="formula">\[\Delta H = \Delta E + P\Delta V = (q_p - P\Delta V) + P\Delta V = q_p\]</div>
+<p>นั่นคือ <b>ΔH = ความร้อนที่ความดันคงที่</b> และสำหรับปฏิกิริยาเคมี \(\Delta H = H_{\text{products}} - H_{\text{reactants}}\)</p>
+
+<h3>เปรียบเทียบ ΔE กับ ΔH</h3>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>กรณี</th><th>ตัวอย่าง</th><th>ความสัมพันธ์</th></tr>
+<tr><td>1. ไม่มีแก๊สเกี่ยวข้อง</td><td>\(\ce{2KOH(aq) + H2SO4(aq) -> K2SO4(aq) + 2H2O(l)}\)</td><td>ΔE ≈ ΔH</td></tr>
+<tr><td>2. จำนวนโมลแก๊สไม่เปลี่ยน</td><td>\(\ce{N2(g) + O2(g) -> 2NO(g)}\)</td><td>ΔE = ΔH</td></tr>
+<tr><td>3. จำนวนโมลแก๊สเปลี่ยน</td><td>\(\ce{2H2(g) + O2(g) -> 2H2O(g)}\)</td><td>\(\Delta E = \Delta H - RT\Delta n\)</td></tr>
+</table></div>
+<p>\(\Delta n\) = โมลแก๊สผลิตภัณฑ์ − โมลแก๊สสารตั้งต้น และ R = 8.314 J/K·mol (ระวัง: ถ้า ΔH เป็น kJ ให้ใช้ R = 8.314 × 10⁻³ kJ/K·mol)</p>
+
+<h3>สมการเทอร์โมเคมี (Thermochemical Equation)</h3>
+<p>คือสมการเคมีที่ระบุ ΔH ไว้ด้วย มีกฎ 3 ข้อ</p>
+<ol>
+<li><b>สัมประสิทธิ์ = จำนวนโมล</b> และต้องระบุสถานะของสารทุกตัว เช่น \(\ce{N2(g) + 3H2(g) -> 2NH3(g)}\)</li>
+<li><b>กลับสมการ → ΔH เปลี่ยนเครื่องหมาย</b> (ขนาดเท่าเดิม)<br>\(\ce{H2O(l) -> H2O(s)}\) ΔH = −6.01 kJ &nbsp;⇄&nbsp; \(\ce{H2O(s) -> H2O(l)}\) ΔH = +6.01 kJ</li>
+<li><b>คูณสมการด้วย n → ΔH คูณด้วย n</b><br>\(\ce{2H2O(s) -> 2H2O(l)}\) ΔH = 2(+6.01) = +12.02 kJ</li>
+</ol>
+
+<div class="example"><div class="ex-head"><span class="ex-src">Exercise 4</span></div>
+<div class="ex-q"><p>เมื่อเผามีเทน (CH₄) 1 mol ที่ความดันคงที่ ปล่อยความร้อน 890 kJ จงหา ΔH เมื่อเผามีเทน 5.8 g</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>มวลโมเลกุล CH₄ = 12.01 + 4(1.008) = 16.04 g/mol → \(n = 5.8/16.04 = 0.362\ \text{mol}\)</p>
+<p>\(\Delta H = 0.362\ \text{mol}\times(-890\ \text{kJ/mol}) = -322\ \text{kJ}\)</p>
+<span class="ans">ΔH ≈ −322 kJ (คายความร้อน 322 kJ)</span></div></details></div>
+
+<div class="example"><div class="ex-head"><span class="ex-src">Exercise 5</span></div>
+<div class="ex-q"><p>อะลูมิเนียมผลิตจากการสลายตัวของ Al₂O₃ (บอกไซต์): \(\ce{Al2O3(s) -> 2Al(s) + 3/2O2(g)}\) ΔH = +1676 kJ ถ้าให้ความร้อน 1.000 × 10³ kJ จะได้ Al กี่กรัม</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>ความร้อน 1676 kJ ได้ Al 2 mol</p>
+\[n_{\ce{Al}} = 1000\ \text{kJ}\times\frac{2\ \text{mol Al}}{1676\ \text{kJ}} = 1.19\ \text{mol}\quad\Rightarrow\quad m = 1.19\times26.98 = 32.2\ \text{g}\]
+<span class="ans">Al ≈ 32.2 g</span></div></details></div>
+
+<div class="example"><div class="ex-head"><span class="ex-src">Exercise 6</span></div>
+<div class="ex-q"><p>จงหาการเปลี่ยนแปลงพลังงานภายในเมื่อ CO 2 mol เปลี่ยนเป็น CO₂ 2 mol ที่ 1 atm และ 25 °C: \(\ce{2CO(g) + O2(g) -> 2CO2(g)}\) ΔH = −566.0 kJ</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>\(\Delta n = 2 - (2+1) = -1\) mol, T = 298 K</p>
+\[\Delta E = \Delta H - RT\Delta n = -566.0 - (8.314\times10^{-3})(298)(-1) = -566.0 + 2.48 = -563.5\ \text{kJ}\]
+<span class="ans">ΔE ≈ −563.5 kJ</span></div></details></div>
+
+<h3>เอนทาลปีของปฏิกิริยา (ΔH<sub>rxn</sub>)</h3>
+<div class="formula">\[\Delta H_{\text{rxn}} = H_{\text{products}} - H_{\text{reactants}}\]</div>
+<ul><li>\(\ce{CaCO3(s) -> CaO(s) + CO2(g)}\): ΔH<sub>rxn</sub> &gt; 0 → ดูดความร้อน</li><li>\(\ce{CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)}\): ΔH<sub>rxn</sub> &lt; 0 → คายความร้อน</li></ul>
+
+<div class="example"><div class="ex-head"><span class="ex-src">Exercise 7</span></div>
+<div class="ex-q"><p>จาก \(\ce{2SO2(g) + O2(g) -> 2SO3(g)}\) ΔH = −198.2 kJ จงหาความร้อนที่ปล่อยออกมาเมื่อ SO₂ 87.9 g (M = 64.07 g/mol) เปลี่ยนเป็น SO₃</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>\(n_{\ce{SO2}} = 87.9/64.07 = 1.372\ \text{mol}\) และ SO₂ 2 mol ปล่อย 198.2 kJ</p>
+<p>\(q = 1.372\times\dfrac{-198.2}{2} = -136\ \text{kJ}\)</p>
+<span class="ans">ปล่อยความร้อนประมาณ 136 kJ</span></div></details></div>
+
+<h3>เอนทาลปีมาตรฐานของการเกิด (ΔH°<sub>f</sub>)</h3>
+<div class="callout def"><span class="ct">นิยาม</span><p><b>เอนทาลปีมาตรฐานของการเกิด</b> <span class="en">standard enthalpy of formation</span> คือ ΔH เมื่อสาร 1 mol เกิดจากธาตุองค์ประกอบในสภาวะมาตรฐาน (1 atm, 25 °C)</p>
+<ul><li><b>ธาตุในสภาวะมาตรฐาน มี ΔH°<sub>f</sub> = 0</b> เช่น O₂(g), N₂(g), C(graphite)</li><li>สารประกอบส่วนใหญ่มี ΔH°<sub>f</sub> เป็นลบ</li></ul></div>
+<div class="callout key"><span class="ct">วิธีตรง (Direct Method) — เมื่อรู้ ΔH°f ของทุกสาร</span>
+\[\Delta H^\circ_{\text{rxn}} = \sum n\,\Delta H^\circ_f(\text{products}) - \sum m\,\Delta H^\circ_f(\text{reactants})\]</div>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>สาร</th><th>ΔH°f (kJ/mol)</th><th>สาร</th><th>ΔH°f (kJ/mol)</th></tr>
+<tr><td>C(graphite)</td><td>0</td><td>CO(g)</td><td>−110.5</td></tr>
+<tr><td>C(diamond)</td><td>1.90</td><td>NO(g)</td><td>90.4</td></tr>
+<tr><td>CO₂(g)</td><td>−393.5</td><td>N₂(g)</td><td>0</td></tr>
+<tr><td>H₂O(l)</td><td>−285.8</td><td>O₂(g)</td><td>0</td></tr>
+</table></div>
+
+<div class="example"><div class="ex-head"><span class="ex-src">ตัวอย่างในสไลด์ (Direct Method)</span></div>
+<div class="ex-q"><p>จาก \(\ce{C(graphite) + O2(g) -> CO2(g)}\) ΔH°<sub>rxn</sub> = −393.5 kJ/mol จงหา ΔH°<sub>f</sub> ของ CO₂</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>\(\Delta H^\circ_{\text{rxn}} = \Delta H^\circ_f(\ce{CO2}) - [\Delta H^\circ_f(\text{C, graphite}) + \Delta H^\circ_f(\ce{O2})] = \Delta H^\circ_f(\ce{CO2}) - [0 + 0]\)</p>
+<p>ปฏิกิริยานี้คือการเกิด CO₂ 1 mol จากธาตุพอดี จึงได้ ΔH°f(CO₂) = ΔH°rxn</p>
+<span class="ans">ΔH°f(CO₂) = −393.5 kJ/mol</span></div></details></div>
+
+<h3>กฎของเฮสส์ (Hess's Law) — วิธีอ้อม (Indirect Method)</h3>
+<div class="callout def"><span class="ct">กฎของเฮสส์</span><p>เมื่อสารตั้งต้นเปลี่ยนเป็นผลิตภัณฑ์ <b>การเปลี่ยนแปลงเอนทาลปีมีค่าเท่ากัน ไม่ว่าปฏิกิริยาจะเกิดขั้นเดียวหรือหลายขั้น</b> (เพราะ H เป็นฟังก์ชันสภาวะ)</p></div>
+<div class="callout tip"><span class="ct">ขั้นตอนใช้กฎของเฮสส์</span><ol>
+<li>ดูสมการเป้าหมาย ว่าสารแต่ละตัวต้องอยู่ฝั่งไหน กี่โมล</li>
+<li>จัดสมการย่อย: <b>กลับ</b> (ΔH เปลี่ยนเครื่องหมาย) หรือ <b>คูณ/หาร</b> (ΔH คูณ/หารตาม)</li>
+<li>บวกสมการย่อยทั้งหมด ตัดสารที่ซ้ำกันสองฝั่ง แล้วบวก ΔH</li>
+</ol></div>
+
+<div class="example"><div class="ex-head"><span class="ex-src">ตัวอย่างในสไลด์ (Indirect Method)</span></div>
+<div class="ex-q"><p>CO และ NO เป็นมลพิษจากไอเสียรถยนต์ เปลี่ยนเป็นแก๊สที่อันตรายน้อยลงตามสมการ \(\ce{CO(g) + NO(g) -> CO2(g) + 1/2N2(g)}\) จงหา ΔH<sub>rxn</sub> จากข้อมูล</p>
+<p>สมการ A: \(\ce{CO(g) + 1/2O2(g) -> CO2(g)}\) ΔH<sub>A</sub> = −283.0 kJ<br>สมการ B: \(\ce{N2(g) + O2(g) -> 2NO(g)}\) ΔH<sub>B</sub> = +180.6 kJ</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<ol>
+<li>ต้องการ CO ฝั่งซ้าย 1 mol → ใช้สมการ A ตามเดิม: ΔH = −283.0 kJ</li>
+<li>ต้องการ NO ฝั่งซ้าย 1 mol → <b>กลับ</b> สมการ B แล้ว <b>หาร 2</b>: \(\ce{NO(g) -> 1/2N2(g) + 1/2O2(g)}\) ΔH = −180.6/2 = −90.3 kJ</li>
+<li>บวกกัน: \(\ce{CO + 1/2O2 + NO -> CO2 + 1/2N2 + 1/2O2}\) ตัด ½O₂ ออก</li>
+</ol>
+<p>\(\Delta H_{\text{rxn}} = -283.0 + (-90.3) = -373.3\ \text{kJ}\)</p>
+<p>ตรวจด้วย ΔH°f: \([-393.5 + 0] - [-110.5 + 90.4] = -373.4\) kJ ✓</p>
+<span class="ans">ΔH<sub>rxn</sub> ≈ −373 kJ</span></div></details></div>
+
+<div class="example"><div class="ex-head"><span class="ex-src">Exercise 8</span></div>
+<div class="ex-q"><p>จงหา ΔH°<sub>f</sub> ของเมทานอล (CH₃OH) จาก \(\ce{2CH3OH(l) + 3O2(g) -> 2CO2(g) + 4H2O(l)}\) ΔH<sub>rxn</sub> = −1452.8 kJ กำหนด ΔH°f ของ CO₂ = −393.5 และ H₂O(l) = −285.8 kJ/mol</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+\[\Delta H_{\text{rxn}} = [2(-393.5) + 4(-285.8)] - [2\Delta H^\circ_f(\ce{CH3OH}) + 3(0)]\]
+\[-1452.8 = -1930.2 - 2\Delta H^\circ_f(\ce{CH3OH}) \Rightarrow \Delta H^\circ_f(\ce{CH3OH}) = \frac{-1930.2 + 1452.8}{2} = -238.7\ \text{kJ/mol}\]
+<span class="ans">ΔH°f(CH₃OH, l) = −238.7 kJ/mol</span></div></details></div>
+
+<div class="example"><div class="ex-head"><span class="ex-src">Exercise 9</span></div>
+<div class="ex-q"><p>จงหา ΔH°f ของอะเซทิลีน (C₂H₂) จากธาตุ: \(\ce{2C(graphite) + H2(g) -> C2H2(g)}\) จากข้อมูล</p>
+<p>(a) \(\ce{C(graphite) + O2(g) -> CO2(g)}\) ΔH° = −393.5 kJ/mol<br>(b) \(\ce{H2(g) + 1/2O2(g) -> H2O(l)}\) ΔH° = −285.8 kJ/mol<br>(c) \(\ce{2C2H2(g) + 5O2(g) -> 4CO2(g) + 2H2O(l)}\) ΔH° = −2598.8 kJ/mol</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<ol>
+<li>ต้องการ 2C(graphite) ฝั่งซ้าย → (a) × 2: ΔH = 2(−393.5) = −787.0 kJ</li>
+<li>ต้องการ H₂ ฝั่งซ้าย 1 mol → (b) ตามเดิม: ΔH = −285.8 kJ</li>
+<li>ต้องการ C₂H₂ ฝั่งขวา 1 mol → กลับ (c) แล้วหาร 2: \(\ce{2CO2 + H2O -> C2H2 + 5/2O2}\) ΔH = +2598.8/2 = +1299.4 kJ</li>
+</ol>
+<p>รวม: \(\Delta H^\circ_f = -787.0 - 285.8 + 1299.4 = +226.6\ \text{kJ/mol}\)</p>
+<span class="ans">ΔH°f(C₂H₂) = +226.6 kJ/mol</span></div></details></div>
+
+<h2 id="entropy">เอนโทรปี (Entropy, S)</h2>
+<div class="callout def"><span class="ct">นิยาม</span><p><b>เอนโทรปี</b> <span class="en">entropy</span> เป็นตัววัดว่าพลังงานของระบบ <b>กระจายตัว</b> ออกไปในรูปแบบต่าง ๆ ได้มากเพียงใด (เข้าใจอย่างง่ายคือ "ความไม่เป็นระเบียบ" ของระบบ) ระบบที่กระจายตัวมากขึ้นมี \(\Delta S &gt; 0\)</p></div>
+
+<h3>การทำนายค่า S° แบบเปรียบเทียบ</h3>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>ปัจจัย</th><th>แนวโน้ม</th></tr>
+<tr><td>1. อุณหภูมิ</td><td>อุณหภูมิสูงขึ้น → อนุภาคเคลื่อนที่มากขึ้น → S เพิ่ม</td></tr>
+<tr><td>2. สถานะและการเปลี่ยนสถานะ</td><td>S(ของแข็ง) &lt; S(ของเหลว) &lt; S(แก๊ส) การหลอมเหลว/กลายเป็นไอ → S เพิ่ม</td></tr>
+<tr><td>3. การละลายของแข็งหรือของเหลว</td><td>โดยทั่วไป S เพิ่ม (อนุภาคกระจายในตัวทำละลาย)</td></tr>
+<tr><td>4. ขนาดอะตอม/ความซับซ้อนของโมเลกุล</td><td>อะตอมใหญ่ขึ้นหรือโมเลกุลซับซ้อนขึ้น → S เพิ่ม</td></tr>
+</table></div>
+<div class="callout tip"><span class="ct">ทางลัดสำหรับปฏิกิริยา</span><p>ถ้า <b>จำนวนโมลแก๊สเพิ่มขึ้น</b> → ΔS มักเป็นบวก; ถ้าจำนวนโมลแก๊สลดลง → ΔS มักเป็นลบ</p></div>
+
+<div class="example"><div class="ex-head"><span class="ex-src">Exercise 10</span></div>
+<div class="ex-q"><p>ในแต่ละคู่ สารใดมีเอนโทรปีต่อโมลสูงกว่าที่อุณหภูมิเดียวกัน (a) CO₂ ของแข็ง กับ CO₂ แก๊ส (b) CF₄(g) 1 mol กับ CCl₄(g) 1 mol</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>(a) แก๊สมีอิสระในการเคลื่อนที่มากกว่าของแข็งมาก → <b>CO₂(g)</b></p>
+<p>(b) Cl ใหญ่กว่า F โมเลกุล CCl₄ ใหญ่กว่าและมีอิเล็กตรอนมากกว่า มีวิธีเก็บพลังงานได้มากกว่า → <b>CCl₄(g)</b></p>
+<span class="ans">(a) CO₂(g) &nbsp; (b) CCl₄(g)</span></div></details></div>
+
+<div class="example"><div class="ex-head"><span class="ex-src">Exercise 11</span></div>
+<div class="ex-q"><p>จงทำนายเครื่องหมายของ ΔS (a) ละลายน้ำตาลในน้ำ (b) ไอไอโอดีนควบแน่นบนผิวเย็นกลายเป็นผลึก</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>(a) ของแข็งกระจายตัวในสารละลาย → ΔS &gt; 0</p>
+<p>(b) แก๊ส → ของแข็ง เป็นระเบียบมากขึ้น → ΔS &lt; 0</p>
+<span class="ans">(a) ΔS เป็นบวก &nbsp; (b) ΔS เป็นลบ</span></div></details></div>
+
+<h3>เอนโทรปีมาตรฐาน (S°)</h3>
+<ul>
+<li><b>เอนโทรปีมาตรฐาน</b> คือเอนโทรปีสัมบูรณ์ของสารที่ 1 atm และ 25 °C</li>
+<li>หน่วย J/K หรือ J/K·mol</li>
+<li>เอนโทรปีของธาตุและสารประกอบ <b>เป็นบวกเสมอ</b> (S° &gt; 0) — ต่างจาก ΔH°f ที่ธาตุเป็นศูนย์</li>
+</ul>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>สาร</th><th>S° (J/K·mol)</th><th>สาร</th><th>S° (J/K·mol)</th></tr>
+<tr><td>H₂O(l)</td><td>69.9</td><td>H₂O(g)</td><td>188.7</td></tr>
+<tr><td>Br₂(l)</td><td>152.3</td><td>Br₂(g)</td><td>245.3</td></tr>
+<tr><td>I₂(s)</td><td>116.7</td><td>I₂(g)</td><td>260.6</td></tr>
+<tr><td>C(diamond)</td><td>2.4</td><td>C(graphite)</td><td>5.69</td></tr>
+<tr><td>CH₄ (methane)</td><td>186.2</td><td>C₂H₆ (ethane)</td><td>229.5</td></tr>
+<tr><td>He(g)</td><td>126.1</td><td>Ne(g)</td><td>146.2</td></tr>
+</table></div>
+<p>สังเกต: สารเดียวกันในสถานะแก๊สมี S° สูงกว่าของเหลว/ของแข็งมาก, เพชร (โครงสร้างแข็งเป็นระเบียบ) มี S° ต่ำกว่าแกรไฟต์, โมเลกุลใหญ่ (C₂H₆) สูงกว่าโมเลกุลเล็ก (CH₄)</p>
+
+<h2 id="second-law">กฎข้อที่สองของอุณหพลศาสตร์ (Second Law)</h2>
+<div class="callout def"><span class="ct">กฎข้อที่สอง</span><p>เอนโทรปีของเอกภพ <b>เพิ่มขึ้น</b> ในกระบวนการที่เกิดขึ้นเอง <span class="en">spontaneous process</span> และ <b>คงที่</b> ในกระบวนการที่สมดุล</p></div>
+<div class="formula">\[\Delta S_{\text{univ}} = \Delta S_{\text{sys}} + \Delta S_{\text{surr}}\]</div>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>เงื่อนไข</th><th>ความหมาย</th></tr>
+<tr><td>\(\Delta S_{\text{univ}} &gt; 0\)</td><td>เกิดขึ้นเองได้ <span class="en">spontaneous</span></td></tr>
+<tr><td>\(\Delta S_{\text{univ}} &lt; 0\)</td><td>เกิดขึ้นเองไม่ได้ <span class="en">nonspontaneous</span> (ทิศย้อนกลับเกิดเองได้)</td></tr>
+<tr><td>\(\Delta S_{\text{univ}} = 0\)</td><td>อยู่ในสมดุล <span class="en">equilibrium</span></td></tr>
+</table></div>
+
+<h3>การเปลี่ยนแปลงเอนโทรปีของระบบ (ΔS°<sub>rxn</sub>)</h3>
+<div class="callout key"><span class="ct">สูตร (เหมือน ΔH° แต่ธาตุไม่เป็นศูนย์)</span>
+\[\Delta S^\circ_{\text{rxn}} = \sum nS^\circ(\text{products}) - \sum mS^\circ(\text{reactants})\]</div>
+
+<div class="example"><div class="ex-head"><span class="ex-src">Exercise 12</span></div>
+<div class="ex-q"><p>จงคำนวณ ΔS° ของปฏิกิริยาต่อไปนี้ที่ 25 °C</p>
+<p>(a) \(\ce{CaCO3(s) -> CaO(s) + CO2(g)}\)<br>(b) \(\ce{N2(g) + 3H2(g) -> 2NH3(g)}\)<br>(c) \(\ce{H2(g) + Cl2(g) -> 2HCl(g)}\)</p>
+<p>S° (J/K·mol): CaO = 39.8, CO₂ = 213.6, CaCO₃ = 92.9, NH₃ = 193, N₂ = 192, H₂ = 131, HCl = 187, Cl₂ = 223</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>(a) \(\Delta S^\circ = (39.8 + 213.6) - 92.9 = +160.5\ \text{J/K}\) — เกิดแก๊ส → เพิ่ม</p>
+<p>(b) \(\Delta S^\circ = 2(193) - [192 + 3(131)] = 386 - 585 = -199\ \text{J/K}\) — แก๊ส 4 mol → 2 mol → ลด</p>
+<p>(c) \(\Delta S^\circ = 2(187) - (131 + 223) = 374 - 354 = +20\ \text{J/K}\) — โมลแก๊สเท่าเดิม เปลี่ยนเล็กน้อย</p>
+<span class="ans">(a) +160.5 J/K &nbsp; (b) −199 J/K &nbsp; (c) +20 J/K</span></div></details></div>
+
+<h2 id="gibbs">พลังงานอิสระกิบส์ (Gibbs Free Energy, G)</h2>
+<p>การใช้ ΔS<sub>univ</sub> ต้องคำนวณทั้งระบบและสิ่งแวดล้อม ซึ่งไม่สะดวก จึงนิยามฟังก์ชันใหม่ที่ดูเฉพาะ <b>ระบบ</b> ก็ทำนายได้ คือ <b>พลังงานอิสระกิบส์</b></p>
+<div class="formula">\[\Delta G = \Delta H - T\Delta S \qquad(\text{ที่ T และ P คงที่})\]</div>
+<div class="callout def"><span class="ct">พลังงานอิสระมาตรฐานของปฏิกิริยา (ΔG°<sub>rxn</sub>)</span><p>คือการเปลี่ยนแปลงพลังงานอิสระเมื่อสารตั้งต้นในสภาวะมาตรฐานเปลี่ยนเป็นผลิตภัณฑ์ในสภาวะมาตรฐาน</p>
+\[\Delta G^\circ_{\text{rxn}} = \sum n\,\Delta G^\circ_f(\text{products}) - \sum m\,\Delta G^\circ_f(\text{reactants})\]
+<p>(ธาตุในสภาวะมาตรฐานมี ΔG°f = 0)</p></div>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>ค่า ΔG</th><th>ความหมาย</th></tr>
+<tr><td>ΔG &lt; 0</td><td>ปฏิกิริยา <b>เกิดขึ้นเองได้</b> ในทิศไปข้างหน้า</td></tr>
+<tr><td>ΔG &gt; 0</td><td>เกิดเองไม่ได้ในทิศไปข้างหน้า (ทิศย้อนกลับเกิดเองได้)</td></tr>
+<tr><td>ΔG = 0</td><td>ระบบอยู่ในสมดุล ไม่มีการเปลี่ยนแปลงสุทธิ</td></tr>
+</table></div>
+<div class="callout tip"><span class="ct">เสริม: ผลของ ΔH, ΔS และอุณหภูมิ (จาก ΔG = ΔH − TΔS)</span>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>ΔH</th><th>ΔS</th><th>ΔG</th><th>สรุป</th></tr>
+<tr><td>−</td><td>+</td><td>ลบเสมอ</td><td>เกิดเองได้ทุกอุณหภูมิ</td></tr>
+<tr><td>+</td><td>−</td><td>บวกเสมอ</td><td>ไม่เกิดเองทุกอุณหภูมิ</td></tr>
+<tr><td>−</td><td>−</td><td>ลบเมื่อ T ต่ำ</td><td>เกิดเองได้ที่อุณหภูมิต่ำ</td></tr>
+<tr><td>+</td><td>+</td><td>ลบเมื่อ T สูง</td><td>เกิดเองได้ที่อุณหภูมิสูง</td></tr>
+</table></div></div>
+
+<div class="example"><div class="ex-head"><span class="ex-src">Exercise 13</span></div>
+<div class="ex-q"><p>จงคำนวณ ΔG° ของปฏิกิริยาต่อไปนี้ที่ 25 °C (a) \(\ce{CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)}\) (b) \(\ce{2MgO(s) -> 2Mg(s) + O2(g)}\)</p>
+<p>ΔG°f (kJ/mol): CH₄ = −50.8, CO₂ = −394.4, O₂ = 0, H₂O(l) = −237.2, Mg = 0, MgO = −569.6</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>(a) \(\Delta G^\circ = [-394.4 + 2(-237.2)] - [-50.8 + 2(0)] = -868.8 + 50.8 = -818.0\ \text{kJ}\) → ลบ → <b>เกิดขึ้นเองได้</b></p>
+<p>(b) \(\Delta G^\circ = [2(0) + 0] - [2(-569.6)] = +1139.2\ \text{kJ}\) → บวก → <b>เกิดเองไม่ได้</b> (MgO เสถียรมาก ทิศย้อนกลับคือ Mg เผาไหม้เกิดได้เอง)</p>
+<span class="ans">(a) −818.0 kJ (spontaneous) &nbsp; (b) +1139.2 kJ (nonspontaneous)</span>
+<div class="callout note"><span class="ct">หมายเหตุ</span><p>ในสไลด์พิมพ์ค่า ΔG°f ของ H₂O เป็น −327.2 kJ/mol ซึ่งน่าจะสลับตัวเลข ค่ามาตรฐานของ H₂O(l) คือ −237.2 kJ/mol (ถ้าใช้ −327.2 จะได้ (a) = −998.0 kJ ข้อสรุปเหมือนเดิม)</p></div>
+</div></details></div>
+
+<h2 id="practice11">แบบฝึกหัดเพิ่มเติม</h2>
+<div class="example"><div class="ex-head"><span class="ex-src">ฝึกเพิ่ม</span><span class="ex-level">★ ง่าย</span></div>
+<div class="ex-q"><p>แก๊สในกระบอกสูบขยายตัวทำงาน 250 J และดูดความร้อน 400 J จงหา ΔE</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>ขยายตัว = ระบบทำงาน → w = −250 J; ดูดความร้อน q = +400 J → ΔE = +150 J</p><span class="ans">ΔE = +150 J</span></div></details></div>
+
+<div class="example"><div class="ex-head"><span class="ex-src">ฝึกเพิ่ม</span><span class="ex-level">★★ ปานกลาง</span></div>
+<div class="ex-q"><p>จงหา ΔH° ของการเผาไหม้เอทานอล \(\ce{C2H5OH(l) + 3O2(g) -> 2CO2(g) + 3H2O(l)}\) ถ้า ΔH°f ของ C₂H₅OH(l) = −277.7 kJ/mol (ใช้ค่า CO₂ และ H₂O จากตารางข้างบน)</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>\(\Delta H^\circ = [2(-393.5) + 3(-285.8)] - [-277.7 + 0] = -1644.4 + 277.7 = -1366.7\) kJ</p><span class="ans">ΔH° ≈ −1366.7 kJ</span></div></details></div>
+
+<div class="example"><div class="ex-head"><span class="ex-src">ฝึกเพิ่ม</span><span class="ex-level">★★★ ท้าทาย</span></div>
+<div class="ex-q"><p>ปฏิกิริยา \(\ce{CaCO3(s) -> CaO(s) + CO2(g)}\) มี ΔH° = +178.3 kJ และ ΔS° = +160.5 J/K (จาก Exercise 12) ปฏิกิริยานี้เกิดขึ้นเองที่ 25 °C หรือไม่ และเริ่มเกิดขึ้นเองที่อุณหภูมิประมาณเท่าใด</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>ที่ 298 K: \(\Delta G^\circ = 178.3 - 298(0.1605) = 178.3 - 47.8 = +130.5\) kJ → เกิดเองไม่ได้</p>
+<p>จุดเปลี่ยน ΔG = 0: \(T = \Delta H/\Delta S = 178.3/0.1605 = 1111\ \text{K}\) (≈ 838 °C) สูงกว่านี้ ΔG &lt; 0</p>
+<span class="ans">ที่ 25 °C ไม่เกิดเอง; เกิดเองได้เมื่อ T &gt; ~1.1 × 10³ K (นี่คือเหตุผลที่ต้องเผาหินปูนในเตาอุณหภูมิสูง)</span></div></details></div>
+
+<h2 id="summary11">สรุปท้ายบท</h2>
+<ul class="chk">
+<li>ระบบเปิด/ปิด/โดดเดี่ยว ต่างกันที่การแลกเปลี่ยนมวลและพลังงาน</li>
+<li>คายความร้อน q, ΔH &lt; 0 · ดูดความร้อน q, ΔH &gt; 0</li>
+<li>ΔE = q + w (เข้าระบบ +, ออกจากระบบ −)</li>
+<li>ΔH = q<sub>p</sub>; ΔE = ΔH − RTΔn เมื่อโมลแก๊สเปลี่ยน</li>
+<li>กลับสมการ → ΔH กลับเครื่องหมาย; คูณสมการ → ΔH คูณตาม; กฎของเฮสส์รวมสมการย่อย</li>
+<li>ΔX°<sub>rxn</sub> = Σ(ผลิตภัณฑ์) − Σ(สารตั้งต้น) ใช้ได้กับ H, S, G (ธาตุ: ΔH°f = ΔG°f = 0 แต่ S° ≠ 0)</li>
+<li>ΔS<sub>univ</sub> &gt; 0 หรือ ΔG &lt; 0 → เกิดขึ้นเองได้</li>
+</ul>

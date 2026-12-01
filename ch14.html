@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บทที่ 14 เคมีอินทรีย์เบื้องต้น (Intro to Organic Chemistry) · เคมีพื้นฐาน</title>
+<meta name="description" content="โครงสร้างลิวอิส ไอโซเมอร์ R/S การเรียกชื่อ IUPAC ปฏิกิริยาสำคัญ และหมู่ฟังก์ชัน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('chem-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+<header class="topbar">
+  <button class="iconbtn menu-btn" id="menuBtn" aria-label="เปิดเมนู">☰</button>
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>เคมีพื้นฐาน <small>Fundamental Chemistry</small></a>
+  <span class="spacer"></span>
+  <input class="search" id="search" type="search" placeholder="ค้นหาหัวข้อ เช่น pH, half-life, R/S" aria-label="ค้นหาหัวข้อ">
+  <button class="iconbtn" id="solBtn" title="เปิด/ปิดเฉลยทั้งหมดในหน้านี้">เฉลยทั้งหมด</button>
+  <button class="iconbtn" id="themeBtn" title="สลับโหมดสว่าง/มืด" aria-label="สลับธีม">☾ ธีม</button>
+</header>
+<div class="app">
+<nav class="side" id="side" aria-label="สารบัญ">
+<a class="home-link" href="index.html">🏠 หน้าแรก / วิธีใช้</a>
+<h4>บทเรียน</h4>
+<a class="ch" href="ch10.html"><span class="num">10</span><span>จลนศาสตร์เคมี<span class="en-sub">Chemical Kinetics</span></span></a>
+<a class="ch" href="ch11.html"><span class="num">11</span><span>อุณหเคมี<span class="en-sub">Thermochemistry</span></span></a>
+<a class="ch" href="ch12.html"><span class="num">12</span><span>กรดและเบส<span class="en-sub">Acids and Bases</span></span></a>
+<a class="ch" href="ch13.html"><span class="num">13</span><span>เคมีนิวเคลียร์<span class="en-sub">Nuclear Chemistry</span></span></a>
+<a class="ch" href="ch14.html" aria-current="page"><span class="num">14</span><span>เคมีอินทรีย์เบื้องต้น<span class="en-sub">Intro to Organic Chemistry</span></span></a>
+<div class="toc">
+<a href="#what" data-sec="what">เคมีอินทรีย์คืออะไร</a>
+<a href="#structure" data-sec="structure">โครงสร้างของสารอินทรีย์</a>
+<a href="#isomer" data-sec="isomer">ไอโซเมอริซึม (Isomerism)</a>
+<a href="#alkane" data-sec="alkane">แอลเคน (Alkanes)</a>
+<a href="#alkene" data-sec="alkene">แอลคีน (Alkenes)</a>
+<a href="#alkyne" data-sec="alkyne">แอลไคน์ (Alkynes)</a>
+<a href="#aromatic" data-sec="aromatic">ไฮโดรคาร์บอนอะโรมาติก</a>
+<a href="#reactions" data-sec="reactions">ปฏิกิริยาสำคัญของสารอินทรีย์</a>
+<a href="#functional" data-sec="functional">หมู่ฟังก์ชัน (Functional Groups)</a>
+<a href="#summary14" data-sec="summary14">สรุปท้ายบท</a>
+</div>
+<h4>อื่น ๆ</h4>
+<a class="ch" href="formulas.html"><span class="num">Σ</span><span>สรุปสูตรทุกบท<span class="en-sub">Formula sheet</span></span></a>
+</nav>
+<main class="main" id="main">
+<div class="page">
+<header class="ch-hero"><div class="kicker">บทที่ 14 · Intro to Organic Chemistry</div><h1>เคมีอินทรีย์เบื้องต้น</h1><p class="lede">โครงสร้างลิวอิส ไอโซเมอร์ R/S การเรียกชื่อ IUPAC ปฏิกิริยาสำคัญ และหมู่ฟังก์ชัน</p><div class="stats"><span class="stat"><b>10</b>หัวข้อ</span><span class="stat"><b>30</b>ตัวอย่างพร้อมวิธีทำ</span></div></header><div class="callout note"><span class="ct">ในบทนี้จะได้เรียน</span>
+<ol>
+<li>เคมีอินทรีย์คืออะไร พันธะไอออนิก/โคเวเลนต์ และกฎออกเตต</li>
+<li>โครงสร้างสารอินทรีย์: พันธะของคาร์บอน โครงสร้างลิวอิส ประจุฟอร์มอล สูตรแบบต่าง ๆ</li>
+<li>ไอโซเมอริซึม: ไอโซเมอร์โครงสร้าง สเตอริโอไอโซเมอร์ cis–trans เอแนนทิโอเมอร์ และระบบ R/S</li>
+<li>แอลเคน แอลคีน แอลไคน์ อะโรมาติก และการเรียกชื่อ IUPAC</li>
+<li>ปฏิกิริยาสำคัญ: การเติม การกำจัด การแทนที่ ออกซิเดชัน</li>
+<li>หมู่ฟังก์ชัน: แอลกอฮอล์ อีเทอร์ แอลดีไฮด์ คีโตน กรดคาร์บอกซิลิก เอสเทอร์ เอมีน เอไมด์</li>
+</ol></div>
+
+<h2 id="what">เคมีอินทรีย์คืออะไร</h2>
+<div class="callout def"><span class="ct">นิยาม</span><p><b>เคมีอินทรีย์</b> <span class="en">organic chemistry</span> คือสาขาเคมีที่ศึกษา <b>สารประกอบของคาร์บอน</b> ทั้งโครงสร้าง สมบัติ ปฏิกิริยา และการสังเคราะห์</p></div>
+<p>สารอินทรีย์อยู่รอบตัวเรา เช่น 11-cis-retinal (ดูดกลืนแสงในการมองเห็น), เซโรโทนิน (สารสื่อประสาท), วิตามินซี, นิโคติน, ยาซิลเดนาฟิล, เดนาโทเนียมเบนโซเอต (สารรสขมที่สุด)</p>
+<ul>
+<li>ธาตุหลัก: <b>C, H, N, O</b> และยังมีแฮโลเจน (F, Cl, Br, I), ธาตุหมู่ p เช่น Si, S, P และโลหะ เช่น Li, Pd, Cu, Hg</li>
+<li><b>ข้อควรระวัง</b>: ไม่ใช่สารที่มีคาร์บอนทุกตัวเป็นสารอินทรีย์ เช่น CO₂, CO, คาร์บอเนต (CaCO₃, NaHCO₃) จัดเป็นสารอนินทรีย์</li>
+</ul>
+
+<div class="example" id="ex-1"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 1</span><span class="ex-src">คำถามในสไลด์</span></div>
+<div class="ex-q"><p>(1) อะตอมต่อไปนี้มีเวเลนซ์อิเล็กตรอนกี่ตัว: Na, Cl, Si, B, Ne, N<br>(2) สารใดเป็นสารอินทรีย์: CH₄, CO₂, C₂H₅OH, CaCO₃, C₆H₁₂O₅, NaHCO₃</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>(1) ดูหมู่ในตารางธาตุ: Na = 1, Cl = 7, Si = 4, B = 3, Ne = 8, N = 5</p>
+<p>(2) สารอินทรีย์: <b>CH₄, C₂H₅OH, C₆H₁₂O₅</b> · สารอนินทรีย์: CO₂, CaCO₃, NaHCO₃ (ออกไซด์ของคาร์บอนและคาร์บอเนต)</p>
+</div></details></div>
+
+<h3>พันธะเคมีและกฎออกเตต (Octet Rule)</h3>
+<div class="grid2">
+<div><b>พันธะไอออนิก (Ionic bond)</b><p>เกิดจาก <b>การถ่ายโอนอิเล็กตรอน</b> จากอะตอมหนึ่งไปอีกอะตอมหนึ่ง เกิดเป็นไอออนบวกและลบที่ดึงดูดกัน มักเป็นโลหะกับอโลหะ</p></div>
+<div><b>พันธะโคเวเลนต์ (Covalent bond)</b><p>เกิดจาก <b>การใช้อิเล็กตรอนร่วมกัน</b> มักเป็นอโลหะกับอโลหะ — เป็นพันธะหลักในสารอินทรีย์</p></div>
+</div>
+
+<div class="example" id="ex-2"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 2</span><span class="ex-src">Exercise 1</span></div>
+<div class="ex-q"><p>พันธะในสารต่อไปนี้เป็นไอออนิกหรือโคเวเลนต์ (a) LiH (b) KCl (c) Cl₂ (d) PH₃</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>(a) ไอออนิก (Li⁺ H⁻) (b) ไอออนิก (K⁺ Cl⁻) (c) โคเวเลนต์ (อโลหะเหมือนกัน) (d) โคเวเลนต์ (อโลหะ–อโลหะ)</p></div></details></div>
+
+<h2 id="structure">โครงสร้างของสารอินทรีย์</h2>
+<h3>พันธะของคาร์บอน</h3>
+<ul>
+<li>คาร์บอนมี <b>เวเลนซ์อิเล็กตรอน 4 ตัว</b> และมักสร้าง <b>พันธะโคเวเลนต์ 4 พันธะ</b> เพื่อให้ครบออกเตต (เรียกว่า tetravalent)</li>
+<li>สร้างพันธะเดี่ยว พันธะคู่ และพันธะสามได้</li>
+<li>ต่อกับคาร์บอนด้วยกันเป็นสายตรง สายกิ่ง และวงแหวนได้ — นี่คือเหตุผลที่มีสารอินทรีย์นับล้านชนิด</li>
+</ul>
+<h3>โครงสร้างลิวอิส (Lewis Structures)</h3>
+<ul>
+<li>เวเลนซ์อิเล็กตรอนแต่ละตัวแทนด้วย <b>จุด</b> คู่อิเล็กตรอนที่ใช้ร่วมกันแทนด้วยจุดคู่หรือ <b>ขีด (—)</b></li>
+<li>อิเล็กตรอนที่ไม่ได้ใช้สร้างพันธะ เรียกว่า <b>nonbonding electrons</b> และคู่ของมันเรียกว่า <b>คู่อิเล็กตรอนโดดเดี่ยว</b> <span class="en">lone pair</span></li>
+<li>ใช้ร่วม 1 คู่ = <b>พันธะเดี่ยว</b>, 2 คู่ = <b>พันธะคู่</b>, 3 คู่ = <b>พันธะสาม</b></li>
+</ul>
+<p>ตัวอย่างที่มี lone pair: เมทิลเอมีน CH₃NH₂ (N มี 1 คู่), เอทานอล CH₃CH₂OH (O มี 2 คู่), คลอโรมีเทน CH₃Cl (Cl มี 3 คู่)</p>
+<div class="callout key"><span class="ct">รูปแบบพันธะที่พบบ่อย (อะตอมไม่มีประจุ)</span>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>อะตอม</th><th class="c">C</th><th class="c">N</th><th class="c">O</th><th class="c">H</th><th class="c">Cl (แฮโลเจน)</th></tr>
+<tr><td>จำนวนพันธะ</td><td class="c">4</td><td class="c">3</td><td class="c">2</td><td class="c">1</td><td class="c">1</td></tr>
+<tr><td>lone pair</td><td class="c">0</td><td class="c">1</td><td class="c">2</td><td class="c">0</td><td class="c">3</td></tr>
+<tr><td>ชื่อเรียก</td><td class="c">tetravalent</td><td class="c">trivalent</td><td class="c">divalent</td><td class="c" colspan="2">monovalent</td></tr>
+</table></div>
+<p>สูตรจำ: <b>พันธะ + lone pair = 4</b> สำหรับ C, N, O, แฮโลเจน (ครบออกเตต) ยกเว้น H ที่มีได้แค่ 2 อิเล็กตรอน</p></div>
+
+<div class="example" id="ex-3"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 3</span><span class="ex-src">Question (สไลด์)</span></div>
+<div class="ex-q"><p>เติมอะตอม H ให้ครบตามจำนวนพันธะปกติ: (1) C–C (2) C=C (3) C≡C (4) C–O (5) C–N</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<div class="tbl-wrap"><table class="tbl"><tr><th>โครง</th><th>เติม H</th><th>จำนวน H</th><th>สาร</th></tr>
+<tr><td>C–C</td><td>H₃C–CH₃</td><td>6</td><td>อีเทน</td></tr>
+<tr><td>C=C</td><td>H₂C=CH₂</td><td>4</td><td>เอทีน</td></tr>
+<tr><td>C≡C</td><td>HC≡CH</td><td>2</td><td>เอไทน์</td></tr>
+<tr><td>C–O</td><td>H₃C–OH</td><td>4</td><td>เมทานอล</td></tr>
+<tr><td>C–N</td><td>H₃C–NH₂</td><td>5</td><td>เมทิลเอมีน</td></tr></table></div></div></details></div>
+
+<div class="example" id="ex-4"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 4</span><span class="ex-src">Exercise 2 &amp; 3</span></div>
+<div class="ex-q"><p>จงเขียนโครงสร้างลิวอิสของ (a) CH₃F (b) CO₃²⁻</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p><b>(a) CH₃F</b> เวเลนซ์อิเล็กตรอนรวม = 4 + 3(1) + 7 = 14 ตัว (7 คู่): C อยู่ตรงกลาง ต่อกับ H 3 ตัวและ F 1 ตัวด้วยพันธะเดี่ยว (4 คู่) อีก 3 คู่เป็น lone pair บน F</p>
+<p class="mono">&nbsp;&nbsp;&nbsp;&nbsp;H<br>&nbsp;&nbsp;&nbsp;&nbsp;|<br>H — C — F: &nbsp;(F มี lone pair 3 คู่)<br>&nbsp;&nbsp;&nbsp;&nbsp;|<br>&nbsp;&nbsp;&nbsp;&nbsp;H</p>
+<p><b>(b) CO₃²⁻</b> เวเลนซ์อิเล็กตรอน = 4 + 3(6) + 2 = 24 ตัว (12 คู่): C อยู่ตรงกลาง มีพันธะคู่กับ O 1 ตัว (O นี้มี lone pair 2 คู่) และพันธะเดี่ยวกับ O อีก 2 ตัว (แต่ละตัวมี lone pair 3 คู่ ประจุฟอร์มอล −1) ใส่วงเล็บเหลี่ยมและประจุ 2− ไว้นอกวงเล็บ</p>
+<p class="mono">[ O=C(–O⁻)–O⁻ ]²⁻ &nbsp;— มีเรโซแนนซ์ 3 แบบ (พันธะคู่สลับไปอยู่ที่ O ตัวใดก็ได้)</p>
+</div></details></div>
+
+<div class="example" id="ex-5"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 5</span><span class="ex-src">Exercise 4</span></div>
+<div class="ex-q"><p>จงเขียนโครงสร้างลิวอิสของ (a) N₂ (b) HCN (c) HONO (d) CO₂ (e) H₂CNH (f) HCO₂H (g) C₂H₃Cl (h) HNNH</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<div class="tbl-wrap"><table class="tbl"><tr><th>สาร</th><th>โครงสร้าง (ขีด = พันธะ, : = lone pair)</th></tr>
+<tr><td>(a) N₂</td><td>:N≡N: (พันธะสาม, N แต่ละตัวมี lone pair 1 คู่)</td></tr>
+<tr><td>(b) HCN</td><td>H–C≡N: (N มี lone pair 1 คู่)</td></tr>
+<tr><td>(c) HONO</td><td>H–Ö–N̈=Ö (O ตัวแรกมี lone pair 2, N มี 1, O ปลายมี 2)</td></tr>
+<tr><td>(d) CO₂</td><td>Ö=C=Ö (O แต่ละตัวมี lone pair 2 คู่)</td></tr>
+<tr><td>(e) H₂CNH</td><td>H₂C=N̈–H (N มี lone pair 1 คู่)</td></tr>
+<tr><td>(f) HCO₂H</td><td>H–C(=Ö)–Ö–H (กรดฟอร์มิก O แต่ละตัวมี lone pair 2 คู่)</td></tr>
+<tr><td>(g) C₂H₃Cl</td><td>H₂C=CH–Cl (Cl มี lone pair 3 คู่) — ไวนิลคลอไรด์</td></tr>
+<tr><td>(h) HNNH</td><td>H–N̈=N̈–H (N แต่ละตัวมี lone pair 1 คู่)</td></tr></table></div>
+</div></details></div>
+
+<div class="example" id="ex-6"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 6</span><span class="ex-src">Exercise (สไลด์)</span></div>
+<div class="ex-q"><p>เขียนโครงสร้างลิวอิสของ เมทานอล CH₃OH, เมทิลเอมีน CH₃NH₂, แอซีทัลดีไฮด์ CH₃CHO, กรดแอซีติก CH₃COOH, แอซีโตไนไตรล์ CH₃CN, ไดเมทิลอีเทอร์ CH₃OCH₃</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<div class="tbl-wrap"><table class="tbl"><tr><th>สาร</th><th>โครงสร้าง</th><th>lone pair</th></tr>
+<tr><td>เมทานอล</td><td>H₃C–O–H</td><td>O: 2 คู่</td></tr>
+<tr><td>เมทิลเอมีน</td><td>H₃C–NH₂</td><td>N: 1 คู่</td></tr>
+<tr><td>แอซีทัลดีไฮด์</td><td>H₃C–C(=O)–H</td><td>O: 2 คู่</td></tr>
+<tr><td>กรดแอซีติก</td><td>H₃C–C(=O)–O–H</td><td>O แต่ละตัว: 2 คู่</td></tr>
+<tr><td>แอซีโตไนไตรล์</td><td>H₃C–C≡N</td><td>N: 1 คู่</td></tr>
+<tr><td>ไดเมทิลอีเทอร์</td><td>H₃C–O–CH₃</td><td>O: 2 คู่</td></tr></table></div>
+<div class="mols">
+<figure class="mol"><svg data-smiles="CO"></svg><figcaption>methanol</figcaption></figure>
+<figure class="mol"><svg data-smiles="CN"></svg><figcaption>methylamine</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC=O"></svg><figcaption>acetaldehyde</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC(=O)O"></svg><figcaption>acetic acid</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC#N"></svg><figcaption>acetonitrile</figcaption></figure>
+<figure class="mol"><svg data-smiles="COC"></svg><figcaption>dimethyl ether</figcaption></figure>
+</div></div></details></div>
+
+<h3>ประจุฟอร์มอล (Formal Charge)</h3>
+<div class="formula">\[\text{ประจุฟอร์มอล} = (\text{เวเลนซ์ e}^-) - (\text{จำนวนพันธะ}) - (\text{จำนวน e}^-\text{ ที่ไม่ได้สร้างพันธะ})\]</div>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>หมู่</th><th>ประจุ +1</th><th>ประจุ 0</th><th>ประจุ −1</th></tr>
+<tr><td>IIIA (B)</td><td>—</td><td>3 พันธะ, 0 lone pair</td><td>4 พันธะ</td></tr>
+<tr><td>IVA (C)</td><td>3 พันธะ, 0 lone pair (คาร์โบแคตไอออน)</td><td>4 พันธะ</td><td>3 พันธะ + 1 lone pair (คาร์แบนไอออน)</td></tr>
+<tr><td>VA (N)</td><td>4 พันธะ (เช่น NH₄⁺)</td><td>3 พันธะ + 1 lone pair</td><td>2 พันธะ + 2 lone pair</td></tr>
+<tr><td>VIA (O)</td><td>3 พันธะ + 1 lone pair (เช่น H₃O⁺)</td><td>2 พันธะ + 2 lone pair</td><td>1 พันธะ + 3 lone pair</td></tr>
+<tr><td>VIIA (X)</td><td>2 พันธะ + 2 lone pair</td><td>1 พันธะ + 3 lone pair</td><td>0 พันธะ + 4 lone pair (X⁻)</td></tr>
+</table></div>
+
+<h3>การเขียนสูตรโครงสร้าง</h3>
+<p>ตัวอย่าง 2-methylbutane เขียนได้ 4 แบบ</p>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>แบบ</th><th>ตัวอย่าง</th></tr>
+<tr><td>สูตรโมเลกุล <span class="en">molecular formula</span></td><td>C₅H₁₂</td></tr>
+<tr><td>สูตรเคคูเล <span class="en">Kekulé / Lewis structure</span></td><td>แสดงทุกพันธะ C–C และ C–H</td></tr>
+<tr><td>สูตรโครงสร้างแบบย่อ <span class="en">condensed structure</span></td><td>CH₃CH₂CH(CH₃)CH₃</td></tr>
+<tr><td>สูตรเส้นพันธะ <span class="en">line-angle / skeletal structure</span></td><td>ดูภาพ →</td></tr>
+</table></div>
+<div class="mols"><figure class="mol"><svg data-smiles="CCC(C)C"></svg><figcaption>2-methylbutane<small>C₅H₁₂ (skeletal)</small></figcaption></figure></div>
+<div class="callout key"><span class="ct">กฎการเขียน/อ่านสูตรเส้นพันธะ (Skeletal Structure)</span><ol>
+<li>ปลายเส้นหรือมุมที่ไม่มีตัวอักษร = อะตอม <b>คาร์บอน</b></li>
+<li><b>ไม่เขียน H ที่ต่อกับ C</b> (ให้คิดเติมเองจนคาร์บอนครบ 4 พันธะ)</li>
+<li>คาร์บอนที่เป็นกลางมีพันธะรวม 4 เสมอ</li>
+<li><b>ต้องเขียนเฮเทอโรอะตอม</b> เช่น O, N, S, Cl</li>
+<li>H ที่ต่อกับเฮเทอโรอะตอม <b>ต้องเขียน</b> (เช่น OH, NH₂)</li>
+<li>ต้องแสดงพันธะคู่ พันธะสาม และประจุฟอร์มอล</li></ol></div>
+
+<div class="example" id="ex-7"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 7</span><span class="ex-src">Exercise 5</span></div>
+<div class="ex-q"><p>จงหาสูตรโมเลกุลของสารต่อไปนี้</p>
+<div class="mols">
+<figure class="mol"><svg data-smiles="CCCC"></svg><figcaption>(a)</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC(C)C"></svg><figcaption>(b)</figcaption></figure>
+<figure class="mol"><svg data-smiles="C1CCCCC1"></svg><figcaption>(c)</figcaption></figure>
+<figure class="mol"><svg data-smiles="C/C=C/C"></svg><figcaption>(d)</figcaption></figure>
+<figure class="mol lg"><svg data-smiles="CCC(C)(C)OC(=O)C(CC)N(CCC)CCC"></svg><figcaption>(e)</figcaption></figure>
+</div></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>นับมุม/ปลายเส้นเป็น C แล้วเติม H ให้ C แต่ละตัวครบ 4 พันธะ</p>
+<p>(a) C₄H₁₀ (butane) &nbsp; (b) C₄H₁₀ (2-methylpropane) &nbsp; (c) C₆H₁₂ (cyclohexane) &nbsp; (d) C₄H₈ (but-2-ene) &nbsp; (e) C₁₅H₃₁NO₂</p>
+<div class="callout tip"><span class="ct">ตรวจคำตอบด้วยดัชนีความไม่อิ่มตัว</span><p>แอลเคนสายเปิดมี H = 2C + 2 ทุกวงแหวนหรือพันธะ π ลด H ลง 2 ตัว เช่น cyclohexane: 2(6)+2 − 2 = 12 ✓</p></div>
+</div></details></div>
+
+<div class="example" id="ex-8"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 8</span><span class="ex-src">Exercise 6</span></div>
+<div class="ex-q"><p>จงเขียนสูตรเส้นพันธะจากสูตรย่อ: (a) CH₃(CH₂)₄CH₃ (b) CH₃CH=CH(CH₂)₂CH₃ (c) cyclohex-2-en-1-one (วง 6 มี C=O และ C=C) (d) 2-methylcyclohexanol (e) กรดไพริดีน-3-คาร์บอกซิลิก</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<div class="mols">
+<figure class="mol"><svg data-smiles="CCCCCC"></svg><figcaption>(a) hexane</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC=CCCC"></svg><figcaption>(b) hex-2-ene</figcaption></figure>
+<figure class="mol"><svg data-smiles="O=C1CCCC=C1"></svg><figcaption>(c) cyclohex-2-en-1-one</figcaption></figure>
+<figure class="mol"><svg data-smiles="OC1CCCCC1C"></svg><figcaption>(d) 2-methylcyclohexanol</figcaption></figure>
+<figure class="mol"><svg data-smiles="OC(=O)c1cccnc1"></svg><figcaption>(e) nicotinic acid</figcaption></figure>
+</div></div></details></div>
+
+<div class="example" id="ex-9"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 9</span><span class="ex-src">Exercise 7</span></div>
+<div class="ex-q"><p>จงเขียนสูตรเส้นพันธะของ CH₃CH₂C(CH₃)₂OCOCH(CH₂CH₃)N(CH₂CH₂CH₃)₂</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>แยกเป็นส่วน: CH₃CH₂C(CH₃)₂– (หมู่ tert-pentyl) ต่อกับ –O–C(=O)– (เอสเทอร์) ต่อกับ –CH(CH₂CH₃)– ที่มี –N(CH₂CH₂CH₃)₂ (ไดโพรพิลเอมีน)</p>
+<div class="mols"><figure class="mol lg"><svg data-smiles="CCC(C)(C)OC(=O)C(CC)N(CCC)CCC"></svg><figcaption>C₁₅H₃₁NO₂</figcaption></figure></div>
+</div></details></div>
+
+<h2 id="isomer">ไอโซเมอริซึม (Isomerism)</h2>
+<p><b>ไอโซเมอร์</b> คือสารที่มี <b>สูตรโมเลกุลเหมือนกัน</b> แต่โครงสร้างต่างกัน แบ่งเป็น</p>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>ประเภท</th><th>ลักษณะ</th><th>ชนิดย่อย</th></tr>
+<tr><td><b>ไอโซเมอร์โครงสร้าง</b> <span class="en">constitutional / structural isomers</span></td><td>การเชื่อมต่อของอะตอมต่างกัน</td><td>chain, position, functional group</td></tr>
+<tr><td><b>สเตอริโอไอโซเมอร์</b> <span class="en">stereoisomers</span></td><td>การเชื่อมต่อเหมือนกัน แต่ <b>การจัดตัวใน 3 มิติ</b> ต่างกัน</td><td>ไดแอสเตอริโอเมอร์ (cis–trans, conformer) และเอแนนทิโอเมอร์</td></tr>
+</table></div>
+
+<h3>ไอโซเมอร์โครงสร้าง (Constitutional Isomers)</h3>
+<div class="grid2">
+<div><b>1. Chain isomers</b><p>โครงคาร์บอนต่างกัน (สายตรง vs สายกิ่ง)</p>
+<div class="mols"><figure class="mol"><svg data-smiles="CCCC"></svg><figcaption>butane</figcaption></figure><figure class="mol"><svg data-smiles="CC(C)C"></svg><figcaption>2-methylpropane</figcaption></figure></div><p>ทั้งคู่ C₄H₁₀</p></div>
+<div><b>2. Position isomers</b><p>โครงคาร์บอนและหมู่ฟังก์ชันเหมือนกัน แต่ <b>ตำแหน่ง</b> ของหมู่ฟังก์ชัน/หมู่แทนที่/พันธะคู่ต่างกัน</p>
+<div class="mols"><figure class="mol"><svg data-smiles="CCCO"></svg><figcaption>propan-1-ol</figcaption></figure><figure class="mol"><svg data-smiles="CC(O)C"></svg><figcaption>propan-2-ol</figcaption></figure></div><p>ทั้งคู่ C₃H₈O</p></div>
+<div><b>3. Functional group isomers</b><p>สูตรโมเลกุลเหมือนกันแต่ <b>หมู่ฟังก์ชัน</b> ต่างกัน</p>
+<div class="mols"><figure class="mol"><svg data-smiles="CCO"></svg><figcaption>ethanol (แอลกอฮอล์)</figcaption></figure><figure class="mol"><svg data-smiles="COC"></svg><figcaption>dimethyl ether (อีเทอร์)</figcaption></figure></div><p>ทั้งคู่ C₂H₆O</p></div>
+</div>
+
+<div class="example" id="ex-10"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 10</span><span class="ex-src">Exercise 8</span></div>
+<div class="ex-q"><p>เพนเทน (C₅H₁₂) มีไอโซเมอร์โครงสร้างได้กี่แบบ</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<div class="mols"><figure class="mol"><svg data-smiles="CCCCC"></svg><figcaption>pentane</figcaption></figure><figure class="mol"><svg data-smiles="CCC(C)C"></svg><figcaption>2-methylbutane</figcaption></figure><figure class="mol"><svg data-smiles="CC(C)(C)C"></svg><figcaption>2,2-dimethylpropane</figcaption></figure></div>
+<span class="ans">3 แบบ</span></div></details></div>
+
+<h3>สเตอริโอไอโซเมอร์ (Stereoisomers)</h3>
+<p>สเตอริโอไอโซเมอร์แบ่งเป็น <b>ไดแอสเตอริโอเมอร์</b> <span class="en">diastereomers</span> (ไม่เป็นภาพสะท้อนในกระจกของกันและกัน) และ <b>เอแนนทิโอเมอร์</b> <span class="en">enantiomers</span> (เป็นภาพในกระจกที่ซ้อนทับกันไม่ได้)</p>
+<h4>คอนฟอร์เมชันไอโซเมอร์ (Conformational Isomers)</h4>
+<p>สเตอริโอไอโซเมอร์ที่ต่างกันเพราะ <b>การหมุนรอบพันธะเดี่ยว</b> โดยไม่ต้องสลายพันธะ เช่น อีเทนมีคอนฟอร์เมชัน <b>staggered</b> (H เยื้องกัน พลังงานต่ำ เสถียรกว่า) และ <b>eclipsed</b> (H ทับกัน พลังงานสูงกว่าประมาณ 12 kJ/mol) ดูได้ชัดด้วย Newman projection</p>
+<h4>ไอโซเมอร์ซิส–ทรานส์ (Cis–Trans / Geometric Isomers)</h4>
+<p>เกิดเพราะ <b>หมุนรอบพันธะคู่หรือในวงแหวนไม่ได้</b> หมู่ที่อยู่ด้านเดียวกัน = <b>cis</b>, คนละด้าน = <b>trans</b></p>
+<div class="mols">
+<figure class="mol"><svg data-smiles="C/C=C\C"></svg><figcaption>cis-but-2-ene<small>CH₃ ด้านเดียวกัน</small></figcaption></figure>
+<figure class="mol"><svg data-smiles="C/C=C/C"></svg><figcaption>trans-but-2-ene<small>CH₃ คนละด้าน</small></figcaption></figure>
+<figure class="mol"><svg data-smiles="C=CCC"></svg><figcaption>but-1-ene<small>ไอโซเมอร์โครงสร้างของสองตัวแรก</small></figcaption></figure>
+</div>
+<div class="callout warn"><span class="ct">เงื่อนไขการมีไอโซเมอร์ cis–trans</span><p>คาร์บอน <b>แต่ละตัว</b> ของพันธะคู่ต้องมีหมู่ 2 หมู่ที่ <b>ต่างกัน</b> เช่น but-1-ene (CH₂=) ไม่มี cis–trans เพราะ C1 มี H สองตัว</p></div>
+
+<div class="example" id="ex-11"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 11</span><span class="ex-src">Exercise 9</span></div>
+<div class="ex-q"><p>จงบอกความสัมพันธ์ของสารแต่ละคู่: same compound, constitutional isomers, cis–trans isomers หรือ not isomers</p>
+<p>(a) 2-methylpentane (CH₃CH(CH₃)CH₂CH₂CH₃) กับ 3-methylpentane (CH₃CH₂CH(CH₃)CH₂CH₃)<br>
+(b) trans-1,2-dibromoethene ที่วาด Br ซ้ายบน–ขวาล่าง กับที่วาด Br ขวาบน–ซ้ายล่าง<br>
+(c) 1-methylcyclohexene กับ 3-methylcyclohexene<br>
+(d) CH₂=CHCH₂CH₃ กับ CH₃CH₂CH=CH₂<br>
+(e) butane กับ but-1-ene</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>(a) C₆H₁₄ ทั้งคู่ แต่ตำแหน่ง CH₃ ต่างกัน → <b>constitutional isomers</b></p>
+<p>(b) Br อยู่คนละด้านทั้งสองภาพ แค่หมุนโมเลกุล → <b>same compound</b> (เป็น trans ทั้งคู่)</p>
+<p>(c) C₇H₁₂ ทั้งคู่ แต่ตำแหน่งพันธะคู่เทียบกับ CH₃ ต่างกัน → <b>constitutional isomers</b></p>
+<p>(d) เขียนกลับทิศเท่านั้น ทั้งคู่คือ but-1-ene → <b>same compound</b></p>
+<p>(e) C₄H₁₀ กับ C₄H₈ สูตรโมเลกุลต่างกัน → <b>not isomers</b></p>
+</div></details></div>
+
+<h3>เอแนนทิโอเมอร์และไคราลิตี (Enantiomers &amp; Chirality)</h3>
+<div class="callout def"><span class="ct">นิยาม</span><ul>
+<li><b>เอแนนทิโอเมอร์</b>: สเตอริโอไอโซเมอร์ที่เป็น <b>ภาพในกระจกที่ซ้อนทับกันไม่ได้</b> <span class="en">non-superimposable mirror images</span> (เหมือนมือซ้าย–มือขวา)</li>
+<li><b>ไครัล</b> <span class="en">chiral, "handed"</span>: ต่างจากภาพในกระจกของตัวเอง → มีเอแนนทิโอเมอร์</li>
+<li><b>อะไครัล</b> <span class="en">achiral</span>: เหมือนกับภาพในกระจก (ซ้อนทับได้) เช่น เก้าอี้</li>
+<li><b>ศูนย์ไครัล</b> <span class="en">chirality center / asymmetric carbon</span> มักทำเครื่องหมาย * คือ <b>คาร์บอน sp³ ที่ต่อกับหมู่ 4 หมู่ที่ต่างกันทั้งหมด</b></li></ul></div>
+<p>ตัวอย่าง: <b>2-butanol</b> มี C2 เป็นศูนย์ไครัล เพราะต่อกับ –OH, –H, –CH₃ และ –CH₂CH₃ ซึ่งต่างกันทั้งหมด จึงมีเอแนนทิโอเมอร์ 2 แบบ ส่วน <b>2-propanol</b> (CH₃CH(OH)CH₃) C2 ต่อกับ CH₃ สองหมู่ → ไม่มีศูนย์ไครัล → อะไครัล</p>
+<div class="mols">
+<figure class="mol"><svg data-smiles="CC[C@@H](C)O"></svg><figcaption>(R)-butan-2-ol</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC[C@H](C)O"></svg><figcaption>(S)-butan-2-ol</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC(C)O"></svg><figcaption>propan-2-ol (achiral)</figcaption></figure>
+</div>
+
+<div class="example" id="ex-12"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 12</span><span class="ex-src">Exercise 10</span></div>
+<div class="ex-q"><p>2-bromopentane มีศูนย์ไครัลหรือไม่ ถ้ามีให้อธิบายเอแนนทิโอเมอร์ทั้งสอง</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>CH₃–C*H(Br)–CH₂CH₂CH₃: C2 ต่อกับ H, Br, CH₃, CH₂CH₂CH₃ ต่างกันทั้ง 4 → <b>มีศูนย์ไครัล</b></p>
+<p>เอแนนทิโอเมอร์ทั้งสองเป็นภาพในกระจกของกัน: แบบหนึ่ง Br อยู่บนลิ่มทึบ (ชี้ออกมา) อีกแบบ Br อยู่บนลิ่มขีด (ชี้เข้าไป) ด้วยหมู่อื่นอยู่ตำแหน่งสลับกันแบบกระจก</p>
+<div class="mols"><figure class="mol"><svg data-smiles="CCC[C@@H](C)Br"></svg><figcaption>(R)-2-bromopentane</figcaption></figure><figure class="mol"><svg data-smiles="CCC[C@H](C)Br"></svg><figcaption>(S)-2-bromopentane</figcaption></figure></div>
+</div></details></div>
+
+<div class="example" id="ex-13"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 13</span><span class="ex-src">Exercise 11</span></div>
+<div class="ex-q"><p>อะตอมใดในโมเลกุลต่อไปนี้เป็นศูนย์ไครัล: กรดแลกติก, กลีเซอรัลดีไฮด์, กรดแอสคอร์บิก (วิตามินซี), เอสตราไดออล</p>
+<div class="mols">
+<figure class="mol"><svg data-smiles="CC(O)C(=O)O"></svg><figcaption>lactic acid</figcaption></figure>
+<figure class="mol"><svg data-smiles="OCC(O)C=O"></svg><figcaption>glyceraldehyde</figcaption></figure>
+<figure class="mol"><svg data-smiles="OCC(O)C1OC(=O)C(O)=C1O"></svg><figcaption>ascorbic acid</figcaption></figure>
+<figure class="mol lg"><svg data-smiles="CC12CCC3c4ccc(O)cc4CCC3C1CCC2O"></svg><figcaption>estradiol</figcaption></figure>
+</div></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<ul>
+<li><b>กรดแลกติก</b> CH₃–C*H(OH)–COOH: C2 (ต่อ CH₃, H, OH, COOH) → <b>1 ศูนย์</b></li>
+<li><b>กลีเซอรัลดีไฮด์</b> HOCH₂–C*H(OH)–CHO: C2 → <b>1 ศูนย์</b></li>
+<li><b>กรดแอสคอร์บิก</b>: C4 ในวง (ต่อ O วง, H, C=C วง, CH(OH)CH₂OH) และ C5 ในสายข้าง (ต่อ OH, H, CH₂OH, C4) → <b>2 ศูนย์</b></li>
+<li><b>เอสตราไดออล</b>: C8, C9, C13 (มี CH₃), C14, C17 (มี OH) → <b>5 ศูนย์</b> (คาร์บอนในวงเบนซีนเป็น sp² จึงไม่ใช่ศูนย์ไครัล)</li>
+</ul></div></details></div>
+
+<h3>การเรียกชื่อเอแนนทิโอเมอร์: ระบบ R,S</h3>
+<div class="callout key"><span class="ct">ขั้นตอนกำหนด (R) หรือ (S)</span><ol>
+<li>จัด <b>ลำดับความสำคัญ (priority)</b> 1–4 ให้หมู่ทั้ง 4 ที่ต่อกับคาร์บอนอสมมาตร (กฎ Cahn–Ingold–Prelog ด้านล่าง)</li>
+<li>หมุนโมเลกุลให้หมู่ลำดับ 4 (ต่ำสุด มักเป็น H) <b>ชี้ไปด้านหลัง</b> (ออกห่างจากผู้มอง)</li>
+<li>ลากลูกศร 1 → 2 → 3</li>
+<li><b>ตามเข็มนาฬิกา = R</b> <span class="en">rectus, "ขวา"</span> · <b>ทวนเข็มนาฬิกา = S</b> <span class="en">sinister, "ซ้าย"</span></li></ol></div>
+<h4>กฎการจัดลำดับความสำคัญ</h4>
+<ol type="a">
+<li><b>ดูอะตอมแรกที่ต่อกับคาร์บอนอสมมาตร</b> — เลขอะตอมสูงกว่า สำคัญกว่า: <span class="mono">I &gt; Br &gt; Cl &gt; S &gt; F &gt; O &gt; N &gt; C &gt; H</span></li>
+<li><b>ถ้าเสมอกัน</b> ให้ดูอะตอมถัดไปในแต่ละหมู่ (เทียบชุดของอะตอมที่ต่ออยู่ ทีละตัวจากใหญ่ไปเล็ก) จนกว่าจะพบความต่าง ตัวอย่างในสไลด์: –CH₂Br &gt; –CH₂Cl &gt; –C(CH₃)₃ &gt; –CH(CH₃)₂ &gt; –CH₂CH₂CH₂CH₃</li>
+<li><b>พันธะคู่/สาม</b> ให้นับเหมือนต่อกับอะตอมนั้นซ้ำ 2 หรือ 3 ครั้ง เช่น –CH=CH₂ นับเป็น C ที่ต่อกับ (C, C, H); –C≡N นับเป็น C ที่ต่อกับ (N, N, N); –CHO นับเป็น C ที่ต่อกับ (O, O, H)</li>
+</ol>
+<div class="callout tip"><span class="ct">ทริกเมื่อ H ชี้มาด้านหน้า</span><p>ถ้าวาดแล้วหมู่ลำดับ 4 อยู่บนลิ่มทึบ (ชี้หาผู้มอง) ให้หาทิศ 1→2→3 ตามปกติแล้ว <b>กลับคำตอบ</b> (ตามเข็ม → S, ทวนเข็ม → R)</p></div>
+
+<div class="example" id="ex-14"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 14</span><span class="ex-src">ตัวอย่างในสไลด์: 2-butanol</span></div>
+<div class="ex-q"><p>จัดลำดับความสำคัญของหมู่บน C2 ของ 2-butanol</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>อะตอมแรก: O (จาก –OH) &gt; C, C &gt; H → OH = 1, H = 4</p>
+<p>เทียบ –CH₂CH₃ กับ –CH₃: ทั้งคู่เริ่มด้วย C; ดูอะตอมที่ต่อ: –CH₂CH₃ คือ (C, H, H), –CH₃ คือ (H, H, H) → C ชนะ → <b>เอทิล = 2, เมทิล = 3</b></p>
+<span class="ans">–OH (1) &gt; –CH₂CH₃ (2) &gt; –CH₃ (3) &gt; –H (4)</span></div></details></div>
+
+<div class="example" id="ex-15"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 15</span><span class="ex-src">Exercise 13</span></div>
+<div class="ex-q"><p>เอแนนทิโอเมอร์หนึ่งของ bromochlorofluoroiodomethane (CBrClFI) จัดเรียงดังนี้: <b>F ชี้ไปด้านหลัง</b> และเมื่อมองจากด้านหน้า I อยู่ซ้าย, Br อยู่บน, Cl อยู่ขวา จงบอกว่าเป็น (R) หรือ (S)</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>ลำดับ: I (1) &gt; Br (2) &gt; Cl (3) &gt; F (4) — F อยู่ด้านหลังแล้ว</p>
+<p>ลากลูกศร I (ซ้าย) → Br (บน) → Cl (ขวา) = หมุน <b>ตามเข็มนาฬิกา</b></p>
+<span class="ans">(R)</span></div></details></div>
+
+<div class="example" id="ex-16"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 16</span><span class="ex-src">Exercise 14</span></div>
+<div class="ex-q"><p>โครงสร้างของคาร์โวน (carvone) เอแนนทิโอเมอร์หนึ่งแสดงด้านล่าง จงหาคาร์บอนอสมมาตรและจัดลำดับความสำคัญของหมู่ที่ต่ออยู่ โครงสร้างนี้เป็น (R) หรือ (S)</p>
+<div class="mols"><figure class="mol lg"><svg data-smiles="CC1=CC[C@H](CC1=O)C(C)=C"></svg><figcaption>carvone</figcaption></figure></div></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>คาร์บอนอสมมาตรคือ <b>C ในวงที่ต่อกับหมู่ไอโซโพรพีนิล</b> (–C(CH₃)=CH₂) ต่อกับ H, หมู่ไอโซโพรพีนิล และ CH₂ ในวงอีก 2 ทาง</p>
+<ol>
+<li>–C(CH₃)=CH₂: C ต่อกับ (C, C, C) [นับพันธะคู่ซ้ำ] → <b>ลำดับ 1</b></li>
+<li>–CH₂– ทางด้านที่ไปหา C=O: (C, H, H) เสมอกับอีกทาง → ดูอะตอมถัดไป: C=O ต่อกับ (O, O, C) → <b>ลำดับ 2</b></li>
+<li>–CH₂– ทางด้านที่ไปหา C=C ในวง: อะตอมถัดไปต่อกับ (C, C, H) → <b>ลำดับ 3</b></li>
+<li>–H → <b>ลำดับ 4</b></li>
+</ol>
+<span class="ans">โครงสร้างที่แสดงคือ (R)-carvone (กลิ่นสะระแหน่ spearmint) ส่วน (S)-carvone มีกลิ่นยี่หร่า (caraway)</span>
+<p>ตัวอย่างนี้แสดงว่าเอแนนทิโอเมอร์สองตัวอาจมีกลิ่นต่างกันได้ เพราะตัวรับกลิ่นในจมูกเป็นโมเลกุลไครัล</p>
+</div></details></div>
+
+<div class="example" id="ex-17"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 17</span><span class="ex-src">Exercise 15</span></div>
+<div class="ex-q"><p>จงทำเครื่องหมาย * ที่คาร์บอนอสมมาตร และระบุ (R) หรือ (S)</p>
+<div class="mols">
+<figure class="mol"><svg data-smiles="CC[C@@H](C)O"></svg><figcaption>(a) butan-2-ol</figcaption></figure>
+<figure class="mol"><svg data-smiles="C[C@H](N)C(=O)O"></svg><figcaption>(b) alanine</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC[C@@H](C)C=C"></svg><figcaption>(c) 3-methylpent-1-ene</figcaption></figure>
+</div></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>(a) C2*: OH &gt; CH₂CH₃ &gt; CH₃ &gt; H → <b>(R)</b></p>
+<p>(b) Cα*: NH₂ &gt; COOH &gt; CH₃ &gt; H → <b>(S)</b> (L-alanine กรดอะมิโนในธรรมชาติ)</p>
+<p>(c) C3*: –CH=CH₂ (C,C,H) &gt; –CH₂CH₃ (C,H,H) &gt; –CH₃ &gt; H → <b>(R)</b></p>
+<div class="callout tip"><span class="ct">วิธีตรวจ</span><p>หาหมู่ลำดับ 4 ก่อน ถ้า H ถูกวาดเป็นลิ่มขีด (อยู่หลัง) อ่านทิศ 1→2→3 ได้เลย ถ้า H ไม่ได้วาด (ซ่อน) ให้คิดว่าอยู่ตรงข้ามกับหมู่ที่วาดเป็นลิ่ม</p></div>
+</div></details></div>
+
+<h3>ความสำคัญทางชีวภาพของไคราลิตี</h3>
+<ul>
+<li>เอนไซม์และตัวรับในร่างกายเป็นโมเลกุลไครัล จึง "จับ" เอแนนทิโอเมอร์ได้เพียงแบบเดียว (การจับแบบ 3 จุด) เหมือนมือขวาใส่ได้แค่ถุงมือข้างขวา</li>
+<li>ตัวอย่าง: (R)-(−)-epinephrine (อะดรีนาลีนธรรมชาติ) จับกับเอนไซม์ได้ แต่ (S)-(+)-epinephrine จับไม่ได้</li>
+<li>(+)-limonene มีกลิ่นส้ม ส่วน (−)-limonene มีกลิ่นมะนาว</li>
+</ul>
+
+<h3>ไดแอสเตอริโอเมอร์ของโมเลกุลที่มีศูนย์ไครัล 2 ศูนย์ขึ้นไป</h3>
+<p>โมเลกุลที่มีศูนย์ไครัล n ศูนย์ มีสเตอริโอไอโซเมอร์ได้มากสุด 2ⁿ แบบ เช่น 2-bromo-3-chlorobutane (CH₃–CHBr–CHCl–CH₃) มี 4 แบบ: (2S,3R), (2R,3S), (2S,3S), (2R,3R)</p>
+<ul>
+<li>(2S,3R) กับ (2R,3S) → <b>เอแนนทิโอเมอร์</b> (กลับทุกศูนย์)</li>
+<li>(2S,3S) กับ (2R,3R) → <b>เอแนนทิโอเมอร์</b></li>
+<li>(2S,3R) กับ (2S,3S) → <b>ไดแอสเตอริโอเมอร์</b> (กลับแค่บางศูนย์)</li>
+</ul>
+<div class="callout key"><span class="ct">หลักจำ</span><p>กลับ <b>ทุก</b> ศูนย์ = เอแนนทิโอเมอร์ · กลับ <b>บาง</b> ศูนย์ = ไดแอสเตอริโอเมอร์ · ไม่กลับเลย = สารเดียวกัน</p></div>
+
+<div class="example" id="ex-18"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 18</span><span class="ex-src">Exercise 16</span></div>
+<div class="ex-q"><p>ภาพ Fischer projection ของน้ำตาล 5 คาร์บอน (CHO ด้านบน, CH₂OH ด้านล่าง) สองตัว</p>
+<div class="tbl-wrap"><table class="tbl"><tr><th>ตำแหน่ง</th><th>(A) หมู่ OH อยู่</th><th>(B) หมู่ OH อยู่</th></tr>
+<tr><td>C2</td><td>ซ้าย</td><td>ขวา</td></tr><tr><td>C3</td><td>ขวา</td><td>ซ้าย</td></tr><tr><td>C4</td><td>ขวา</td><td>ซ้าย</td></tr></table></div>
+<p>A กับ B สัมพันธ์กันอย่างไร</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>OH ทุกตำแหน่งสลับซ้าย–ขวาหมด = กลับทุกศูนย์ไครัล (C2, C3, C4) → เป็นภาพในกระจกของกัน</p><span class="ans">เอแนนทิโอเมอร์</span><p>(ถ้าสลับแค่บางตำแหน่ง เช่น C2 อย่างเดียว จะเป็นไดแอสเตอริโอเมอร์)</p></div></details></div>
+
+<h2 id="alkane">แอลเคน (Alkanes)</h2>
+<div class="callout def"><span class="ct">ลักษณะทั่วไป</span><ul>
+<li>ไฮโดรคาร์บอน <b>อิ่มตัว</b> <span class="en">saturated</span> มีแต่พันธะเดี่ยว C–C และ C–H</li>
+<li>แอลเคนสายเปิด สูตรทั่วไป <b>CₙH₂ₙ₊₂</b> · ไซโคลแอลเคน (วงเดียว) <b>CₙH₂ₙ</b> (n ≥ 3)</li>
+<li>คาร์บอนเป็น sp³ รูปร่างเกือบเป็นทรงสี่หน้า (109.5°)</li>
+<li>แอลเคนที่เล็กที่สุดคือมีเทน (CH₄)</li></ul></div>
+<h3>การเรียกชื่อแอลเคนแบบ IUPAC</h3>
+<div class="formula">\[\text{ชื่อ} = \text{คำนำหน้า (หมู่แทนที่)} + \text{ราก (จำนวน C ในสายหลัก)} + \text{คำลงท้าย (-ane)}\]</div>
+<div class="grid2">
+<div><b>รากตามจำนวนคาร์บอน</b>
+<div class="tbl-wrap"><table class="tbl"><tr><th>C</th><th>ราก</th><th>แอลเคน</th></tr>
+<tr><td>1</td><td>meth-</td><td>methane CH₄</td></tr><tr><td>2</td><td>eth-</td><td>ethane</td></tr><tr><td>3</td><td>prop-</td><td>propane</td></tr><tr><td>4</td><td>but-</td><td>butane</td></tr><tr><td>5</td><td>pent-</td><td>pentane</td></tr><tr><td>6</td><td>hex-</td><td>hexane</td></tr><tr><td>7</td><td>hept-</td><td>heptane</td></tr><tr><td>8</td><td>oct-</td><td>octane</td></tr><tr><td>9</td><td>non-</td><td>nonane</td></tr><tr><td>10</td><td>dec-</td><td>decane</td></tr></table></div></div>
+<div><b>หมู่แทนที่ที่พบบ่อย</b>
+<div class="tbl-wrap"><table class="tbl"><tr><th>หมู่</th><th>ชื่อ</th></tr>
+<tr><td>–CH₃</td><td>methyl</td></tr><tr><td>–CH₂CH₃</td><td>ethyl</td></tr><tr><td>–CH₂CH₂CH₃</td><td>n-propyl</td></tr><tr><td>–CH(CH₃)₂</td><td>isopropyl</td></tr><tr><td>–(CH₂)₃CH₃</td><td>n-butyl</td></tr><tr><td>–C(CH₃)₃</td><td>tert-butyl</td></tr>
+<tr><td>–F, –Cl, –Br, –I</td><td>fluoro, chloro, bromo, iodo</td></tr><tr><td>–NO₂</td><td>nitro</td></tr><tr><td>–NH₂</td><td>amino</td></tr><tr><td>–CH=CH₂</td><td>vinyl (ethenyl)</td></tr></table></div></div>
+</div>
+<div class="callout key"><span class="ct">กฎการเรียกชื่อ IUPAC 6 ขั้น</span><ol>
+<li>หา <b>สายคาร์บอนต่อเนื่องที่ยาวที่สุด</b> เป็นสายหลัก (ถ้ายาวเท่ากัน เลือกสายที่มีหมู่แทนที่มากกว่า)</li>
+<li><b>ใส่หมายเลข</b> สายหลักจากปลายที่ทำให้หมู่แทนที่ได้ <b>ตัวเลขน้อยที่สุด</b></li>
+<li>ระบุชื่อและตำแหน่งของหมู่แทนที่</li>
+<li>หมู่เหมือนกันหลายหมู่ ใช้ di-, tri-, tetra- (และใส่ตำแหน่งครบทุกตัว เช่น 2,3-dimethyl)</li>
+<li>เรียง <b>ตามตัวอักษร</b> (ไม่นับ di-, tri-, tetra-) เช่น ethyl มาก่อน methyl</li>
+<li>เขียนชื่อเต็ม: ใช้ <b>จุลภาค</b> ระหว่างตัวเลข, <b>ขีด</b> ระหว่างตัวเลขกับคำ, ไม่เว้นวรรค</li></ol></div>
+<div class="mols">
+<figure class="mol"><svg data-smiles="CCCC(C)CCC"></svg><figcaption>4-methylheptane</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC(C)C(C)CCC"></svg><figcaption>2,3-dimethylhexane</figcaption></figure>
+<figure class="mol"><svg data-smiles="CCC(C)(C)CCC"></svg><figcaption>3,3-dimethylhexane</figcaption></figure>
+<figure class="mol"><svg data-smiles="CCC(CC)C(C)CCC"></svg><figcaption>3-ethyl-4-methylheptane</figcaption></figure>
+</div>
+
+<div class="example" id="ex-19"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 19</span><span class="ex-src">Exercise 17</span></div>
+<div class="ex-q"><p>จงเรียกชื่อ IUPAC: CH₃–CH(CH₃)–CH₂–CH(C₂H₅)–CH₂–CH(C₂H₅)–CH₂–CH₃</p>
+<div class="mols"><figure class="mol lg"><svg data-smiles="CC(C)CC(CC)CC(CC)CC"></svg></figure></div></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<ol><li>สายยาวสุด = 8 C (octane)</li>
+<li>ใส่เลขจากซ้าย: CH₃ ที่ C2, C₂H₅ ที่ C4 และ C6 → {2, 4, 6}; จากขวา: {3, 5, 7} → เลือกจากซ้าย</li>
+<li>เรียงตามตัวอักษร: <b>e</b>thyl ก่อน <b>m</b>ethyl (ไม่นับ di-)</li></ol>
+<span class="ans">4,6-diethyl-2-methyloctane</span></div></details></div>
+
+<div class="example" id="ex-20"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 20</span><span class="ex-src">Exercise 18</span></div>
+<div class="ex-q"><p>จงเขียนสูตรโครงสร้างของ 3-ethyl-2,2-dimethylpentane</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>สายหลัก pentane 5 C, C2 มี CH₃ สองหมู่, C3 มี C₂H₅: CH₃–C(CH₃)₂–CH(CH₂CH₃)–CH₂–CH₃ (C₉H₂₀)</p>
+<div class="mols"><figure class="mol"><svg data-smiles="CC(C)(C)C(CC)CC"></svg><figcaption>3-ethyl-2,2-dimethylpentane</figcaption></figure></div></div></details></div>
+
+<h3>สมบัติทางกายภาพของแอลเคน</h3>
+<ul><li>เป็นโมเลกุล <b>ไม่มีขั้ว</b> ไม่ละลายน้ำ แต่ละลายในตัวทำละลายอินทรีย์ที่ไม่มีขั้ว</li><li>ความหนาแน่นน้อยกว่าน้ำ (ลอยน้ำ)</li><li>แรงระหว่างโมเลกุลหลักคือ <b>แรงลอนดอน</b> <span class="en">London dispersion forces</span></li></ul>
+<div class="grid2">
+<div><b>1. ผลของขนาดโมเลกุล</b><p>โมเลกุลใหญ่ขึ้น (C มากขึ้น) → แรงลอนดอนมากขึ้น → <b>จุดเดือดสูงขึ้น</b></p></div>
+<div><b>2. ผลของการแตกกิ่ง</b><p>กิ่งมากขึ้น → พื้นที่สัมผัสระหว่างโมเลกุลน้อยลง → <b>จุดเดือดต่ำลง</b></p>
+<p class="mono">pentane 36.1 °C &gt; 2-methylbutane 27.8 °C &gt; 2,2-dimethylpropane 9.5 °C</p><p>(ทั้งสามมีสูตร C₅H₁₂)</p></div>
+</div>
+
+<h2 id="alkene">แอลคีน (Alkenes)</h2>
+<div class="callout def"><span class="ct">ลักษณะทั่วไป</span><ul>
+<li>ไฮโดรคาร์บอน <b>ไม่อิ่มตัว</b> มีพันธะคู่ C=C อย่างน้อย 1 พันธะ (เรียกอีกชื่อว่า <b>olefins</b>)</li>
+<li>แอลคีนสายเปิดที่มีพันธะคู่ 1 พันธะ: <b>CₙH₂ₙ</b> (n = 2, 3, 4, …)</li>
+<li>แอลคีนที่เล็กที่สุดคือ <b>เอทีน (เอทิลีน) CH₂=CH₂</b></li>
+<li>เรียกชื่อโดยลงท้าย <b>-ene</b> และระบุตำแหน่งพันธะคู่ด้วยตัวเลขที่น้อยที่สุด เช่น but-2-ene</li></ul></div>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>สมบัติ</th><th>cis-2-butene</th><th>trans-2-butene</th></tr>
+<tr><td>สูตรโมเลกุล</td><td>C₄H₈</td><td>C₄H₈</td></tr>
+<tr><td>ความหนาแน่น (g/mL)</td><td>0.621</td><td>0.604</td></tr>
+<tr><td>จุดเดือด (°C)</td><td>3.7</td><td>0.9</td></tr>
+<tr><td>ขั้ว</td><td>มีขั้วเล็กน้อย</td><td>ไม่มีขั้ว</td></tr>
+</table></div>
+<p>cis มีจุดเดือดสูงกว่าเพราะไดโพลของพันธะไม่หักล้างกันหมด (มีขั้วเล็กน้อย)</p>
+<div class="callout tip"><span class="ct">กฎการเรียกชื่อแอลคีน (สรุป)</span><ol><li>สายหลักต้อง <b>มีพันธะคู่อยู่ด้วย</b></li><li>ใส่เลขให้ <b>พันธะคู่</b> ได้เลขน้อยที่สุดก่อน แล้วจึงดูหมู่แทนที่</li><li>ระบุ cis/trans (หรือ E/Z) ถ้ามี</li></ol></div>
+
+<div class="example" id="ex-21"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 21</span><span class="ex-src">Exercise 19</span></div>
+<div class="ex-q"><p>จงเรียกชื่อ IUPAC (a) CH₃–CH(CH₃)–CH₂–C(CH₃)=CH₂ (b) CH₃CH₂(Cl)C=CH–CH₂CH₃ โดย Cl อยู่ด้านเดียวกับ CH₂CH₃ ของคาร์บอนอีกตัว</p>
+<div class="mols"><figure class="mol"><svg data-smiles="CC(C)CC(C)=C"></svg><figcaption>(a)</figcaption></figure><figure class="mol"><svg data-smiles="CC/C(Cl)=C/CC"></svg><figcaption>(b)</figcaption></figure></div></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>(a) สายหลัก 5 C ที่มีพันธะคู่: CH₂=C(CH₃)–CH₂–CH(CH₃)–CH₃ ใส่เลขจากปลาย CH₂= → พันธะคู่ที่ 1, CH₃ ที่ 2 และ 4 → <b>2,4-dimethylpent-1-ene</b></p>
+<p>(b) สายหลัก 6 C พันธะคู่ที่ C3 (นับจากด้านไหนก็ได้ 3) ให้ Cl ได้เลขน้อย → Cl ที่ C3 → <b>3-chlorohex-3-ene</b> โดยสายหลัก (เอทิลสองข้าง) อยู่คนละด้าน จึงเป็น <b>trans</b> (ระบบ E/Z: Cl กับเอทิลอยู่ด้านเดียวกัน = <b>(Z)</b>)</p>
+</div></details></div>
+
+<div class="example" id="ex-22"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 22</span><span class="ex-src">Exercise 20</span></div>
+<div class="ex-q"><p>จงเขียนสูตรโครงสร้างของ 2-ethyl-1-butene</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>CH₂=C(CH₂CH₃)–CH₂–CH₃ (C₆H₁₂) ชื่อที่ถูกต้องตาม IUPAC ปัจจุบันคือ 2-ethylbut-1-ene</p><div class="mols"><figure class="mol"><svg data-smiles="C=C(CC)CC"></svg><figcaption>2-ethylbut-1-ene</figcaption></figure></div></div></details></div>
+
+<h2 id="alkyne">แอลไคน์ (Alkynes)</h2>
+<div class="callout def"><span class="ct">ลักษณะทั่วไป</span><ul>
+<li>มีพันธะสาม C≡C อย่างน้อย 1 พันธะ สูตรทั่วไป (สายเปิด พันธะสาม 1 พันธะ) <b>CₙH₂ₙ₋₂</b></li>
+<li>ตัวเล็กที่สุดคือ <b>เอไทน์ (อะเซทิลีน) C₂H₂</b></li>
+<li>เป็นไฮโดรคาร์บอนไม่อิ่มตัว เติม H₂ (hydrogenation) ได้แอลคีนหรือแอลเคน</li>
+<li>คาร์บอนของพันธะสามเป็น <b>sp</b>, พันธะสาม = 1 σ + 2 π, รูปร่าง <b>เส้นตรง 180°</b></li>
+<li><b>ไม่มี</b> ไอโซเมอร์ cis–trans ที่พันธะสาม</li></ul></div>
+<div class="grid2"><div><b>HC≡C–CH₂–CH₃</b><p>but-1-yne (terminal alkyne)</p></div><div><b>CH₃–C≡C–CH₃</b><p>but-2-yne (internal alkyne)</p></div></div>
+
+<div class="example" id="ex-23"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 23</span><span class="ex-src">Exercise 21</span></div>
+<div class="ex-q"><p>จงเรียกชื่อ IUPAC (a) CH₃–C≡C–CH(CH₃)–CH₃ (b) HC≡C–CH₂–CH=CH₂</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>(a) สายหลัก 5 C ใส่เลขจากซ้าย: พันธะสามที่ C2, CH₃ ที่ C4 → <b>4-methylpent-2-yne</b></p>
+<p>(b) มีทั้งพันธะคู่และสาม: นับจากซ้าย yne = 1, ene = 4 {1,4}; จากขวา ene = 1, yne = 4 {1,4} เท่ากัน → กฎ: ให้ <b>พันธะคู่ได้เลขน้อยกว่า</b> → <b>pent-1-en-4-yne</b></p>
+</div></details></div>
+
+<h2 id="aromatic">ไฮโดรคาร์บอนอะโรมาติก</h2>
+<ul><li><b>เบนซีน (C₆H₆)</b> เป็นวง 6 เหลี่ยมที่มีอิเล็กตรอน π <b>เคลื่อนที่ไปทั่ววง</b> <span class="en">delocalized π electrons</span> เขียนได้เป็นเรโซแนนซ์สองแบบหรือวงกลมในหกเหลี่ยม ทำให้เสถียรเป็นพิเศษ (aromaticity)</li>
+<li>ไฮโดรคาร์บอนอะโรมาติกหลายวง <span class="en">PAHs</span> เช่น naphthalene, anthracene, phenanthrene, benzo[a]pyrene บางชนิดเป็นสารก่อมะเร็ง</li></ul>
+<h3>การเรียกชื่ออนุพันธ์ของเบนซีน</h3>
+<div class="mols">
+<figure class="mol"><svg data-smiles="Clc1ccccc1"></svg><figcaption>chlorobenzene</figcaption></figure>
+<figure class="mol"><svg data-smiles="Nc1ccccc1"></svg><figcaption>aniline</figcaption></figure>
+<figure class="mol"><svg data-smiles="[O-][N+](=O)c1ccccc1"></svg><figcaption>nitrobenzene</figcaption></figure>
+</div>
+<p><b>เบนซีนที่มีหมู่แทนที่ 2 หมู่</b>: ตำแหน่ง 1,2 = <b>ortho (o-)</b>, 1,3 = <b>meta (m-)</b>, 1,4 = <b>para (p-)</b></p>
+<div class="mols">
+<figure class="mol"><svg data-smiles="Cc1ccccc1C"></svg><figcaption>ortho (1,2)</figcaption></figure>
+<figure class="mol"><svg data-smiles="Cc1cccc(C)c1"></svg><figcaption>meta (1,3)</figcaption></figure>
+<figure class="mol"><svg data-smiles="Cc1ccc(C)cc1"></svg><figcaption>para (1,4)</figcaption></figure>
+</div>
+
+<div class="example" id="ex-24"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 24</span><span class="ex-src">Exercise 22</span></div>
+<div class="ex-q"><p>จงเรียกชื่อสารต่อไปนี้</p>
+<div class="mols">
+<figure class="mol"><svg data-smiles="Clc1cccc(Cl)c1"></svg><figcaption>(a)</figcaption></figure>
+<figure class="mol"><svg data-smiles="Clc1ccc(Cl)c([N+](=O)[O-])c1"></svg><figcaption>(b)</figcaption></figure>
+<figure class="mol"><svg data-smiles="Nc1c(Br)cc(Br)cc1Br"></svg><figcaption>(c)</figcaption></figure>
+</div></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>(a) Cl สองหมู่ที่ 1,3 → <b>1,3-dichlorobenzene</b> (m-dichlorobenzene)</p>
+<p>(b) Cl ที่ 1 และ 4, NO₂ ที่ 2 (เลือกเลขชุดน้อยสุด {1,2,4}) → <b>1,4-dichloro-2-nitrobenzene</b></p>
+<p>(c) ชื่อหลักเป็น aniline (NH₂ = C1) Br ที่ 2, 4, 6 → <b>2,4,6-tribromoaniline</b></p>
+</div></details></div>
+
+<h2 id="reactions">ปฏิกิริยาสำคัญของสารอินทรีย์</h2>
+<h3>1. ปฏิกิริยาการเติม (Addition)</h3>
+<p>X–Y เติมเข้าที่พันธะคู่/สาม พันธะ π แตกออก: \(\ce{R-CH=CH-R + X-Y -> R-CHX-CHY-R}\)</p>
+<div class="example" id="ex-25"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 25</span><span class="ex-src">ตัวอย่างในสไลด์</span></div>
+<div class="ex-q"><p>จงเขียนผลิตภัณฑ์ (a) \(\ce{CH2=CH2 + HCl ->}\) (b) \(\ce{CH3-C#C-H + HBr ->}\) (1 mol)</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>(a) \(\ce{CH2=CH2 + HCl -> CH3-CH2Cl}\) (chloroethane)</p>
+<p>(b) ตามกฎของมาร์คอฟนิคอฟ <span class="en">Markovnikov's rule</span>: H เติมที่ C ที่มี H มากกว่า, Br ไปที่ C ตรงกลาง → \(\ce{CH3-CBr=CH2}\) (2-bromopropene) ถ้า HBr มากเกินพอจะเติมอีกครั้งได้ \(\ce{CH3CBr2CH3}\)</p>
+</div></details></div>
+<h3>2. ปฏิกิริยาการกำจัด (Elimination)</h3>
+<p>หมู่ X และ Y บนคาร์บอนที่อยู่ติดกันหลุดออกไป เกิดพันธะคู่ (ตรงข้ามกับการเติม)</p>
+<div class="example" id="ex-26"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 26</span><span class="ex-src">ตัวอย่างในสไลด์</span></div>
+<div class="ex-q"><p>\(\ce{CH3-CH(OH)-CH3 ->[H2SO4]}\) ?</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>การขจัดน้ำ <span class="en">dehydration</span>: OH และ H บนคาร์บอนข้างเคียงหลุดเป็น H₂O</p>\[\ce{CH3-CH(OH)-CH3 ->[H2SO4][\Delta] CH3-CH=CH2 + H2O}\]<span class="ans">propene + น้ำ</span></div></details></div>
+<h3>3. ปฏิกิริยาการแทนที่ (Substitution)</h3>
+<p>หมู่หนึ่งถูกแทนที่ด้วยอีกหมู่: \(\ce{R-C-X + :Y -> R-C-Y + :X}\)</p>
+<div class="example" id="ex-27"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 27</span><span class="ex-src">ตัวอย่างในสไลด์</span></div>
+<div class="ex-q"><p>\(\ce{CH3-CO-Cl + HO-CH2-CH2-CH(CH3)-CH3 ->}\) ?</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body"><p>O ของแอลกอฮอล์แทนที่ Cl ของแอซิลคลอไรด์ ได้เอสเทอร์ + HCl</p>\[\ce{CH3COCl + HOCH2CH2CH(CH3)2 -> CH3COOCH2CH2CH(CH3)2 + HCl}\]<span class="ans">isopentyl acetate (3-methylbutyl acetate) มีกลิ่นกล้วย</span></div></details></div>
+<h3>4. ปฏิกิริยาออกซิเดชัน (Oxidation)</h3>
+<ul><li>ในเคมีอินทรีย์ ออกซิเดชันคือ <b>เพิ่มพันธะ C–O</b> หรือ <b>ลดพันธะ C–H</b> (สลาย C–H สร้าง C–O บนคาร์บอนเดียวกัน)</li>
+<li>ตัวออกซิไดซ์ที่ใช้บ่อย: <b>KMnO₄</b> และ <b>K₂Cr₂O₇</b> (เขียนย่อ [O])</li></ul>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>แอลกอฮอล์</th><th>ตัวออกซิไดซ์อ่อน</th><th>ตัวออกซิไดซ์แรง</th></tr>
+<tr><td>1° (R–CH₂OH)</td><td>แอลดีไฮด์ R–CHO</td><td>กรดคาร์บอกซิลิก R–COOH</td></tr>
+<tr><td>2° (R₂CHOH)</td><td colspan="2">คีโตน R₂C=O (ทั้งอ่อนและแรง)</td></tr>
+<tr><td>3° (R₃COH)</td><td colspan="2">ไม่เกิดปฏิกิริยา (ไม่มี H บน C ที่ต่อ OH)</td></tr>
+</table></div>
+
+<h2 id="functional">หมู่ฟังก์ชัน (Functional Groups)</h2>
+<div class="tbl-wrap"><table class="tbl">
+<tr><th>ประเภท</th><th>หมู่ฟังก์ชัน</th><th>สูตรทั่วไป</th><th>ตัวอย่าง</th></tr>
+<tr><td>แอลกอฮอล์</td><td>–OH (hydroxyl)</td><td>R–OH</td><td>ethanol CH₃CH₂OH</td></tr>
+<tr><td>อีเทอร์</td><td>C–O–C</td><td>R–O–R′</td><td>diethyl ether</td></tr>
+<tr><td>แอลดีไฮด์</td><td>–CHO (carbonyl ที่ปลาย)</td><td>R–CHO</td><td>acetaldehyde CH₃CHO</td></tr>
+<tr><td>คีโตน</td><td>C=O (carbonyl กลางสาย)</td><td>R–CO–R′</td><td>acetone CH₃COCH₃</td></tr>
+<tr><td>กรดคาร์บอกซิลิก</td><td>–COOH (carboxyl)</td><td>R–COOH</td><td>acetic acid CH₃COOH</td></tr>
+<tr><td>เอสเทอร์</td><td>–COO–</td><td>R–COO–R′</td><td>ethyl acetate</td></tr>
+<tr><td>เอมีน</td><td>–NH₂, –NHR, –NR₂</td><td>R–NH₂</td><td>methylamine</td></tr>
+<tr><td>เอไมด์</td><td>–CONH₂</td><td>R–CONH₂</td><td>acetamide CH₃CONH₂</td></tr>
+</table></div>
+
+<h3>แอลกอฮอล์ (Alcohols)</h3>
+<p>จำแนกตามจำนวนคาร์บอนที่ต่อกับ <b>คาร์บอนที่มี OH</b></p>
+<div class="mols">
+<figure class="mol"><svg data-smiles="CCO"></svg><figcaption>1° ethyl alcohol</figcaption></figure>
+<figure class="mol"><svg data-smiles="OCc1ccccc1"></svg><figcaption>1° benzyl alcohol</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC(C)O"></svg><figcaption>2° isopropyl alcohol</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC(C)C1CCC(C)CC1O"></svg><figcaption>2° menthol (สะระแหน่)</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC(C)(C)O"></svg><figcaption>3° tert-butyl alcohol</figcaption></figure>
+</div>
+
+<div class="example" id="ex-28"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 28</span><span class="ex-src">Exercise 23</span></div>
+<div class="ex-q"><p>จากสูตรโมเลกุล C₄H₁₀O จงเขียนสูตรเส้นพันธะของ (a) แอลกอฮอล์ 1° สองตัว (b) แอลกอฮอล์ 2° (c) แอลกอฮอล์ 3°</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<div class="mols">
+<figure class="mol"><svg data-smiles="CCCCO"></svg><figcaption>(a) butan-1-ol (1°)</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC(C)CO"></svg><figcaption>(a) 2-methylpropan-1-ol (1°)</figcaption></figure>
+<figure class="mol"><svg data-smiles="CCC(C)O"></svg><figcaption>(b) butan-2-ol (2°)</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC(C)(C)O"></svg><figcaption>(c) 2-methylpropan-2-ol (3°)</figcaption></figure>
+</div>
+<p>(C₄H₁₀O ยังมีอีเทอร์อีก 3 ตัวเป็นไอโซเมอร์หมู่ฟังก์ชัน: diethyl ether, methyl propyl ether, methyl isopropyl ether)</p></div></details></div>
+
+<h3>อีเทอร์ (Ethers)</h3>
+<p>หมู่ฟังก์ชันคือ <b>C–O–C</b> (ต่างจากแอลกอฮอล์ที่มี –OH) มุม C–O–C ประมาณ 110° ตัวอย่างอีเทอร์วง: ethylene oxide, tetrahydrofuran (THF) — อีเทอร์ใช้เป็นยาสลบ เช่น diethyl ether, desflurane, sevoflurane</p>
+<div class="mols"><figure class="mol"><svg data-smiles="CCOCC"></svg><figcaption>diethyl ether</figcaption></figure><figure class="mol"><svg data-smiles="C1CCOC1"></svg><figcaption>THF</figcaption></figure><figure class="mol"><svg data-smiles="FC(F)OC(F)C(F)(F)F"></svg><figcaption>desflurane</figcaption></figure></div>
+
+<h3>แอลดีไฮด์และคีโตน (Aldehydes &amp; Ketones)</h3>
+<ul><li>ทั้งคู่มี <b>หมู่คาร์บอนิล C=O</b></li><li><b>แอลดีไฮด์</b> R–CHO: คาร์บอนิลต่อกับ H อย่างน้อย 1 ตัว (ฟอร์มาลดีไฮด์ R = H)</li><li><b>คีโตน</b> R–CO–R′: คาร์บอนิลต่อกับคาร์บอน 2 หมู่</li></ul>
+<div class="mols"><figure class="mol"><svg data-smiles="C=O"></svg><figcaption>formaldehyde</figcaption></figure><figure class="mol"><svg data-smiles="CC=O"></svg><figcaption>acetaldehyde</figcaption></figure><figure class="mol"><svg data-smiles="O=Cc1ccccc1"></svg><figcaption>benzaldehyde</figcaption></figure><figure class="mol"><svg data-smiles="CC(C)=O"></svg><figcaption>acetone</figcaption></figure><figure class="mol"><svg data-smiles="O=C/C=C/c1ccccc1"></svg><figcaption>trans-cinnamaldehyde (อบเชย)</figcaption></figure></div>
+
+<h3>กรดคาร์บอกซิลิก (Carboxylic Acids)</h3>
+<p>มี <b>หมู่คาร์บอกซิล –COOH</b> (C=O และ –OH บนคาร์บอนเดียวกัน) เขียนย่อ RCO₂H</p>
+<div class="mols"><figure class="mol"><svg data-smiles="OC=O"></svg><figcaption>formic acid HCO₂H</figcaption></figure><figure class="mol"><svg data-smiles="CC(=O)O"></svg><figcaption>acetic acid CH₃CO₂H</figcaption></figure><figure class="mol"><svg data-smiles="OC(=O)c1ccccc1"></svg><figcaption>benzoic acid C₆H₅CO₂H</figcaption></figure></div>
+
+<h3>เอสเทอร์ (Esters)</h3>
+<p>มี <b>หมู่เอสเทอร์ –COO–</b> สูตรทั่วไป <b>R–COO–R′</b> (R = H, หมู่แอลคิลหรือแอริล; R′ = หมู่แอลคิลหรือแอริล) มักมีกลิ่นหอม</p>
+<div class="mols"><figure class="mol"><svg data-smiles="CC(=O)OCC"></svg><figcaption>ethyl acetate (ตัวทำละลาย)</figcaption></figure><figure class="mol lg"><svg data-smiles="CCCC(=O)OCCCCC"></svg><figcaption>pentyl butanoate (กลิ่นแอปริคอตและลูกแพร์)</figcaption></figure></div>
+
+<div class="example" id="ex-29"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 29</span><span class="ex-src">Exercise 24</span></div>
+<div class="ex-q"><p>จงเขียนสูตรเส้นพันธะของสารที่มีสูตรโมเลกุล C₅H₁₀O₂ (กรดคาร์บอกซิลิกและเอสเทอร์)</p></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>C₅H₁₀O₂ มีดัชนีความไม่อิ่มตัว 1 (มี C=O หนึ่งพันธะ) → เป็นได้ทั้ง <b>กรดคาร์บอกซิลิก 4 ตัว</b> และ <b>เอสเทอร์ 9 ตัว</b></p>
+<p><b>กรดคาร์บอกซิลิก</b></p>
+<div class="mols">
+<figure class="mol"><svg data-smiles="CCCCC(=O)O"></svg><figcaption>pentanoic acid</figcaption></figure>
+<figure class="mol"><svg data-smiles="CCC(C)C(=O)O"></svg><figcaption>2-methylbutanoic acid</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC(C)CC(=O)O"></svg><figcaption>3-methylbutanoic acid</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC(C)(C)C(=O)O"></svg><figcaption>2,2-dimethylpropanoic acid</figcaption></figure>
+</div>
+<p><b>เอสเทอร์</b></p>
+<div class="mols">
+<figure class="mol"><svg data-smiles="CCCC(=O)OC"></svg><figcaption>methyl butanoate</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC(C)C(=O)OC"></svg><figcaption>methyl 2-methylpropanoate</figcaption></figure>
+<figure class="mol"><svg data-smiles="CCC(=O)OCC"></svg><figcaption>ethyl propanoate</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC(=O)OCCC"></svg><figcaption>propyl acetate</figcaption></figure>
+<figure class="mol"><svg data-smiles="CC(=O)OC(C)C"></svg><figcaption>isopropyl acetate</figcaption></figure>
+<figure class="mol"><svg data-smiles="O=COCCCC"></svg><figcaption>butyl formate</figcaption></figure>
+<figure class="mol"><svg data-smiles="O=COC(C)CC"></svg><figcaption>sec-butyl formate</figcaption></figure>
+<figure class="mol"><svg data-smiles="O=COCC(C)C"></svg><figcaption>isobutyl formate</figcaption></figure>
+<figure class="mol"><svg data-smiles="O=COC(C)(C)C"></svg><figcaption>tert-butyl formate</figcaption></figure>
+</div></div></details></div>
+
+<h3>เอมีน (Amines)</h3>
+<ul><li>เป็น <b>เบสอินทรีย์</b> ได้จากการแทนที่ H ใน NH₃ ด้วยหมู่แอลคิลหรือแอริล</li><li>N มีคู่อิเล็กตรอนโดดเดี่ยว จึงรับ H⁺ ได้ (เป็นเบส — เชื่อมกับบทที่ 12)</li><li>จำแนกตามจำนวนหมู่อินทรีย์ที่ต่อกับ <b>N</b></li></ul>
+<div class="tbl-wrap"><table class="tbl"><tr><th>ประเภท</th><th>โครงสร้าง</th></tr>
+<tr><td>1° (ปฐมภูมิ)</td><td>R–NH₂</td></tr><tr><td>2° (ทุติยภูมิ)</td><td>R–NH–R′</td></tr><tr><td>3° (ตติยภูมิ)</td><td>R–N(R′)–R″</td></tr><tr><td>เกลือแอมโมเนียมจตุรภูมิ</td><td>R₄N⁺ X⁻</td></tr></table></div>
+<div class="callout warn"><span class="ct">ระวังความต่างกับแอลกอฮอล์</span><p>แอลกอฮอล์ 1°/2°/3° นับ C ที่ต่อกับ <b>คาร์บอนที่มี OH</b> แต่เอมีน 1°/2°/3° นับหมู่ที่ต่อกับ <b>อะตอม N โดยตรง</b> เช่น tert-butylamine (CH₃)₃C–NH₂ เป็นเอมีน <b>1°</b></p></div>
+
+<div class="example" id="ex-30"><div class="ex-head"><span class="ex-tag">ตัวอย่างที่ 30</span><span class="ex-src">Exercise 25</span></div>
+<div class="ex-q"><p>จงจำแนกเอมีนต่อไปนี้เป็น 1°, 2° หรือ 3°</p>
+<div class="mols">
+<figure class="mol"><svg data-smiles="CCCNC(C)C"></svg><figcaption>(a)</figcaption></figure>
+<figure class="mol lg"><svg data-smiles="CCCCN(CCCC)CCCC"></svg><figcaption>(b)</figcaption></figure>
+<figure class="mol"><svg data-smiles="CNc1ccccc1"></svg><figcaption>(c)</figcaption></figure>
+<figure class="mol"><svg data-smiles="CN(C)c1ccccc1"></svg><figcaption>(d)</figcaption></figure>
+</div></div>
+<details class="sol"><summary>ดูวิธีทำ</summary><div class="sol-body">
+<p>(a) N ต่อกับ propyl และ isopropyl + H 1 ตัว → <b>2°</b></p>
+<p>(b) tributylamine: N ต่อกับ butyl 3 หมู่ → <b>3°</b></p>
+<p>(c) N-methylaniline: N ต่อกับ phenyl และ methyl + H → <b>2°</b></p>
+<p>(d) N,N-dimethylaniline: N ต่อกับ phenyl และ methyl 2 หมู่ → <b>3°</b></p>
+</div></details></div>
+
+<h3>เอไมด์ (Amides)</h3>
+<p>สูตรทั่วไป <b>RCONH₂</b>, <b>RCONHR′</b> (N-substituted) หรือ <b>RCONR′R″</b> (N,N-disubstituted) — คาร์บอนิลต่อกับไนโตรเจน (พันธะเพปไทด์ในโปรตีนก็เป็นเอไมด์)</p>
+<div class="mols"><figure class="mol"><svg data-smiles="CC(N)=O"></svg><figcaption>acetamide</figcaption></figure><figure class="mol"><svg data-smiles="CNC(C)=O"></svg><figcaption>N-methylacetamide</figcaption></figure><figure class="mol"><svg data-smiles="CN(C)C(C)=O"></svg><figcaption>N,N-dimethylacetamide</figcaption></figure></div>
+
+<h2 id="summary14">สรุปท้ายบท</h2>
+<ul class="chk">
+<li>สารอินทรีย์ = สารประกอบของคาร์บอน (ยกเว้น CO, CO₂, คาร์บอเนต)</li>
+<li>C 4 พันธะ, N 3 + lone pair 1, O 2 + lone pair 2, แฮโลเจน 1 + lone pair 3</li>
+<li>สูตรเส้นพันธะ: มุม/ปลาย = C, ไม่เขียน H บน C, ต้องเขียนเฮเทอโรอะตอมและ H บนเฮเทอโรอะตอม</li>
+<li>ไอโซเมอร์โครงสร้าง (chain/position/functional) vs สเตอริโอไอโซเมอร์ (cis–trans, conformer, enantiomer)</li>
+<li>ศูนย์ไครัล = C ต่อ 4 หมู่ต่างกัน; R = ตามเข็ม, S = ทวนเข็ม เมื่อหมู่ลำดับ 4 อยู่หลัง</li>
+<li>แอลเคน CₙH₂ₙ₊₂, แอลคีน CₙH₂ₙ, แอลไคน์ CₙH₂ₙ₋₂; IUPAC: สายยาวสุด → เลขน้อยสุด → เรียงตัวอักษร</li>
+<li>ปฏิกิริยา: เติม (พันธะ π แตก), กำจัด (เกิดพันธะคู่), แทนที่, ออกซิเดชัน (1° → แอลดีไฮด์ → กรด; 2° → คีโตน; 3° ไม่เกิด)</li>
+<li>หมู่ฟังก์ชัน: –OH, C–O–C, –CHO, C=O, –COOH, –COO–, –NH₂, –CONH₂</li>
+</ul>
+<nav class="pager"><a class="pn prev" href="ch13.html"><small>← บทก่อนหน้า</small>บทที่ 13 เคมีนิวเคลียร์</a><a class="pn next" href="formulas.html"><small>ต่อไป →</small>สรุปสูตรทุกบท</a></nav>
+</div>
+</main>
+</div>
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/contrib/mhchem.min.js"></script>
+<script src="assets/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="assets/vendor/smiles-drawer.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
